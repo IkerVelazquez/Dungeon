@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=13 format=3 uid="uid://df5gp5kf6tpwy"]
+
+[ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_44482"]
+[ext_resource type="Texture2D" uid="uid://lp2jdhneamgm" path="res://sprites/players/Valkyrie_icon.png" id="1_kehtp"]
+[ext_resource type="Texture2D" uid="uid://kmpg1mfwrnn3" path="res://sprites/players/Valkyrie_locked.png" id="2_lqdat"]
+[ext_resource type="PackedScene" uid="uid://cy38o83q33g6o" path="res://scenes/entities/players/valkyrie.tscn" id="3_dta4h"]
+[ext_resource type="Texture2D" uid="uid://3dedtlfeloq6" path="res://sprites/players/Valkyrie_idle.png" id="4_lqdat"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="6_dta4h"]
+[ext_resource type="Resource" uid="uid://cyrvn6s2ncfo8" path="res://resources/weapons/axe.tres" id="7_xoro7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dta4h"]
+atlas = ExtResource("4_lqdat")
+region = Rect2(0, 0, 17, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xoro7"]
+atlas = ExtResource("4_lqdat")
+region = Rect2(17, 0, 17, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mp1j6"]
+atlas = ExtResource("4_lqdat")
+region = Rect2(0, 26, 17, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hqcn"]
+atlas = ExtResource("4_lqdat")
+region = Rect2(17, 26, 17, 26)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wiwhb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dta4h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xoro7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mp1j6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5hqcn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[resource]
+script = ExtResource("1_44482")
+character_id = "02"
+character_name = "Valquiria"
+character_type = 3
+rarity = 0
+description = "Una guerrera fuerte y audaz en combate. Estratega por
+naturaleza, el mejor refuerzo para crear destrozos.
+Siempre se puede ser mas fuerte con una valquiria en tu equipo"
+icon = ExtResource("1_kehtp")
+locked_icon = ExtResource("2_lqdat")
+preview_frames = SubResource("SpriteFrames_wiwhb")
+player_scene = ExtResource("3_dta4h")
+unlock_cost = 0
+starter_weapons = Array[ExtResource("6_dta4h")]([ExtResource("7_xoro7")])
+starter_selected_weapon_index = 0
+base_health = 6
+base_shield = 4
+base_speed = 90.0
+health_bonus_percent = 0.0
+shield_bonus_percent = 10.0
+speed_bonus_percent = 0.0
+melee_damage_bonus_percent = 10.0
+ranged_damage_bonus_percent = 0.0
+magic_damage_bonus_percent = 0.0
+health_penalty_percent = 0.0
+shield_penalty_percent = 0.0
+speed_penalty_percent = 10.0
+melee_damage_penalty_percent = 0.0
+ranged_damage_penalty_percent = 0.0
+magic_damage_penalty_percent = 20.0
+melee_resistance_penalty_percent = 0.0
+projectile_resistance_penalty_percent = 0.0
+magic_resistance_penalty_percent = 10.0
+melee_resistance_percent = 10.0
+projectile_resistance_percent = 0.0
+magic_resistance_percent = 0.0
+metadata/_custom_type_script = "uid://blqqk4gbm5y0c"

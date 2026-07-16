@@ -1,0 +1,70 @@
+[gd_scene load_steps=9 format=3 uid="uid://c3u48nrq4oggo"]
+
+[ext_resource type="Script" uid="uid://b163mm67lo5us" path="res://scripts/entities/base/potion_base.gd" id="1_40gxh"]
+[ext_resource type="Texture2D" uid="uid://b0urw88e73obi" path="res://sprites/armament/shield_potion.png" id="2_40gxh"]
+[ext_resource type="Resource" uid="uid://8utqebvk6d2g" path="res://scripts/resources/potions/shield_potion.tres" id="2_qswtn"]
+[ext_resource type="AudioStream" uid="uid://cb0cr2g2628ib" path="res://Sounds/Effects/shield_potion.wav" id="4_5fcvc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2ntk8"]
+radius = 5.0
+
+[sub_resource type="Animation" id="Animation_5fcvc"]
+resource_name = "bounce"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -5)]
+}
+
+[sub_resource type="Animation" id="Animation_4l5ye"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_atkjk"]
+_data = {
+&"RESET": SubResource("Animation_4l5ye"),
+&"bounce": SubResource("Animation_5fcvc")
+}
+
+[node name="ShieldPotion" type="Area2D" node_paths=PackedStringArray("pick_up_sound")]
+scale = Vector2(1.4, 1.4)
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_40gxh")
+potion_data = ExtResource("2_qswtn")
+pick_up_sound = NodePath("AudioStreamPlayer")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_2ntk8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_40gxh")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_5fcvc")
+volume_db = -4.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_atkjk")
+}
+autoplay = "bounce"

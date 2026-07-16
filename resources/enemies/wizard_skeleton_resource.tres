@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemySpawnData" load_steps=3 format=3 uid="uid://dtoxcytdhul7x"]
+
+[ext_resource type="PackedScene" uid="uid://bj3xsqbok7r7n" path="res://scenes/entities/enemies/wizard_skeleton.tscn" id="1_uy4i4"]
+[ext_resource type="Script" uid="uid://wc64q0180so1" path="res://scripts/resources/enemy_spawn_data.gd" id="1_ywlgn"]
+
+[resource]
+script = ExtResource("1_ywlgn")
+enemy_name = "Mago Esqueleto"
+enemy_scene = ExtResource("1_uy4i4")
+min_count = 1
+max_count = 3
+spawn_chance = 25.0
+chance_increase_per_round = 5.0
+max_spawn_chance = 30.0
+metadata/_custom_type_script = "uid://wc64q0180so1"

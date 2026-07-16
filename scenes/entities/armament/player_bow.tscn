@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3 uid="uid://vwrig3ymv4kb"]
+
+[ext_resource type="Script" uid="uid://jvuxt7ivec42" path="res://scripts/entities/armament/player_bow.gd" id="1_4xj7y"]
+[ext_resource type="PackedScene" uid="uid://c5mcpf7dhegld" path="res://scenes/entities/armament/player_arrow.tscn" id="2_tnt6c"]
+[ext_resource type="Texture2D" uid="uid://ysxdljfmjs75" path="res://sprites/armament/Animated_bow.png" id="2_uu6gh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tnt6c"]
+atlas = ExtResource("2_uu6gh")
+region = Rect2(0, 0, 14, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6gbn"]
+atlas = ExtResource("2_uu6gh")
+region = Rect2(0, 0, 14, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4h5gr"]
+atlas = ExtResource("2_uu6gh")
+region = Rect2(14, 0, 14, 26)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jvhl5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tnt6c")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h6gbn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4h5gr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h6gbn")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 8.0
+}]
+
+[node name="PlayerBow" type="Node2D"]
+script = ExtResource("1_4xj7y")
+projectile_scene = ExtResource("2_tnt6c")
+damage = 1
+attack_cooldown = 0.7
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_jvhl5")
+autoplay = "default"
+
+[node name="FirePoint" type="Marker2D" parent="."]

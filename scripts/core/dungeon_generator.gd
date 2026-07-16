@@ -1,0 +1,485 @@
+extends Node2D
+
+# ==============================
+# DIRECCIONES
+# ==============================
+const N := 1
+const S := 2
+const E := 4
+const W := 8
+
+const DIRS := {
+	N: Vector2i(0, -1),
+	S: Vector2i(0, 1),
+	E: Vector2i(1, 0),
+	W: Vector2i(-1, 0)
+}
+
+const OPPOSITE := {
+	N: S,
+	S: N,
+	E: W,
+	W: E
+}
+
+const DOOR_NAMES := {
+	N: "Up",
+	S: "Down",
+	E: "Right",
+	W: "Left"
+}
+
+const START_ROOM_DIR := W
+# ==============================
+# CONFIG
+# ==============================
+@export var room_size := Vector2(448, 368) # 28x23 tiles de 16
+@export var start_room_size := Vector2(192, 112) # 12x7 tiles de 16
+@export var room_spacing := 64
+@export var min_rooms := 6
+@export var max_rooms := 8
+
+@export var room_scenes: Array[PackedScene] = []
+@export var corridor_tile_texture: Texture2D
+@export var corridor_tile_size := 64
+@export var corridor_width := 3
+
+
+@export var start_room_scene: PackedScene
+@export var fallback_player_scene: PackedScene
+
+@onready var camera: Camera2D = $Camera2D
+
+var player_node: PlayerBase = null
+var start_room_node: Node2D
+
+
+# ==============================
+# DATA
+# ==============================
+var grid: Dictionary = {}
+var room_positions: Array[Vector2i] = []
+var room_nodes: Dictionary = {}
+
+var corridor_container: Node2D
+var used_corridor_tiles: Dictionary = {}
+
+
+func _ready() -> void:
+	randomize()
+
+	if room_scenes.is_empty():
+		push_error("Falta asignar room_scenes.")
+		return
+
+	if corridor_tile_texture == null:
+		create_temp_texture()
+
+	generate_dungeon()
+	spawn_rooms()
+	spawn_start_room()
+	spawn_corridors()
+	spawn_start_corridor()
+	spawn_initial_player()
+	
+
+# ==============================
+# GENERAR DUNGEON
+# ==============================
+func generate_dungeon():
+	grid.clear()
+	room_positions.clear()
+
+	var target = randi_range(min_rooms, max_rooms)
+
+	var start := Vector2i(0, 0)
+	var reserved_start_room_cell := start + DIRS[START_ROOM_DIR]
+
+	grid[start] = true
+	room_positions.append(start)
+
+	var frontier = [start]
+
+	while room_positions.size() < target and not frontier.is_empty():
+		var current = frontier.pick_random()
+
+		var dirs = DIRS.keys()
+		dirs.shuffle()
+
+		var created_room := false
+
+		for dir in dirs:
+			var next = current + DIRS[dir]
+
+			# Esta celda queda reservada para el cuarto inicial.
+			if next == reserved_start_room_cell:
+				continue
+
+			if grid.has(next):
+				continue
+
+			grid[next] = true
+			room_positions.append(next)
+			frontier.append(next)
+			created_room = true
+
+			if room_positions.size() >= target:
+				break
+
+		if not created_room:
+			frontier.erase(current)
+
+func spawn_start_room():
+	if start_room_scene == null:
+		push_error("Falta asignar start_room_scene.")
+		return
+
+	if not room_nodes.has(Vector2i(0, 0)):
+		push_error("No existe la primera sala normal.")
+		return
+
+	var first_room := room_nodes[Vector2i(0, 0)] as Node2D
+
+	start_room_node = start_room_scene.instantiate()
+	add_child(start_room_node)
+
+	if start_room_node.has_method("set_doors"):
+		start_room_node.set_doors(false, false, false, true)
+
+	start_room_node.global_position = first_room.global_position + Vector2(-1000, 0)
+
+	var first_left_door := get_door_world_position(first_room, "Left")
+	var start_right_door := get_door_world_position(start_room_node, "Right")
+
+	var desired_start_right_door_pos := first_left_door - Vector2(room_spacing, 0)
+	var offset := desired_start_right_door_pos - start_right_door
+
+	start_room_node.global_position += offset
+		
+# ==============================
+# SPAWN ROOMS
+# ==============================
+func spawn_rooms():
+	room_nodes.clear()
+
+	for pos in room_positions:
+		var selected_room_scene := get_random_room_scene()
+
+		if selected_room_scene == null:
+			continue
+
+		var room = selected_room_scene.instantiate()
+		add_child(room)
+
+		room.position = Vector2(
+			pos.x * (room_size.x + room_spacing),
+			pos.y * (room_size.y + room_spacing)
+		)
+
+		room_nodes[pos] = room
+
+		var up = grid.has(pos + DIRS[N])
+		var down = grid.has(pos + DIRS[S])
+		var right = grid.has(pos + DIRS[E])
+		var left = grid.has(pos + DIRS[W])
+		
+		if pos == Vector2i(0, 0):
+			left = true
+
+		if room.has_method("set_doors"):
+			room.set_doors(up, down, left, right)
+
+
+func grid_to_world(pos: Vector2i) -> Vector2:
+	return Vector2(
+		pos.x * (room_size.x + room_spacing),
+		pos.y * (room_size.y + room_spacing)
+	)
+
+
+# ==============================
+# SPAWN CORRIDORS
+# ==============================
+func spawn_corridors() -> void:
+	if corridor_container != null:
+		corridor_container.queue_free()
+
+	corridor_container = Node2D.new()
+	corridor_container.name = "Corridors"
+	add_child(corridor_container)
+
+	used_corridor_tiles.clear()
+
+	var connected: Dictionary = {}
+
+	for pos in room_positions:
+		for dir in DIRS.keys():
+			var neighbor: Vector2i = pos + DIRS[dir]
+
+			if not grid.has(neighbor):
+				continue
+
+			var key := get_connection_key(pos, neighbor)
+
+			if connected.has(key):
+				continue
+
+			connected[key] = true
+			create_corridor_between(pos, neighbor, dir)
+
+
+func get_connection_key(a: Vector2i, b: Vector2i) -> String:
+	var first := a
+	var second := b
+
+	if b.x < a.x or b.x == a.x and b.y < a.y:
+		first = b
+		second = a
+
+	return "%s:%s" % [first, second]
+
+
+# ==============================
+# PASILLO ENTRE SALAS
+# ==============================
+func create_corridor_between(a: Vector2i, b: Vector2i, dir_from_a: int) -> void:
+	if not room_nodes.has(a) or not room_nodes.has(b):
+		push_warning("No existen nodos de sala para conectar: %s -> %s" % [a, b])
+		return
+
+	var room_a := room_nodes[a] as Node2D
+	var room_b := room_nodes[b] as Node2D
+
+	var door_a_name: String = DOOR_NAMES[dir_from_a]
+	var door_b_name: String = DOOR_NAMES[OPPOSITE[dir_from_a]]
+
+	var start := get_door_world_position(room_a, door_a_name)
+	var end := get_door_world_position(room_b, door_b_name)
+
+	create_corridor_path(start, end, dir_from_a)
+
+
+func get_door_world_position(room: Node2D, door_name: String) -> Vector2:
+	var path := "Doors/" + door_name
+
+	if not room.has_node(path):
+		push_warning("La sala %s no tiene puerta: %s" % [room.name, path])
+		return room.global_position
+
+	var door := room.get_node(path) as Node2D
+	return door.global_position
+
+
+# ==============================
+# CREAR PASILLO
+# ==============================
+func create_corridor_path(start: Vector2, end: Vector2, dir_from_a: int) -> void:
+	start = snap_to_tile(start)
+	end = snap_to_tile(end)
+
+	# Para salas vecinas debería ser recto. Si las puertas no quedan perfectamente
+	# alineadas, se crea un pasillo en L para que no falle visualmente.
+	if is_horizontal(dir_from_a):
+		var middle := Vector2(end.x, start.y)
+		create_corridor_segment(start, middle)
+		create_corridor_segment(middle, end)
+	else:
+		var middle := Vector2(start.x, end.y)
+		create_corridor_segment(start, middle)
+		create_corridor_segment(middle, end)
+
+
+func create_corridor_segment(start: Vector2, end: Vector2) -> void:
+	var diff := end - start
+
+	if diff.length() < 1.0:
+		spawn_corridor_stamp(start, Vector2.RIGHT)
+		return
+
+	var direction := diff.normalized()
+	var distance := diff.length()
+	var steps := int(ceil(distance / float(corridor_tile_size)))
+
+	for i in range(steps + 1):
+		var t := float(i) / float(max(steps, 1))
+		var center := start.lerp(end, t)
+		center = snap_to_tile(center)
+
+		spawn_corridor_stamp(center, direction)
+
+func spawn_start_corridor():
+	if start_room_node == null:
+		return
+
+	if not room_nodes.has(Vector2i(0, 0)):
+		return
+
+	var first_room := room_nodes[Vector2i(0, 0)] as Node2D
+
+	var start_door_pos := get_door_world_position(start_room_node, "Right")
+	var first_room_door_pos := get_door_world_position(first_room, "Left")
+
+	create_corridor_path(start_door_pos, first_room_door_pos, E)
+	
+func spawn_corridor_stamp(center: Vector2, direction: Vector2) -> void:
+	var perp := Vector2(-direction.y, direction.x)
+
+	if abs(direction.x) > abs(direction.y):
+		perp = Vector2.UP
+	else:
+		perp = Vector2.RIGHT
+
+	var radius := int(floor(corridor_width / 2.0))
+
+	for offset_index in range(-radius, radius + 1):
+		var tile_pos := center + perp * corridor_tile_size * offset_index
+		spawn_corridor_tile(tile_pos)
+
+
+func spawn_corridor_tile(pos: Vector2) -> void:
+	pos = snap_to_tile(pos)
+
+	var tile_key := Vector2i(
+		int(round(pos.x / corridor_tile_size)),
+		int(round(pos.y / corridor_tile_size))
+	)
+
+	if used_corridor_tiles.has(tile_key):
+		return
+
+	used_corridor_tiles[tile_key] = true
+
+	var sprite := Sprite2D.new()
+	sprite.texture = corridor_tile_texture
+	sprite.centered = true
+	sprite.position = pos
+
+	corridor_container.add_child(sprite)
+
+
+func snap_to_tile(pos: Vector2) -> Vector2:
+	return Vector2(
+		round(pos.x / corridor_tile_size) * corridor_tile_size,
+		round(pos.y / corridor_tile_size) * corridor_tile_size
+	)
+
+
+func is_horizontal(dir: int) -> bool:
+	return dir == E or dir == W
+
+
+# ==============================
+# TEXTURA DEBUG
+# ==============================
+func create_temp_texture() -> void:
+	var img := Image.create(corridor_tile_size, corridor_tile_size, false, Image.FORMAT_RGBA8)
+	img.fill(Color.YELLOW)
+	corridor_tile_texture = ImageTexture.create_from_image(img)
+
+func get_random_room_scene() -> PackedScene:
+	if room_scenes.is_empty():
+		push_error("No hay escenas de salas asignadas en room_scenes.")
+		return null
+
+	var valid_rooms := room_scenes.filter(func(scene): return scene != null)
+
+	if valid_rooms.is_empty():
+		push_error("Todas las escenas en room_scenes están vacías.")
+		return null
+
+	return valid_rooms.pick_random()
+
+func spawn_player() -> void:
+	var scene_to_spawn: PackedScene = fallback_player_scene
+
+	if GameManager.selected_character and GameManager.selected_character.player_scene:
+		scene_to_spawn = GameManager.selected_character.player_scene
+
+	if scene_to_spawn == null:
+		push_error("No hay player_scene seleccionado ni fallback_player_scene.")
+		return
+
+	player_node = scene_to_spawn.instantiate()
+	add_child(player_node)
+
+	var spawn_pos := global_position
+
+	if start_room_node and start_room_node.has_node("PlayerSpawn"):
+		spawn_pos = start_room_node.get_node("PlayerSpawn").global_position
+	elif start_room_node:
+		spawn_pos = start_room_node.global_position
+
+	player_node.global_position = spawn_pos
+
+	if camera:
+		camera.target = player_node
+
+	if player_node.has_method("apply_character_data"):
+		player_node.apply_character_data(GameManager.selected_character)
+
+func spawn_player_at(spawn_position: Vector2) -> void:
+	var scene_to_spawn: PackedScene = fallback_player_scene
+
+	if GameManager.selected_character and GameManager.selected_character.player_scene:
+		scene_to_spawn = GameManager.selected_character.player_scene
+
+	if scene_to_spawn == null:
+		push_error("No hay escena de player asignada.")
+		return
+
+	player_node = scene_to_spawn.instantiate()
+	add_child(player_node)
+
+	player_node.global_position = spawn_position
+
+	GameManager.register_player(player_node)
+	GameManager.restore_player_state(player_node)
+
+	if player_node.has_signal("died_"):
+		player_node.died_.connect(_on_player_died)
+
+	if camera:
+		camera.target = player_node
+
+	print("Player creado en: ", spawn_position)
+
+		
+func _on_player_died() -> void:
+	print("Player murió")
+
+	GameManager.save_player_state(player_node)
+	GameManager.unregister_player(player_node)
+
+	GameManager.remaining_lives -= 1
+	print("Vidas restantes: ", GameManager.remaining_lives)
+
+	if GameManager.remaining_lives <= 0:
+		game_over()
+		return
+
+	await get_tree().create_timer(1.0).timeout
+
+	var respawn_pos := GameManager.current_checkpoint_position
+
+	if respawn_pos == Vector2.ZERO:
+		respawn_pos = get_default_spawn_position()
+
+	spawn_player_at(respawn_pos)
+	
+func spawn_initial_player() -> void:
+	var spawn_pos := get_default_spawn_position()
+	GameManager.current_checkpoint_position = spawn_pos
+	spawn_player_at(spawn_pos)
+	
+func game_over() -> void:
+	print("GAME OVER")
+	get_tree().change_scene_to_file("res://scenes/ui/game_over.tscn")
+
+func get_default_spawn_position() -> Vector2:
+	if start_room_node and start_room_node.has_node("PlayerSpawn"):
+		return start_room_node.get_node("PlayerSpawn").global_position
+
+	if start_room_node:
+		return start_room_node.global_position
+
+	return global_position

@@ -1,0 +1,75 @@
+[gd_scene load_steps=7 format=3 uid="uid://chy5vih55418h"]
+
+[ext_resource type="Script" uid="uid://dd1l2wiiu243m" path="res://scripts/entities/armament/enemy_arrow.gd" id="1_30mst"]
+[ext_resource type="Texture2D" uid="uid://bs1h60awuydd5" path="res://sprites/armament/rock.png" id="2_30mst"]
+
+[sub_resource type="Animation" id="Animation_30mst"]
+resource_name = "rotate"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 3.14159, 6.28319]
+}
+
+[sub_resource type="Animation" id="Animation_x8y61"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x8y61"]
+_data = {
+&"RESET": SubResource("Animation_x8y61"),
+&"rotate": SubResource("Animation_30mst")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_30mst"]
+radius = 4.0
+
+[node name="Enemy_rock" type="Node2D"]
+z_index = 100
+script = ExtResource("1_30mst")
+speed = 280.0
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D"]
+position = Vector2(1, 0)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_30mst")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_x8y61")
+}
+autoplay = "rotate"
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_30mst")
+debug_color = Color(0, 1, 0, 0.419608)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0, 2.38419e-07)
+scale = Vector2(0.5, 0.4)

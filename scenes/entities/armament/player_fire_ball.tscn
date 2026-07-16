@@ -1,0 +1,66 @@
+[gd_scene load_steps=9 format=3 uid="uid://ovu70biff1i5"]
+
+[ext_resource type="Script" uid="uid://crue2akcp8262" path="res://scripts/entities/armament/player_arrow.gd" id="1_pnxjd"]
+[ext_resource type="Texture2D" uid="uid://d37e6p5kxmkl2" path="res://sprites/armament/Dark_projectile/Fire_ball_moving.png" id="2_gg84l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pnxjd"]
+size = Vector2(9, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lf8b"]
+atlas = ExtResource("2_gg84l")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j81ej"]
+atlas = ExtResource("2_gg84l")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8euum"]
+atlas = ExtResource("2_gg84l")
+region = Rect2(100, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uo4hw"]
+atlas = ExtResource("2_gg84l")
+region = Rect2(150, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1e1m0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1lf8b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j81ej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8euum")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uo4hw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Player_fire_ball" type="Node2D"]
+z_index = 100
+script = ExtResource("1_pnxjd")
+rotation_offset = 1.571
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(1.5, -0.5)
+shape = SubResource("RectangleShape2D_pnxjd")
+debug_color = Color(0, 1, 0, 0.419608)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1, -1)
+scale = Vector2(0.58, 0.58)
+sprite_frames = SubResource("SpriteFrames_1e1m0")
+autoplay = "default"
+frame_progress = 0.985477

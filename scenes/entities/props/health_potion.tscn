@@ -1,0 +1,69 @@
+[gd_scene load_steps=9 format=3 uid="uid://jyxl0gy5j0hc"]
+
+[ext_resource type="Script" uid="uid://b163mm67lo5us" path="res://scripts/entities/base/potion_base.gd" id="1_2ntk8"]
+[ext_resource type="Texture2D" uid="uid://du6rw81ulxgcc" path="res://sprites/armament/health_potion.png" id="1_g17fr"]
+[ext_resource type="Resource" uid="uid://d0si7befax1kb" path="res://scripts/resources/potions/health_potion.tres" id="2_a2eff"]
+[ext_resource type="AudioStream" uid="uid://bg67pmbmdbp04" path="res://Sounds/Effects/health_potion.wav" id="4_2iwrb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2ntk8"]
+radius = 6.0
+
+[sub_resource type="Animation" id="Animation_2iwrb"]
+resource_name = "bounce"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -5)]
+}
+
+[sub_resource type="Animation" id="Animation_8pbht"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8pbht"]
+_data = {
+&"RESET": SubResource("Animation_8pbht"),
+&"bounce": SubResource("Animation_2iwrb")
+}
+
+[node name="HealthPotion" type="Area2D" node_paths=PackedStringArray("pick_up_sound")]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_2ntk8")
+potion_data = ExtResource("2_a2eff")
+pick_up_sound = NodePath("AudioStreamPlayer")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_2ntk8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_g17fr")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_2iwrb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_8pbht")
+}
+autoplay = "bounce"

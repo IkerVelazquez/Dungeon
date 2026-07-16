@@ -1,0 +1,85 @@
+[gd_scene load_steps=8 format=3 uid="uid://h2n1t6gaftn5"]
+
+[ext_resource type="Script" uid="uid://ddxane68esak4" path="res://scripts/entities/armament/sword.gd" id="1_4w4xb"]
+[ext_resource type="Texture2D" uid="uid://di1jaqv6t8bou" path="res://sprites/armament/maze.png" id="2_m8d8f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2q605"]
+size = Vector2(8, 20)
+
+[sub_resource type="Animation" id="Animation_3cyax"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_4w4xb"]
+resource_name = "spin"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="Animation" id="Animation_cwa1b"]
+resource_name = "sweep"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.785398, 0.785398, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3cyax"]
+_data = {
+&"RESET": SubResource("Animation_3cyax"),
+&"spin": SubResource("Animation_4w4xb"),
+&"sweep": SubResource("Animation_cwa1b")
+}
+
+[node name="Maze" type="Node2D"]
+script = ExtResource("1_4w4xb")
+damage = 16
+attack_animation = "spin"
+attack_cooldown = 1.7
+time_to_activate_collision = 0.001
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_m8d8f")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_2q605")
+debug_color = Color(0.994261, 0, 0.224913, 0.42)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_3cyax")
+}
+speed_scale = 5.0

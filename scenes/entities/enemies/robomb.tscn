@@ -1,0 +1,136 @@
+[gd_scene load_steps=19 format=3 uid="uid://bj3a6xax8i5f8"]
+
+[ext_resource type="Script" uid="uid://dc2ntwcb0km5w" path="res://scripts/entities/enemies/robomb.gd" id="1_0kxe8"]
+[ext_resource type="Texture2D" uid="uid://bijl0hglxvm7y" path="res://sprites/dungeon_robomb_idle.png" id="1_l8stl"]
+[ext_resource type="Texture2D" uid="uid://c6xh1oo2r0kee" path="res://sprites/dungeon_robomb_death.png" id="1_rbv1j"]
+[ext_resource type="Texture2D" uid="uid://pi8wy5rhfgeq" path="res://sprites/dungeon_robom_walking.png" id="3_0kxe8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7y846"]
+atlas = ExtResource("1_rbv1j")
+region = Rect2(0, 0, 26, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obffv"]
+atlas = ExtResource("1_rbv1j")
+region = Rect2(26, 0, 26, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wp572"]
+atlas = ExtResource("1_rbv1j")
+region = Rect2(0, 39, 26, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_och8n"]
+atlas = ExtResource("1_rbv1j")
+region = Rect2(26, 39, 26, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vndb7"]
+atlas = ExtResource("1_l8stl")
+region = Rect2(0, 0, 26, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vijfx"]
+atlas = ExtResource("1_l8stl")
+region = Rect2(26, 0, 26, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1socd"]
+atlas = ExtResource("1_l8stl")
+region = Rect2(52, 0, 26, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40ow1"]
+atlas = ExtResource("1_l8stl")
+region = Rect2(0, 43, 26, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7a4ml"]
+atlas = ExtResource("3_0kxe8")
+region = Rect2(0, 0, 26, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqx2c"]
+atlas = ExtResource("3_0kxe8")
+region = Rect2(26, 0, 26, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ahd3"]
+atlas = ExtResource("3_0kxe8")
+region = Rect2(52, 0, 26, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2vxs"]
+atlas = ExtResource("3_0kxe8")
+region = Rect2(0, 43, 26, 43)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_obffv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7y846")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obffv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wp572")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_och8n")
+}],
+"loop": true,
+"name": &"death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vndb7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vijfx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1socd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40ow1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7a4ml")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqx2c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ahd3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2vxs")
+}],
+"loop": true,
+"name": &"walking",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dsfcd"]
+radius = 12.0416
+
+[node name="Robomb" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 4
+collision_mask = 57
+script = ExtResource("1_0kxe8")
+max_health = 20
+current_health = 20
+speed = 60.0
+damage = 1
+
+[node name="Animations" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_obffv")
+animation = &"walking"
+autoplay = "idle"
+frame_progress = 0.802171
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_dsfcd")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+
+[node name="Explosion_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion_area"]

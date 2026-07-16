@@ -1,0 +1,93 @@
+[gd_scene load_steps=10 format=3 uid="uid://pkmvbcqg7l6x"]
+
+[ext_resource type="Script" uid="uid://uo4ux5pyhbbv" path="res://scripts/systems/weapon_pickup.gd" id="1_5c7bl"]
+[ext_resource type="Texture2D" uid="uid://de0tor41sxl1c" path="res://sprites/effects/light.png" id="2_easvb"]
+[ext_resource type="FontFile" uid="uid://db35ttterqnpj" path="res://resources/pixel_art_font.ttf" id="3_114ew"]
+
+[sub_resource type="Animation" id="Animation_gyspj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_114ew"]
+resource_name = "drop"
+length = 2.0
+
+[sub_resource type="Animation" id="Animation_easvb"]
+resource_name = "floating"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -6)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xxqwd"]
+_data = {
+&"RESET": SubResource("Animation_gyspj"),
+&"drop": SubResource("Animation_114ew"),
+&"floating": SubResource("Animation_easvb")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_easvb"]
+radius = 22.0014
+
+[sub_resource type="LabelSettings" id="LabelSettings_gyspj"]
+font = ExtResource("3_114ew")
+font_size = 100
+
+[node name="WeaponPickup" type="Area2D"]
+z_index = 100
+position = Vector2(8, -12.8529)
+scale = Vector2(0.6, 0.6)
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_5c7bl")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_xxqwd")
+}
+autoplay = "floating"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.333334, -3.33333)
+shape = SubResource("CircleShape2D_easvb")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(0, -3.5785)
+energy = 0.5
+texture = ExtResource("2_easvb")
+texture_scale = 0.03
+
+[node name="PromptLabel" type="Label" parent="."]
+offset_left = -56.6667
+offset_top = -38.5785
+offset_right = -16.6667
+offset_bottom = 140.421
+scale = Vector2(0.1, 0.1)
+text = "
+"
+label_settings = SubResource("LabelSettings_gyspj")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemySpawnData" load_steps=3 format=3 uid="uid://bftnnj6w03fok"]
+
+[ext_resource type="PackedScene" uid="uid://tw7mq2q0wn5j" path="res://scenes/entities/enemies/skeleton.tscn" id="1_tni1d"]
+[ext_resource type="Script" uid="uid://wc64q0180so1" path="res://scripts/resources/enemy_spawn_data.gd" id="2_p3tyy"]
+
+[resource]
+script = ExtResource("2_p3tyy")
+enemy_name = "Esqueleto"
+enemy_scene = ExtResource("1_tni1d")
+min_count = 1
+max_count = 3
+spawn_chance = 100.0
+chance_increase_per_round = 0.0
+max_spawn_chance = 90.0
+metadata/_custom_type_script = "uid://wc64q0180so1"

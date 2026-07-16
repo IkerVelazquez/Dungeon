@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3 uid="uid://degx8ljne1ftd"]
+
+[ext_resource type="Script" uid="uid://bkgucy18ngprp" path="res://scripts/entities/armament/ranged_weapon.gd" id="1_1edv0"]
+[ext_resource type="PackedScene" uid="uid://chy5vih55418h" path="res://scenes/entities/armament/enemy_rock.tscn" id="2_1edv0"]
+[ext_resource type="Texture2D" uid="uid://ysxdljfmjs75" path="res://sprites/armament/Animated_bow.png" id="3_e6w68"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g3xpn"]
+atlas = ExtResource("3_e6w68")
+region = Rect2(0, 0, 14, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e81c5"]
+atlas = ExtResource("3_e6w68")
+region = Rect2(0, 0, 14, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5mb6y"]
+atlas = ExtResource("3_e6w68")
+region = Rect2(14, 0, 14, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hses0"]
+atlas = ExtResource("3_e6w68")
+region = Rect2(0, 0, 14, 26)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_54ydj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g3xpn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e81c5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5mb6y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hses0")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 8.0
+}]
+
+[node name="Enemy_rock_hand" type="Node2D"]
+script = ExtResource("1_1edv0")
+projectile_scene = ExtResource("2_1edv0")
+
+[node name="Weapon_animations" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_54ydj")
+animation = &"shoot"
+autoplay = "default"
+
+[node name="Fire_point" type="Marker2D" parent="."]

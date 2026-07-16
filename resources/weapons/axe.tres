@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=5 format=3 uid="uid://cyrvn6s2ncfo8"]
+
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="1_l4yx2"]
+[ext_resource type="Texture2D" uid="uid://dxii05bdauual" path="res://sprites/armament/Axe.png" id="1_qd5ob"]
+[ext_resource type="PackedScene" uid="uid://pkmvbcqg7l6x" path="res://scenes/entities/props/WeaponPickup.tscn" id="2_3l80o"]
+[ext_resource type="PackedScene" uid="uid://060k8hasig1d" path="res://scenes/entities/armament/axe.tscn" id="4_1qepm"]
+
+[resource]
+script = ExtResource("1_l4yx2")
+weapon_name = "Hacha"
+kind = 1
+icon = ExtResource("1_qd5ob")
+weapon_scene = ExtResource("4_1qepm")
+pickup_scene = ExtResource("2_3l80o")
+weapon_distance = 28.0
+weapon_rotation_offset = 0.0
+rarity = 0
+metadata/_custom_type_script = "uid://djhmcwvlwbh1a"

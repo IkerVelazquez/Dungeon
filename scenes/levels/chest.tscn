@@ -1,0 +1,88 @@
+[gd_scene load_steps=15 format=3 uid="uid://b4wbghcjuo8xj"]
+
+[ext_resource type="Script" uid="uid://bwljdnsw6xg8k" path="res://scripts/entities/base/chest.gd" id="1_noo67"]
+[ext_resource type="Resource" uid="uid://8utqebvk6d2g" path="res://scripts/resources/potions/shield_potion.tres" id="2_2x2jg"]
+[ext_resource type="Resource" uid="uid://d0si7befax1kb" path="res://scripts/resources/potions/health_potion.tres" id="3_yqpx4"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_wpjvk"]
+[ext_resource type="Resource" uid="uid://70hvh6pqmt5d" path="res://resources/weapons/knight_sword.tres" id="5_p7xuq"]
+[ext_resource type="Resource" uid="uid://bwvmxya4ckoc5" path="res://resources/weapons/pirate_sword.tres" id="6_lf86u"]
+[ext_resource type="Texture2D" uid="uid://bo0vfhcqul7c2" path="res://sprites/chest.png" id="7_yqpx4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpjvk"]
+atlas = ExtResource("7_yqpx4")
+region = Rect2(0, 0, 20, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqpx4"]
+atlas = ExtResource("7_yqpx4")
+region = Rect2(20, 0, 20, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7xuq"]
+atlas = ExtResource("7_yqpx4")
+region = Rect2(40, 0, 20, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lf86u"]
+atlas = ExtResource("7_yqpx4")
+region = Rect2(0, 23, 20, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0ary"]
+atlas = ExtResource("7_yqpx4")
+region = Rect2(0, 23, 20, 23)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p7xuq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpjvk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpjvk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpjvk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqpx4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqpx4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7xuq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lf86u")
+}],
+"loop": false,
+"name": &"open",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0ary")
+}],
+"loop": true,
+"name": &"opened",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqpx4"]
+size = Vector2(20, 16)
+
+[node name="Chest" type="Area2D"]
+z_index = 100
+script = ExtResource("1_noo67")
+common_loot = Array[Resource]([ExtResource("2_2x2jg"), ExtResource("3_yqpx4")])
+weapon_loot = Array[ExtResource("4_wpjvk")]([ExtResource("5_p7xuq"), ExtResource("6_lf86u")])
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_p7xuq")
+animation = &"open"
+frame = 6
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_yqpx4")
+
+[node name="DropPoint" type="Marker2D" parent="."]
+position = Vector2(0, -16)

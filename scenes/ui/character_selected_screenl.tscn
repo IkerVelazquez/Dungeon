@@ -1,0 +1,127 @@
+[gd_scene load_steps=19 format=3 uid="uid://4xpyvgutmdt3"]
+
+[ext_resource type="Script" uid="uid://bkuvgl854lmab" path="res://scripts/ui/character_select_screen.gd" id="1_3tfko"]
+[ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="2_1mob5"]
+[ext_resource type="Resource" uid="uid://t38kvj6ax2pr" path="res://resources/player/knight_resource.tres" id="3_hwxaa"]
+[ext_resource type="Resource" uid="uid://df5gp5kf6tpwy" path="res://resources/player/valkyrie_resource.tres" id="4_36isr"]
+[ext_resource type="Resource" uid="uid://c3crodg7jy62j" path="res://resources/player/barbarian_resource.tres" id="5_v4nnl"]
+[ext_resource type="Resource" uid="uid://sbhb0rnu2kpb" path="res://resources/player/elf_resource.tres" id="6_7tsxr"]
+[ext_resource type="Resource" uid="uid://hyaeqpvp2c33" path="res://resources/player/pirate_resource.tres" id="7_avkpe"]
+[ext_resource type="Resource" uid="uid://duuu6ihmjxiek" path="res://resources/player/wizard.tres" id="8_1rln5"]
+[ext_resource type="Resource" uid="uid://c1gj8b703hpw0" path="res://resources/player/templar_resource.tres" id="9_3wq2v"]
+[ext_resource type="Resource" uid="uid://cjh21qaneak1b" path="res://resources/player/minotaur_resource.tres" id="10_0y8v4"]
+[ext_resource type="Resource" uid="uid://dbfthhikslegf" path="res://resources/player/cyborg.tres" id="11_wp2tt"]
+[ext_resource type="Resource" uid="uid://c8oa3ch6yos0t" path="res://resources/player/dark_knight.tres" id="12_aa7pc"]
+[ext_resource type="PackedScene" uid="uid://bed6bay3ba3hv" path="res://scenes/ui/character_slot.tscn" id="13_dkydb"]
+[ext_resource type="FontFile" uid="uid://db35ttterqnpj" path="res://resources/pixel_art_font.ttf" id="14_36isr"]
+[ext_resource type="Texture2D" uid="uid://bduv0evw5ah3y" path="res://sprites/UI/dragon_margin.png" id="14_hwxaa"]
+[ext_resource type="Texture2D" uid="uid://bm8u0de165mdk" path="res://sprites/UI/transparent_dragon_panel.png" id="16_v4nnl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_v4nnl"]
+font = ExtResource("14_36isr")
+font_size = 60
+font_color = Color(0.937255, 0.756863, 0.298039, 1)
+outline_size = 20
+outline_color = Color(0.752941, 0.482353, 0.188235, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_36isr"]
+font = ExtResource("14_36isr")
+font_size = 22
+font_color = Color(0.133333, 0.0980392, 0.0823529, 1)
+outline_size = 12
+outline_color = Color(0.964706, 0.898039, 0.705882, 1)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3tfko")
+characters = Array[ExtResource("2_1mob5")]([ExtResource("3_hwxaa"), ExtResource("4_36isr"), ExtResource("5_v4nnl"), ExtResource("6_7tsxr"), ExtResource("7_avkpe"), ExtResource("8_1rln5"), ExtResource("9_3wq2v"), ExtResource("10_0y8v4"), ExtResource("11_wp2tt"), ExtResource("12_aa7pc")])
+character_slot_scene = ExtResource("13_dkydb")
+
+[node name="CharacterGrid" type="GridContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(4, 4)
+columns = 6
+
+[node name="DetailsPanel" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NameLabel" type="Label" parent="DetailsPanel"]
+layout_mode = 0
+offset_left = 1212.0
+offset_top = 126.0
+offset_right = 1252.0
+offset_bottom = 149.0
+label_settings = SubResource("LabelSettings_v4nnl")
+
+[node name="TypeLabel" type="Label" parent="DetailsPanel"]
+layout_mode = 0
+offset_left = 1252.0
+offset_top = 250.0
+offset_right = 1292.0
+offset_bottom = 273.0
+label_settings = SubResource("LabelSettings_36isr")
+
+[node name="DescriptionLabel" type="Label" parent="DetailsPanel"]
+layout_mode = 0
+offset_left = 1270.0
+offset_top = 615.0
+offset_right = 1310.0
+offset_bottom = 638.0
+
+[node name="Preview" type="AnimatedSprite2D" parent="DetailsPanel"]
+position = Vector2(1479, 350)
+scale = Vector2(5, 5)
+
+[node name="BonusesLabel" type="RichTextLabel" parent="DetailsPanel"]
+layout_mode = 0
+offset_left = 1624.0
+offset_top = 286.0
+offset_right = 1830.0
+offset_bottom = 590.0
+
+[node name="UnlockButton" type="Button" parent="DetailsPanel"]
+layout_mode = 0
+offset_left = 804.0
+offset_top = 397.0
+offset_right = 877.0
+offset_bottom = 424.0
+text = "
+"
+
+[node name="StartButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 881.0
+offset_top = 560.0
+offset_right = 929.0
+offset_bottom = 591.0
+text = "jugar"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1496, 131.75)
+scale = Vector2(4, 4)
+texture = ExtResource("14_hwxaa")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.238
+anchor_bottom = 0.062
+offset_right = 1802.82
+offset_bottom = 1018.82
+mouse_filter = 2
+color = Color(0.196078, 0.141176, 0.12549, 1)
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(1494, 742)
+scale = Vector2(5, 2.5)
+texture = ExtResource("16_v4nnl")

@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3 uid="uid://b5nhdnggf5g6k"]
+
+[ext_resource type="Script" uid="uid://cqijdoebnls0m" path="res://scripts/entities/projectiles/enemy_crawl_proyectile.gd" id="1_u62h0"]
+[ext_resource type="Texture2D" uid="uid://dm71t100cqxa1" path="res://sprites/armament/Dark_projectile/Moving.png" id="2_u62h0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vdbof"]
+radius = 6.0208
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rpwn6"]
+atlas = ExtResource("2_u62h0")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ys8x"]
+atlas = ExtResource("2_u62h0")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qa5i"]
+atlas = ExtResource("2_u62h0")
+region = Rect2(100, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4vy4"]
+atlas = ExtResource("2_u62h0")
+region = Rect2(150, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_54jyd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rpwn6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ys8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2qa5i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4vy4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Dark_orbe" type="Node2D"]
+z_index = 100
+script = ExtResource("1_u62h0")
+speed = 30.0
+lifetime = 0.8
+rotation_offset = 0.0
+
+[node name="Hitbox" type="Area2D" parent="."]
+position = Vector2(4, 1)
+collision_layer = 8
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -0.5)
+shape = SubResource("CircleShape2D_vdbof")
+debug_color = Color(0, 1, 0, 0.419608)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 1)
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_54jyd")
+frame_progress = 0.499832

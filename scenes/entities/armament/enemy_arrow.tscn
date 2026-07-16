@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://blxpw0jtr8a14"]
+
+[ext_resource type="Script" uid="uid://dd1l2wiiu243m" path="res://scripts/entities/armament/enemy_arrow.gd" id="1_258mi"]
+[ext_resource type="Texture2D" uid="uid://bphp7gssksj2m" path="res://sprites/armament/arrow.png" id="2_8n3p3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_03rkc"]
+atlas = ExtResource("2_8n3p3")
+region = Rect2(0, 0, 7, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a56qv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_03rkc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8n3p3"]
+size = Vector2(6, 19)
+
+[node name="Enemy_arrow" type="Node2D"]
+z_index = 100
+script = ExtResource("1_258mi")
+speed = 240.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_a56qv")
+autoplay = "default"
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_8n3p3")
+debug_color = Color(0, 1, 0, 0.419608)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]

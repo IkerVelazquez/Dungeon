@@ -1,0 +1,146 @@
+[gd_scene load_steps=21 format=3 uid="uid://bw60gs427rgxh"]
+
+[ext_resource type="Script" uid="uid://bxrl630vyrdj7" path="res://scripts/core/door.gd" id="1_ewl7v"]
+[ext_resource type="Texture2D" uid="uid://dbwuvfa46bgt5" path="res://sprites/effects/smoke/smoke_1.png" id="2_ewl7v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_de05j"]
+size = Vector2(24, 202)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htbgl"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(0, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_de05j"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(64, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1est"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(128, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qu8ah"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(192, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgbfb"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(256, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8c16"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(320, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ritpd"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(384, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5d2xg"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(448, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_35ktt"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(512, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0lxb"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(576, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykxre"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(640, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hf7rc"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(704, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3mxvj"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(768, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uj32j"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(832, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6lty5"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(896, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4rub4"]
+atlas = ExtResource("2_ewl7v")
+region = Rect2(960, 1024, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vg0oe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htbgl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_de05j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1est")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qu8ah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgbfb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8c16")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ritpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5d2xg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_35ktt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0lxb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ykxre")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hf7rc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3mxvj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uj32j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6lty5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4rub4")
+}],
+"loop": false,
+"name": &"default",
+"speed": 24.0
+}]
+
+[node name="Node2D" type="Node2D"]
+position = Vector2(4, 0)
+script = ExtResource("1_ewl7v")
+close_effect_position = Vector2(0, -10)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(0, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_de05j")
+
+[node name="CloseEffect" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_vg0oe")
+frame = 15
+frame_progress = 1.0

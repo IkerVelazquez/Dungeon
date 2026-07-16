@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemySpawnData" load_steps=3 format=3 uid="uid://cwl0lb3s5s0m8"]
+
+[ext_resource type="PackedScene" uid="uid://6o8faqel7lfb" path="res://scenes/entities/enemies/raven.tscn" id="1_aifc3"]
+[ext_resource type="Script" uid="uid://wc64q0180so1" path="res://scripts/resources/enemy_spawn_data.gd" id="2_tqfer"]
+
+[resource]
+script = ExtResource("2_tqfer")
+enemy_name = "Cuervo"
+enemy_scene = ExtResource("1_aifc3")
+min_count = 1
+max_count = 2
+spawn_chance = 70.0
+chance_increase_per_round = 5.0
+max_spawn_chance = 70.0
+metadata/_custom_type_script = "uid://wc64q0180so1"

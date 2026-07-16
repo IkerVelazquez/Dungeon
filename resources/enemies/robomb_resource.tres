@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemySpawnData" load_steps=3 format=3 uid="uid://gg2anusr81l2"]
+
+[ext_resource type="Script" uid="uid://wc64q0180so1" path="res://scripts/resources/enemy_spawn_data.gd" id="1_4bf4t"]
+[ext_resource type="PackedScene" uid="uid://bj3a6xax8i5f8" path="res://scenes/entities/enemies/robomb.tscn" id="1_j5m6w"]
+
+[resource]
+script = ExtResource("1_4bf4t")
+enemy_name = "Robomba"
+enemy_scene = ExtResource("1_j5m6w")
+min_count = 1
+max_count = 2
+spawn_chance = 25.0
+chance_increase_per_round = 10.0
+max_spawn_chance = 50.0
+metadata/_custom_type_script = "uid://wc64q0180so1"

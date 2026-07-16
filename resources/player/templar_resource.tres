@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=13 format=3 uid="uid://c1gj8b703hpw0"]
+
+[ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_3xtb3"]
+[ext_resource type="Texture2D" uid="uid://1bcpmu1nsen4" path="res://sprites/players/Templar_icon.png" id="1_86lgr"]
+[ext_resource type="Texture2D" uid="uid://dc4wfbfwpt4mj" path="res://sprites/players/Templar_locked.png" id="2_ktsth"]
+[ext_resource type="PackedScene" uid="uid://dlrfg2xqoyy04" path="res://scenes/entities/players/templar.tscn" id="3_78agg"]
+[ext_resource type="Texture2D" uid="uid://cddjc4wd0xg4l" path="res://sprites/players/Templar_walk.png" id="4_78agg"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="6_ktsth"]
+[ext_resource type="Resource" uid="uid://70hvh6pqmt5d" path="res://resources/weapons/knight_sword.tres" id="7_78agg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u4xgj"]
+atlas = ExtResource("4_78agg")
+region = Rect2(0, 0, 16, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixvt7"]
+atlas = ExtResource("4_78agg")
+region = Rect2(16, 0, 16, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clejx"]
+atlas = ExtResource("4_78agg")
+region = Rect2(0, 21, 16, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4nvt"]
+atlas = ExtResource("4_78agg")
+region = Rect2(16, 21, 16, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kqsph"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u4xgj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ixvt7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clejx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x4nvt")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[resource]
+script = ExtResource("1_3xtb3")
+character_id = "04"
+character_name = "Templario"
+character_type = 4
+rarity = 1
+description = "Este antiguo caballero hace frente a lo que se le ponga encima.
+Incapaz de retroceder y sentir miedo. Muy buen estratega de
+armas, lo que le da clara ventaja en el campo de batalla"
+icon = ExtResource("1_86lgr")
+locked_icon = ExtResource("2_ktsth")
+preview_frames = SubResource("SpriteFrames_kqsph")
+player_scene = ExtResource("3_78agg")
+unlock_cost = 0
+starter_weapons = Array[ExtResource("6_ktsth")]([ExtResource("7_78agg")])
+starter_selected_weapon_index = 0
+base_health = 6
+base_shield = 3
+base_speed = 90.0
+health_bonus_percent = 10.0
+shield_bonus_percent = 5.0
+speed_bonus_percent = 2.0
+melee_damage_bonus_percent = 10.0
+ranged_damage_bonus_percent = 0.0
+magic_damage_bonus_percent = 0.0
+health_penalty_percent = 0.0
+shield_penalty_percent = 0.0
+speed_penalty_percent = 0.0
+melee_damage_penalty_percent = 0.0
+ranged_damage_penalty_percent = 10.0
+magic_damage_penalty_percent = 10.0
+melee_resistance_penalty_percent = 0.0
+projectile_resistance_penalty_percent = 0.0
+magic_resistance_penalty_percent = 5.0
+melee_resistance_percent = 0.0
+projectile_resistance_percent = 0.0
+magic_resistance_percent = 0.0
+metadata/_custom_type_script = "uid://blqqk4gbm5y0c"

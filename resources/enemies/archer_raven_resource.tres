@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemySpawnData" load_steps=3 format=3 uid="uid://b0ac02pj3naks"]
+
+[ext_resource type="PackedScene" uid="uid://ci8656gta437b" path="res://scenes/entities/enemies/archer_raven.tscn" id="1_2kygs"]
+[ext_resource type="Script" uid="uid://wc64q0180so1" path="res://scripts/resources/enemy_spawn_data.gd" id="1_ria76"]
+
+[resource]
+script = ExtResource("1_ria76")
+enemy_name = "Cuervo Arquero"
+enemy_scene = ExtResource("1_2kygs")
+min_count = 1
+max_count = 3
+spawn_chance = 50.0
+chance_increase_per_round = 10.0
+max_spawn_chance = 80.0
+metadata/_custom_type_script = "uid://wc64q0180so1"

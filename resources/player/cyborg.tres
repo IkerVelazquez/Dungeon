@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=12 format=3 uid="uid://dbfthhikslegf"]
+
+[ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_gt1d7"]
+[ext_resource type="Texture2D" uid="uid://lgjererqo22u" path="res://sprites/players/cyborg_icon.png" id="1_j00dh"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="2_rxcnc"]
+[ext_resource type="Texture2D" uid="uid://cqmx250eg6b5t" path="res://sprites/players/cyborg_locked.png" id="2_y0uh6"]
+[ext_resource type="PackedScene" uid="uid://budmc0b160gyt" path="res://scenes/entities/players/cyborg.tscn" id="3_0o5du"]
+[ext_resource type="Texture2D" uid="uid://bk4xa3ggo5kye" path="res://sprites/players/cyborg_idle.png" id="4_u4ffj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vj3w6"]
+atlas = ExtResource("4_u4ffj")
+region = Rect2(0, 0, 16, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmfu1"]
+atlas = ExtResource("4_u4ffj")
+region = Rect2(16, 0, 16, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7r7dw"]
+atlas = ExtResource("4_u4ffj")
+region = Rect2(0, 22, 16, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkdsf"]
+atlas = ExtResource("4_u4ffj")
+region = Rect2(16, 22, 16, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sbwvj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vj3w6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dmfu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7r7dw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gkdsf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[resource]
+script = ExtResource("1_gt1d7")
+character_id = "cyb"
+character_name = "Cyborg"
+character_type = 1
+rarity = 1
+description = ""
+icon = ExtResource("1_j00dh")
+locked_icon = ExtResource("2_y0uh6")
+preview_frames = SubResource("SpriteFrames_sbwvj")
+player_scene = ExtResource("3_0o5du")
+unlock_cost = 0
+starter_weapons = Array[ExtResource("2_rxcnc")]([])
+starter_selected_weapon_index = 0
+base_health = 6
+base_shield = 3
+base_speed = 90.0
+health_bonus_percent = 0.0
+shield_bonus_percent = 30.0
+speed_bonus_percent = 0.0
+melee_damage_bonus_percent = 0.0
+ranged_damage_bonus_percent = 10.0
+magic_damage_bonus_percent = 0.0
+health_penalty_percent = 0.0
+shield_penalty_percent = 0.0
+speed_penalty_percent = 20.0
+melee_damage_penalty_percent = 30.0
+ranged_damage_penalty_percent = 0.0
+magic_damage_penalty_percent = 0.0
+melee_resistance_penalty_percent = 0.0
+projectile_resistance_penalty_percent = 0.0
+magic_resistance_penalty_percent = 90.0
+melee_resistance_percent = 0.0
+projectile_resistance_percent = 0.0
+magic_resistance_percent = 100.0
+metadata/_custom_type_script = "uid://blqqk4gbm5y0c"

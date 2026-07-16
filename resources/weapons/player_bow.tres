@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=5 format=3 uid="uid://c1cx5pxpccbr4"]
+
+[ext_resource type="Texture2D" uid="uid://b803ni843vq7l" path="res://sprites/armament/bow.png" id="1_6rpun"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="1_wtp7o"]
+[ext_resource type="PackedScene" uid="uid://pkmvbcqg7l6x" path="res://scenes/entities/props/WeaponPickup.tscn" id="2_75mil"]
+[ext_resource type="PackedScene" uid="uid://vwrig3ymv4kb" path="res://scenes/entities/armament/player_bow.tscn" id="4_ney40"]
+
+[resource]
+script = ExtResource("1_wtp7o")
+weapon_name = "Arco"
+kind = 0
+icon = ExtResource("1_6rpun")
+weapon_scene = ExtResource("4_ney40")
+pickup_scene = ExtResource("2_75mil")
+weapon_distance = 18.0
+weapon_rotation_offset = 0.0
+rarity = 0
+metadata/_custom_type_script = "uid://djhmcwvlwbh1a"

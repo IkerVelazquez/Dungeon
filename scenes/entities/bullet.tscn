@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://cy85ee13ta2tr"]
+
+[ext_resource type="Script" uid="uid://cjwj53xqbc3de" path="res://scripts/entities/projectiles/bullet.gd" id="1_ma0cl"]
+[ext_resource type="Texture2D" uid="uid://d0xv1chn0w0c6" path="res://sprites/Player.Enemy.Weapons_sprites.png" id="2_byxw7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r16mb"]
+atlas = ExtResource("2_byxw7")
+region = Rect2(180, 130, 9, 26)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6yx2q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r16mb")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_byxw7"]
+size = Vector2(8, 21)
+
+[node name="Bullet" type="Area2D"]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_ma0cl")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_6yx2q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_byxw7")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

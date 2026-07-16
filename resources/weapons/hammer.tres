@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=5 format=3 uid="uid://behyiege6gain"]
+
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="1_vln4u"]
+[ext_resource type="Texture2D" uid="uid://bxkxcq0lcvb5w" path="res://sprites/armament/Hammer.png" id="1_ytcvd"]
+[ext_resource type="PackedScene" uid="uid://pkmvbcqg7l6x" path="res://scenes/entities/props/WeaponPickup.tscn" id="2_f788u"]
+[ext_resource type="PackedScene" uid="uid://4s46wjgd2btf" path="res://scenes/entities/armament/hammer.tscn" id="4_3w6ll"]
+
+[resource]
+script = ExtResource("1_vln4u")
+weapon_name = "Martillo"
+kind = 1
+icon = ExtResource("1_ytcvd")
+weapon_scene = ExtResource("4_3w6ll")
+pickup_scene = ExtResource("2_f788u")
+weapon_distance = 25.0
+weapon_rotation_offset = 0.21
+metadata/_custom_type_script = "uid://djhmcwvlwbh1a"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=5 format=3 uid="uid://dtdpjwakmyrbq"]
+
+[ext_resource type="Texture2D" uid="uid://bc5a7n1vovv3t" path="res://sprites/armament/Eternal_grudge.png" id="1_gbbo2"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="1_h0ewx"]
+[ext_resource type="PackedScene" uid="uid://pkmvbcqg7l6x" path="res://scenes/entities/props/WeaponPickup.tscn" id="1_hmq1s"]
+[ext_resource type="PackedScene" uid="uid://6ajur6dmoa51" path="res://scenes/entities/armament/eternal_grudge.tscn" id="3_gbbo2"]
+
+[resource]
+script = ExtResource("1_h0ewx")
+weapon_name = "Rencor Eterno"
+kind = 1
+icon = ExtResource("1_gbbo2")
+weapon_scene = ExtResource("3_gbbo2")
+pickup_scene = ExtResource("1_hmq1s")
+weapon_distance = 28.0
+weapon_rotation_offset = 0.0
+rarity = 2
+metadata/_custom_type_script = "uid://djhmcwvlwbh1a"

@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=13 format=3 uid="uid://hyaeqpvp2c33"]
+
+[ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_0520c"]
+[ext_resource type="Texture2D" uid="uid://dusat8fo770am" path="res://sprites/players/Pirate_icon.png" id="1_e45kc"]
+[ext_resource type="Texture2D" uid="uid://f3het3q4pvkr" path="res://sprites/players/Pirate_locked.png" id="2_dx5s6"]
+[ext_resource type="PackedScene" uid="uid://cb6d8xkcpilg6" path="res://scenes/entities/players/pirate.tscn" id="3_dx5s6"]
+[ext_resource type="Texture2D" uid="uid://c20pbd02qgqo" path="res://sprites/players/Pirate_idle.png" id="3_f6t2x"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="6_f6t2x"]
+[ext_resource type="Resource" uid="uid://bwvmxya4ckoc5" path="res://resources/weapons/pirate_sword.tres" id="7_i0irt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0irt"]
+atlas = ExtResource("3_f6t2x")
+region = Rect2(0, 0, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dcscd"]
+atlas = ExtResource("3_f6t2x")
+region = Rect2(14, 0, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ispd6"]
+atlas = ExtResource("3_f6t2x")
+region = Rect2(0, 21, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1h71"]
+atlas = ExtResource("3_f6t2x")
+region = Rect2(14, 21, 14, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4yvwm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0irt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dcscd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ispd6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1h71")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[resource]
+script = ExtResource("1_0520c")
+character_id = "05"
+character_name = "Pirata"
+character_type = 0
+rarity = 1
+description = "Este capitan del mar está en busca del mas grande tesoro existente
+incluso si eso significa pelear sin parar."
+icon = ExtResource("1_e45kc")
+locked_icon = ExtResource("2_dx5s6")
+preview_frames = SubResource("SpriteFrames_4yvwm")
+player_scene = ExtResource("3_dx5s6")
+unlock_cost = 0
+starter_weapons = Array[ExtResource("6_f6t2x")]([ExtResource("7_i0irt")])
+starter_selected_weapon_index = 0
+base_health = 6
+base_shield = 3
+base_speed = 90.0
+health_bonus_percent = 0.0
+shield_bonus_percent = 0.0
+speed_bonus_percent = 0.0
+melee_damage_bonus_percent = 0.0
+ranged_damage_bonus_percent = 0.0
+magic_damage_bonus_percent = 0.0
+health_penalty_percent = 0.0
+shield_penalty_percent = 0.0
+speed_penalty_percent = 0.0
+melee_damage_penalty_percent = 0.0
+ranged_damage_penalty_percent = 0.0
+magic_damage_penalty_percent = 0.0
+melee_resistance_penalty_percent = 0.0
+projectile_resistance_penalty_percent = 0.0
+magic_resistance_penalty_percent = 0.0
+melee_resistance_percent = 0.0
+projectile_resistance_percent = 0.0
+magic_resistance_percent = 0.0
+metadata/_custom_type_script = "uid://blqqk4gbm5y0c"

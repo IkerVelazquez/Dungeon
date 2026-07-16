@@ -1,0 +1,132 @@
+[gd_scene load_steps=12 format=3 uid="uid://vasyafhghbj2"]
+
+[ext_resource type="Texture2D" uid="uid://c118jnf36ou73" path="res://sprites/Gold_border.png" id="1_uxa1y"]
+[ext_resource type="Script" uid="uid://bn4bskxgw046d" path="res://scripts/systems/player_ui.gd" id="1_wa5dm"]
+[ext_resource type="Texture2D" uid="uid://544n6ftkkcjj" path="res://sprites/coin_icon.png" id="2_mubco"]
+[ext_resource type="AudioStream" uid="uid://cdgnyspvkcyck" path="res://Sounds/Effects/coin.mp3" id="3_jxkgi"]
+[ext_resource type="Texture2D" uid="uid://ok0loupds5to" path="res://sprites/UI/stats_container.png" id="3_wa5dm"]
+[ext_resource type="FontFile" uid="uid://db35ttterqnpj" path="res://resources/pixel_art_font.ttf" id="5_ebtiw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wa5dm"]
+bg_color = Color(0.180005, 0.180005, 0.180005, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mubco"]
+bg_color = Color(0.694118, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ebtiw"]
+bg_color = Color(0.180392, 0.180392, 0.180392, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jxkgi"]
+bg_color = Color(0, 0.336257, 0.752852, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jxkgi"]
+font = ExtResource("5_ebtiw")
+
+[node name="CanvasLayer" type="CanvasLayer"]
+scale = Vector2(4, 4)
+transform = Transform2D(4, 0, 0, 4, 0, 0)
+
+[node name="PlayerUI" type="Control" parent="."]
+z_index = 1000
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -44.25
+offset_top = -52.0
+offset_right = -44.25
+offset_bottom = -52.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_wa5dm")
+flying_coin_texture = ExtResource("2_mubco")
+coin_collect_sound = ExtResource("3_jxkgi")
+
+[node name="Equipment" type="Control" parent="PlayerUI"]
+anchors_preset = 0
+offset_left = 986.0
+offset_top = 222.0
+offset_right = 1026.0
+offset_bottom = 262.0
+
+[node name="EquipmentSlot" type="Sprite2D" parent="PlayerUI/Equipment"]
+texture = ExtResource("1_uxa1y")
+
+[node name="Icon" type="Sprite2D" parent="PlayerUI/Equipment/EquipmentSlot"]
+
+[node name="EquipmentSlot2" type="Sprite2D" parent="PlayerUI/Equipment"]
+position = Vector2(-48, 49)
+texture = ExtResource("1_uxa1y")
+
+[node name="Icon" type="Sprite2D" parent="PlayerUI/Equipment/EquipmentSlot2"]
+
+[node name="Stats" type="Control" parent="PlayerUI"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(3, 3)
+
+[node name="HealthContainer" type="Sprite2D" parent="PlayerUI/Stats"]
+position = Vector2(62.3333, 50.6667)
+texture = ExtResource("3_wa5dm")
+
+[node name="HealthBar" type="ProgressBar" parent="PlayerUI/Stats/HealthContainer"]
+z_index = -1
+offset_left = -20.0
+offset_top = -2.0
+offset_right = 380.0
+offset_bottom = 35.0
+scale = Vector2(0.1, 0.1)
+theme_override_styles/background = SubResource("StyleBoxFlat_wa5dm")
+theme_override_styles/fill = SubResource("StyleBoxFlat_mubco")
+max_value = 6.0
+step = 1.0
+rounded = true
+show_percentage = false
+
+[node name="ShieldContainer" type="Sprite2D" parent="PlayerUI/Stats"]
+position = Vector2(65.6667, 64)
+texture = ExtResource("3_wa5dm")
+
+[node name="ShiedlBar" type="ProgressBar" parent="PlayerUI/Stats/ShieldContainer"]
+z_index = -1
+offset_left = -20.0
+offset_top = -2.0
+offset_right = 380.0
+offset_bottom = 31.0
+scale = Vector2(0.1, 0.1)
+theme_override_styles/background = SubResource("StyleBoxFlat_ebtiw")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jxkgi")
+max_value = 6.0
+step = 1.0
+show_percentage = false
+
+[node name="CoinCounter" type="Control" parent="PlayerUI"]
+anchors_preset = 0
+offset_left = 288.0
+offset_top = 131.5
+offset_right = 328.0
+offset_bottom = 171.5
+scale = Vector2(0.7, 0.7)
+
+[node name="CoinIcon" type="TextureRect" parent="PlayerUI/CoinCounter"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_mubco")
+
+[node name="CoinLabel" type="Label" parent="PlayerUI/CoinCounter"]
+layout_mode = 0
+offset_left = 45.5
+offset_top = 23.0
+offset_right = 85.5
+offset_bottom = 46.0
+label_settings = SubResource("LabelSettings_jxkgi")
+
+[node name="LootToastContainer" type="VBoxContainer" parent="PlayerUI"]
+layout_mode = 0
+offset_left = 310.5
+offset_top = 195.0
+offset_right = 350.5
+offset_bottom = 235.0

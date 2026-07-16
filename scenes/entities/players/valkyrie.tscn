@@ -1,0 +1,115 @@
+[gd_scene load_steps=19 format=3 uid="uid://cy38o83q33g6o"]
+
+[ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_p3gjy"]
+[ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_cvaay"]
+[ext_resource type="PackedScene" uid="uid://dvioywtfe346k" path="res://scenes/entities/armament/sword.tscn" id="3_svehq"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_165tr"]
+[ext_resource type="Resource" uid="uid://cyrvn6s2ncfo8" path="res://resources/weapons/axe.tres" id="5_eiav5"]
+[ext_resource type="Texture2D" uid="uid://3dedtlfeloq6" path="res://sprites/players/Valkyrie_idle.png" id="8_eiav5"]
+[ext_resource type="Texture2D" uid="uid://knb1wtsx2pk6" path="res://sprites/players/Valkyrie_walk.png" id="8_p3gjy"]
+[ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="9_e7d87"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eiav5"]
+atlas = ExtResource("8_eiav5")
+region = Rect2(0, 0, 17, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3gjy"]
+atlas = ExtResource("8_eiav5")
+region = Rect2(17, 0, 17, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvaay"]
+atlas = ExtResource("8_eiav5")
+region = Rect2(0, 26, 17, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svehq"]
+atlas = ExtResource("8_eiav5")
+region = Rect2(17, 26, 17, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_165tr"]
+atlas = ExtResource("8_p3gjy")
+region = Rect2(0, 0, 17, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1invj"]
+atlas = ExtResource("8_p3gjy")
+region = Rect2(17, 0, 17, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ic5oj"]
+atlas = ExtResource("8_p3gjy")
+region = Rect2(0, 26, 17, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfvbd"]
+atlas = ExtResource("8_p3gjy")
+region = Rect2(17, 26, 17, 26)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1invj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eiav5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p3gjy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvaay")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svehq")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_165tr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1invj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ic5oj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfvbd")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p3gjy"]
+size = Vector2(10, 18)
+
+[node name="Valkyrie" type="CharacterBody2D" groups=["player"]]
+z_index = 3
+position = Vector2(558, 272)
+collision_layer = 2
+collision_mask = 49
+script = ExtResource("1_p3gjy")
+bullet_scene = ExtResource("2_cvaay")
+sword_scene = ExtResource("3_svehq")
+starter_weapons = Array[ExtResource("4_165tr")]([ExtResource("5_eiav5")])
+max_health = 6
+current_health = 6
+speed = 90.0
+metadata/_edit_group_ = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(4, 4)
+
+[node name="PlayerUI" parent="Camera2D" instance=ExtResource("9_e7d87")]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1invj")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 2)
+shape = SubResource("RectangleShape2D_p3gjy")
+
+[node name="WeaponPivot" type="Node2D" parent="."]
+
+[node name="WeaponHolder" type="Node2D" parent="WeaponPivot"]
+
+[node name="Muzzle" type="Marker2D" parent="."]

@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://b64nftjljaf7d"]
+
+[ext_resource type="Script" uid="uid://jvuxt7ivec42" path="res://scripts/entities/armament/player_bow.gd" id="1_fj8oe"]
+[ext_resource type="PackedScene" uid="uid://ovu70biff1i5" path="res://scenes/entities/armament/player_fire_ball.tscn" id="2_bymin"]
+[ext_resource type="Texture2D" uid="uid://d28mbsyg4ui1r" path="res://sprites/armament/Fire_wand.png" id="3_bymin"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3pen"]
+atlas = ExtResource("3_bymin")
+region = Rect2(0, 0, 8, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2rcv"]
+atlas = ExtResource("3_bymin")
+region = Rect2(0, 0, 8, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oj0ot"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3pen")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2rcv")
+}],
+"loop": true,
+"name": &"shoot",
+"speed": 5.0
+}]
+
+[node name="PlayerFireWand" type="Node2D"]
+script = ExtResource("1_fj8oe")
+projectile_scene = ExtResource("2_bymin")
+damage = 2
+attack_cooldown = 0.7
+
+[node name="FirePoint" type="Marker2D" parent="."]
+position = Vector2(0, -11)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_oj0ot")
+animation = &"shoot"

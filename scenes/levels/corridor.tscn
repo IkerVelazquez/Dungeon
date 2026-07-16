@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://5i4ier304pr1"]
+
+[ext_resource type="Texture2D" uid="uid://qt6muki0cagv" path="res://sprites/floor_tile.png" id="2_uyjqq"]
+
+[node name="CorridorTile" type="Node2D"]
+z_index = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -2
+scale = Vector2(4, 4)
+texture = ExtResource("2_uyjqq")

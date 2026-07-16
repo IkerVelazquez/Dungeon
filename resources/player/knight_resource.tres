@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=13 format=3 uid="uid://t38kvj6ax2pr"]
+
+[ext_resource type="Texture2D" uid="uid://b86jknnlrw88u" path="res://sprites/players/Knight_icon.png" id="1_xnyfk"]
+[ext_resource type="Texture2D" uid="uid://b78lgiuk8582l" path="res://sprites/players/Knight_locked.png" id="2_5wnu5"]
+[ext_resource type="PackedScene" uid="uid://cnk8la7mt4qr8" path="res://scenes/entities/players/Knight.tscn" id="3_50yrm"]
+[ext_resource type="Texture2D" uid="uid://brc8qbv8nqs5q" path="res://sprites/players/Knight_idle.png" id="4_rnqvp"]
+[ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="5_8ioj2"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="6_50yrm"]
+[ext_resource type="Resource" uid="uid://70hvh6pqmt5d" path="res://resources/weapons/knight_sword.tres" id="7_rnqvp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iulyi"]
+atlas = ExtResource("4_rnqvp")
+region = Rect2(0, 0, 20, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4h6o2"]
+atlas = ExtResource("4_rnqvp")
+region = Rect2(20, 0, 20, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5fv5"]
+atlas = ExtResource("4_rnqvp")
+region = Rect2(0, 26, 20, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j70sc"]
+atlas = ExtResource("4_rnqvp")
+region = Rect2(20, 26, 20, 26)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lapyo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iulyi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4h6o2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5fv5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j70sc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[resource]
+script = ExtResource("5_8ioj2")
+character_id = "01"
+character_name = "Caballero"
+character_type = 0
+rarity = 0
+description = "Este noble caballero capaz de derrotar a cualquier enemigo que se le atraviese 
+te acompañará en tu travesía. Es bueno en todo aunque con un poco de práctica
+podrá mejorar sus reflejos."
+icon = ExtResource("1_xnyfk")
+locked_icon = ExtResource("2_5wnu5")
+preview_frames = SubResource("SpriteFrames_lapyo")
+player_scene = ExtResource("3_50yrm")
+unlock_cost = 0
+starter_weapons = Array[ExtResource("6_50yrm")]([ExtResource("7_rnqvp")])
+starter_selected_weapon_index = 0
+base_health = 6
+base_shield = 3
+base_speed = 90.0
+health_bonus_percent = 0.0
+shield_bonus_percent = 0.0
+speed_bonus_percent = 10.0
+melee_damage_bonus_percent = 5.0
+ranged_damage_bonus_percent = 0.0
+magic_damage_bonus_percent = 0.0
+health_penalty_percent = 0.0
+shield_penalty_percent = 0.0
+speed_penalty_percent = 0.0
+melee_damage_penalty_percent = 0.0
+ranged_damage_penalty_percent = 20.0
+magic_damage_penalty_percent = 5.0
+melee_resistance_penalty_percent = 0.0
+projectile_resistance_penalty_percent = 0.0
+magic_resistance_penalty_percent = 0.0
+melee_resistance_percent = 0.0
+projectile_resistance_percent = 0.0
+magic_resistance_percent = 0.0
+metadata/_custom_type_script = "uid://blqqk4gbm5y0c"

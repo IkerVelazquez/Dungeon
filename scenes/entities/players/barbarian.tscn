@@ -1,0 +1,125 @@
+[gd_scene load_steps=19 format=3 uid="uid://de6ubv4r0mttd"]
+
+[ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_tnfsg"]
+[ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_fcgs7"]
+[ext_resource type="PackedScene" uid="uid://dvioywtfe346k" path="res://scenes/entities/armament/sword.tscn" id="3_g4mn1"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_bch6v"]
+[ext_resource type="Resource" uid="uid://0l4b1tduhipa" path="res://resources/weapons/maze.tres" id="5_tnfsg"]
+[ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="7_gdxu4"]
+[ext_resource type="Texture2D" uid="uid://cmbtq2c4amb5o" path="res://sprites/players/Barbarian_walk.png" id="8_fcgs7"]
+[ext_resource type="Texture2D" uid="uid://bham0qbcu6fwr" path="res://sprites/players/Barbarian_idle.png" id="8_xxpa7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r87l3"]
+atlas = ExtResource("8_xxpa7")
+region = Rect2(0, 0, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5e0qy"]
+atlas = ExtResource("8_xxpa7")
+region = Rect2(14, 0, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7uxh"]
+atlas = ExtResource("8_xxpa7")
+region = Rect2(0, 21, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwnv1"]
+atlas = ExtResource("8_xxpa7")
+region = Rect2(14, 21, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4mn1"]
+atlas = ExtResource("8_fcgs7")
+region = Rect2(0, 0, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bch6v"]
+atlas = ExtResource("8_fcgs7")
+region = Rect2(14, 0, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vqx3"]
+atlas = ExtResource("8_fcgs7")
+region = Rect2(0, 21, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_453eb"]
+atlas = ExtResource("8_fcgs7")
+region = Rect2(14, 21, 14, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qpyso"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r87l3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5e0qy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7uxh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mwnv1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g4mn1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bch6v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vqx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_453eb")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rjw7n"]
+size = Vector2(12, 17)
+
+[node name="Barbarian" type="CharacterBody2D" groups=["player"]]
+z_index = 3
+position = Vector2(558, 272)
+collision_layer = 2
+collision_mask = 49
+script = ExtResource("1_tnfsg")
+bullet_scene = ExtResource("2_fcgs7")
+sword_scene = ExtResource("3_g4mn1")
+starter_weapons = Array[ExtResource("4_bch6v")]([ExtResource("5_tnfsg")])
+max_health = 6
+current_health = 6
+speed = 90.0
+metadata/_edit_group_ = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(2, 3)
+sprite_frames = SubResource("SpriteFrames_qpyso")
+animation = &"walk"
+frame = 1
+frame_progress = 0.748797
+
+[node name="Muzzle" type="Marker2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(2, 2)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(4, 4)
+
+[node name="PlayerUI" parent="Camera2D" instance=ExtResource("7_gdxu4")]
+offset_left = -286.0
+offset_top = -165.0
+offset_right = -286.0
+offset_bottom = -165.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 2.5)
+shape = SubResource("RectangleShape2D_rjw7n")
+
+[node name="WeaponPivot" type="Node2D" parent="."]
+position = Vector2(2, 2)
+
+[node name="WeaponHolder" type="Node2D" parent="WeaponPivot"]

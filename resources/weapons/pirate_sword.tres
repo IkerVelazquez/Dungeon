@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=5 format=3 uid="uid://bwvmxya4ckoc5"]
+
+[ext_resource type="Texture2D" uid="uid://dfkvce8wlfeqy" path="res://sprites/armament/Pirate_sword.png" id="1_rd2hq"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="1_sasn0"]
+[ext_resource type="PackedScene" uid="uid://pkmvbcqg7l6x" path="res://scenes/entities/props/WeaponPickup.tscn" id="2_320dm"]
+[ext_resource type="PackedScene" uid="uid://dyk1o6bya6bjs" path="res://scenes/entities/armament/pirate_sword.tscn" id="4_hrjbt"]
+
+[resource]
+script = ExtResource("1_sasn0")
+weapon_name = "pirate_sword"
+kind = 1
+icon = ExtResource("1_rd2hq")
+weapon_scene = ExtResource("4_hrjbt")
+pickup_scene = ExtResource("2_320dm")
+weapon_distance = 23.0
+weapon_rotation_offset = 0.0
+metadata/_custom_type_script = "uid://djhmcwvlwbh1a"

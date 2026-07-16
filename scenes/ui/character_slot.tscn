@@ -1,0 +1,70 @@
+[gd_scene load_steps=10 format=3 uid="uid://bed6bay3ba3hv"]
+
+[ext_resource type="Script" uid="uid://cs7nu15qorlft" path="res://scripts/ui/character_slot.gd" id="1_ygse4"]
+[ext_resource type="Texture2D" uid="uid://cdyram0bvqlxs" path="res://sprites/UI/common_frame.png" id="2_aosma"]
+[ext_resource type="FontFile" uid="uid://db35ttterqnpj" path="res://resources/pixel_art_font.ttf" id="2_ll4xo"]
+[ext_resource type="Texture2D" uid="uid://cf8k1qd1df4rj" path="res://sprites/UI/rare_frame.png" id="3_ai45t"]
+[ext_resource type="Texture2D" uid="uid://cgorrptitmksk" path="res://sprites/UI/epic_frame.png" id="4_al1cp"]
+[ext_resource type="Texture2D" uid="uid://cd5bdocpdt2y4" path="res://sprites/UI/legendary_frame.png" id="5_pypp7"]
+[ext_resource type="Texture2D" uid="uid://dcybstcbxel6o" path="res://sprites/UI/unique_frame.png" id="6_aek0f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aosma"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xnx3y"]
+font = ExtResource("2_ll4xo")
+font_size = 20
+
+[node name="CharacterSlot" type="Button"]
+offset_right = 30.0
+offset_bottom = 8.0
+theme_override_styles/focus = SubResource("StyleBoxFlat_aosma")
+flat = true
+script = ExtResource("1_ygse4")
+common_frame = ExtResource("2_aosma")
+rare_frame = ExtResource("3_ai45t")
+epic_frame = ExtResource("4_al1cp")
+legendary_frame = ExtResource("5_pypp7")
+unique_frame = ExtResource("6_aek0f")
+slot_size = Vector2(30, 30)
+
+[node name="VisualRoot" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Frame" type="TextureRect" parent="VisualRoot"]
+z_index = 1
+layout_mode = 0
+offset_left = -20.0
+offset_top = -18.0
+offset_right = 20.0
+offset_bottom = 22.0
+scale = Vector2(0.996543, 0.931443)
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="VisualRoot"]
+layout_mode = 0
+offset_left = -15.0
+offset_top = -13.0
+offset_right = 10.0
+offset_bottom = 12.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="LockOverlay" type="ColorRect" parent="VisualRoot"]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="CostLabel" type="Label" parent="VisualRoot"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 20.0
+offset_right = 54.0
+offset_bottom = 43.0
+label_settings = SubResource("LabelSettings_xnx3y")

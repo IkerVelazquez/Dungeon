@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=5 format=3 uid="uid://bcio83cyj5puh"]
+
+[ext_resource type="Texture2D" uid="uid://d28mbsyg4ui1r" path="res://sprites/armament/Fire_wand.png" id="1_mwa1j"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="1_nk3ns"]
+[ext_resource type="PackedScene" uid="uid://pkmvbcqg7l6x" path="res://scenes/entities/props/WeaponPickup.tscn" id="2_n14ee"]
+[ext_resource type="PackedScene" uid="uid://b64nftjljaf7d" path="res://scenes/entities/armament/player_fire_wand.tscn" id="4_cobk2"]
+
+[resource]
+script = ExtResource("1_nk3ns")
+weapon_name = "Cetro de Fuego"
+kind = 0
+icon = ExtResource("1_mwa1j")
+weapon_scene = ExtResource("4_cobk2")
+pickup_scene = ExtResource("2_n14ee")
+weapon_distance = 18.0
+weapon_rotation_offset = 0.0
+rarity = 1
+metadata/_custom_type_script = "uid://djhmcwvlwbh1a"

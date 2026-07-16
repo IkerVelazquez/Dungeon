@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=5 format=3 uid="uid://0l4b1tduhipa"]
+
+[ext_resource type="Texture2D" uid="uid://di1jaqv6t8bou" path="res://sprites/armament/maze.png" id="1_n6hew"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="1_s6e3g"]
+[ext_resource type="PackedScene" uid="uid://pkmvbcqg7l6x" path="res://scenes/entities/props/WeaponPickup.tscn" id="2_3jnbn"]
+[ext_resource type="PackedScene" uid="uid://h2n1t6gaftn5" path="res://scenes/entities/armament/maze.tscn" id="4_5sxmd"]
+
+[resource]
+script = ExtResource("1_s6e3g")
+weapon_name = "Porra"
+kind = 1
+icon = ExtResource("1_n6hew")
+weapon_scene = ExtResource("4_5sxmd")
+pickup_scene = ExtResource("2_3jnbn")
+weapon_distance = 23.0
+weapon_rotation_offset = 0.21
+metadata/_custom_type_script = "uid://djhmcwvlwbh1a"

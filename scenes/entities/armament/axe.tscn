@@ -1,0 +1,23 @@
+[gd_scene load_steps=6 format=3 uid="uid://060k8hasig1d"]
+
+[ext_resource type="Script" uid="uid://drdxg8owq48y5" path="res://scripts/entities/armament/axe_weapon.gd" id="1_cwa1b"]
+[ext_resource type="Texture2D" uid="uid://dxii05bdauual" path="res://sprites/armament/Axe.png" id="2_3cyax"]
+[ext_resource type="PackedScene" uid="uid://bfvbemrhhoory" path="res://scenes/entities/armament/axe_projectile.tscn" id="2_6ol6d"]
+[ext_resource type="AudioStream" uid="uid://b0wajkml2bay1" path="res://Sounds/Effects/throw.mp3" id="4_6ol6d"]
+[ext_resource type="AudioStream" uid="uid://bft62maimyt5b" path="res://Sounds/Effects/blade_slice.mp3" id="5_bntmx"]
+
+[node name="Axe" type="Node2D"]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_cwa1b")
+projectile_scene = ExtResource("2_6ol6d")
+damage = 10
+recovery_cooldown = 0.1
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("2_3cyax")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_6ol6d")
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_bntmx")

@@ -1,0 +1,117 @@
+[gd_scene load_steps=19 format=3 uid="uid://cb6d8xkcpilg6"]
+
+[ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_2miqd"]
+[ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_sn2s0"]
+[ext_resource type="PackedScene" uid="uid://dvioywtfe346k" path="res://scenes/entities/armament/sword.tscn" id="3_caty7"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_4kt20"]
+[ext_resource type="Resource" uid="uid://bwvmxya4ckoc5" path="res://resources/weapons/pirate_sword.tres" id="6_cef5h"]
+[ext_resource type="Texture2D" uid="uid://c20pbd02qgqo" path="res://sprites/players/Pirate_idle.png" id="7_55bnf"]
+[ext_resource type="Texture2D" uid="uid://d4c0uaslw06pp" path="res://sprites/players/Pirate_walk.png" id="8_2miqd"]
+[ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="9_rixfe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2miqd"]
+atlas = ExtResource("7_55bnf")
+region = Rect2(0, 0, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sn2s0"]
+atlas = ExtResource("7_55bnf")
+region = Rect2(14, 0, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_caty7"]
+atlas = ExtResource("7_55bnf")
+region = Rect2(0, 21, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kt20"]
+atlas = ExtResource("7_55bnf")
+region = Rect2(14, 21, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ns12"]
+atlas = ExtResource("8_2miqd")
+region = Rect2(0, 0, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cef5h"]
+atlas = ExtResource("8_2miqd")
+region = Rect2(14, 0, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gyf11"]
+atlas = ExtResource("8_2miqd")
+region = Rect2(0, 21, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urt8c"]
+atlas = ExtResource("8_2miqd")
+region = Rect2(14, 21, 14, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0ns12"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2miqd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sn2s0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_caty7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kt20")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ns12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cef5h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gyf11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urt8c")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rjw7n"]
+size = Vector2(12, 18)
+
+[node name="Pirate" type="CharacterBody2D" groups=["player"]]
+z_index = 3
+position = Vector2(558, 272)
+collision_layer = 2
+collision_mask = 49
+script = ExtResource("1_2miqd")
+bullet_scene = ExtResource("2_sn2s0")
+sword_scene = ExtResource("3_caty7")
+starter_weapons = Array[ExtResource("4_4kt20")]([ExtResource("6_cef5h")])
+damage_cooldown = 0.1
+max_health = 6
+current_health = 6
+speed = 90.0
+metadata/_edit_group_ = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(2, 3)
+sprite_frames = SubResource("SpriteFrames_0ns12")
+animation = &"walk"
+
+[node name="Muzzle" type="Marker2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 3)
+shape = SubResource("RectangleShape2D_rjw7n")
+
+[node name="WeaponPivot" type="Node2D" parent="."]
+position = Vector2(2, 2)
+
+[node name="WeaponHolder" type="Node2D" parent="WeaponPivot"]
+
+[node name="PlayerUI" parent="." instance=ExtResource("9_rixfe")]

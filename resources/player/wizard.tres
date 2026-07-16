@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=13 format=3 uid="uid://duuu6ihmjxiek"]
+
+[ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_kf00d"]
+[ext_resource type="Texture2D" uid="uid://bcabj064hsgrv" path="res://sprites/players/Wizard_icon.png" id="1_wq83g"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="2_5h262"]
+[ext_resource type="Texture2D" uid="uid://bug3qgyuib653" path="res://sprites/players/Wizard_locked.png" id="2_47yxg"]
+[ext_resource type="PackedScene" uid="uid://g1voayncxip3" path="res://scenes/entities/players/wizard.tscn" id="3_whaft"]
+[ext_resource type="Texture2D" uid="uid://btmi5kq5pw0l7" path="res://sprites/players/Wizard_idle.png" id="4_sn1gn"]
+[ext_resource type="Resource" uid="uid://bcio83cyj5puh" path="res://resources/weapons/fire_wand.tres" id="7_47yxg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1eqlo"]
+atlas = ExtResource("4_sn1gn")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ay6in"]
+atlas = ExtResource("4_sn1gn")
+region = Rect2(16, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsjh0"]
+atlas = ExtResource("4_sn1gn")
+region = Rect2(0, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ojvii"]
+atlas = ExtResource("4_sn1gn")
+region = Rect2(16, 24, 16, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nud26"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1eqlo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ay6in")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fsjh0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ojvii")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[resource]
+script = ExtResource("1_kf00d")
+character_id = "Wiz"
+character_name = "Mago"
+character_type = 2
+rarity = 1
+description = ""
+icon = ExtResource("1_wq83g")
+locked_icon = ExtResource("2_47yxg")
+preview_frames = SubResource("SpriteFrames_nud26")
+player_scene = ExtResource("3_whaft")
+unlock_cost = 0
+starter_weapons = Array[ExtResource("2_5h262")]([ExtResource("7_47yxg")])
+starter_selected_weapon_index = 0
+base_health = 6
+base_shield = 3
+base_speed = 90.0
+health_bonus_percent = 5.0
+shield_bonus_percent = 0.0
+speed_bonus_percent = 0.0
+melee_damage_bonus_percent = 0.0
+ranged_damage_bonus_percent = 0.0
+magic_damage_bonus_percent = 10.0
+health_penalty_percent = 0.0
+shield_penalty_percent = 10.0
+speed_penalty_percent = 0.0
+melee_damage_penalty_percent = 10.0
+ranged_damage_penalty_percent = 0.0
+magic_damage_penalty_percent = 0.0
+melee_resistance_penalty_percent = 5.0
+projectile_resistance_penalty_percent = 0.0
+magic_resistance_penalty_percent = 0.0
+melee_resistance_percent = 0.0
+projectile_resistance_percent = 0.0
+magic_resistance_percent = 30.0
+metadata/_custom_type_script = "uid://blqqk4gbm5y0c"
