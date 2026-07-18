@@ -45,6 +45,7 @@ animations = [{
 [node name="Player_fire_ball" type="Node2D"]
 z_index = 100
 script = ExtResource("1_pnxjd")
+damage = 20
 rotation_offset = 1.571
 
 [node name="Hitbox" type="Area2D" parent="."]

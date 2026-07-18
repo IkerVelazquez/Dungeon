@@ -19,11 +19,12 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8n3p3"]
-size = Vector2(6, 19)
+size = Vector2(6, 8)
 
 [node name="Player_arrow" type="Node2D"]
 z_index = 100
 script = ExtResource("1_5k7cg")
+damage = 10
 rotation_offset = 1.571
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

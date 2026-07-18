@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=5 format=3 uid="uid://dlq26gp2cxk8k"]
+
+[ext_resource type="Texture2D" uid="uid://k580mpm6gjpr" path="res://sprites/armament/Harvester.png" id="1_cgqop"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="1_nomtn"]
+[ext_resource type="PackedScene" uid="uid://pkmvbcqg7l6x" path="res://scenes/entities/props/WeaponPickup.tscn" id="2_5sct2"]
+[ext_resource type="PackedScene" uid="uid://cgoonq8lkew55" path="res://scenes/entities/armament/harvester.tscn" id="4_jw15u"]
+
+[resource]
+script = ExtResource("1_nomtn")
+weapon_name = "Cosechadora"
+kind = 0
+icon = ExtResource("1_cgqop")
+weapon_scene = ExtResource("4_jw15u")
+pickup_scene = ExtResource("2_5sct2")
+weapon_distance = 18.0
+weapon_rotation_offset = 0.0
+rarity = 2
+metadata/_custom_type_script = "uid://djhmcwvlwbh1a"

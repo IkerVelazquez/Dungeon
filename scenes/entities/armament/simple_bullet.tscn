@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://bhr2xa4sroyot"]
+
+[ext_resource type="Script" uid="uid://crue2akcp8262" path="res://scripts/entities/armament/player_arrow.gd" id="1_3r63k"]
+[ext_resource type="Texture2D" uid="uid://diabpjswkkoc1" path="res://sprites/armament/simple_bullet.png" id="2_lehty"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qg0d"]
+atlas = ExtResource("2_lehty")
+region = Rect2(0, 0, 10, 11)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gureb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qg0d")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8n3p3"]
+size = Vector2(6, 8)
+
+[node name="SimpleBullet" type="Node2D"]
+z_index = 100
+position = Vector2(24, -6)
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_3r63k")
+speed = 460.0
+damage = 10
+rotation_offset = 1.571
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_gureb")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_8n3p3")
+debug_color = Color(0, 1, 0, 0.419608)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0, 0.5)
+scale = Vector2(0.4, 0.45)

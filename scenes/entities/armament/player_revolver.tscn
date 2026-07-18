@@ -1,0 +1,91 @@
+[gd_scene load_steps=11 format=3 uid="uid://buysq05e7372f"]
+
+[ext_resource type="Script" uid="uid://jvuxt7ivec42" path="res://scripts/entities/armament/player_bow.gd" id="1_upbe6"]
+[ext_resource type="PackedScene" uid="uid://bhr2xa4sroyot" path="res://scenes/entities/armament/simple_bullet.tscn" id="2_upbe6"]
+[ext_resource type="Texture2D" uid="uid://dvucaru72a522" path="res://sprites/armament/revolver.png" id="3_3lr8m"]
+[ext_resource type="AudioStream" uid="uid://b2xsxx2km1nrl" path="res://Sounds/Effects/revolver_shot.mp3" id="3_68sex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fng7v"]
+atlas = ExtResource("3_3lr8m")
+region = Rect2(0, 0, 30, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1okh"]
+atlas = ExtResource("3_3lr8m")
+region = Rect2(0, 0, 30, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qmtic"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fng7v")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1okh")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_68sex"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_upbe6"]
+resource_name = "shoot"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.785398, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lmjtc"]
+_data = {
+&"RESET": SubResource("Animation_68sex"),
+&"shoot": SubResource("Animation_upbe6")
+}
+
+[node name="PlayerRevolver" type="Node2D"]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_upbe6")
+projectile_scene = ExtResource("2_upbe6")
+damage = 10
+projectile_speed = 460.0
+attack_cooldown = 0.7
+sound_effect = ExtResource("3_68sex")
+
+[node name="FirePoint" type="Marker2D" parent="."]
+position = Vector2(15, -6)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_qmtic")
+animation = &"shoot"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_lmjtc")
+}
+speed_scale = 7.0

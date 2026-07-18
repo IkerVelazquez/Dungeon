@@ -1,0 +1,119 @@
+[gd_scene load_steps=19 format=3 uid="uid://7dvh27n7ni2p"]
+
+[ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_npgna"]
+[ext_resource type="PackedScene" uid="uid://bl6nm0fnv08ia" path="res://scenes/entities/armament/player_energy_ball.tscn" id="2_r1m6l"]
+[ext_resource type="PackedScene" uid="uid://cgoonq8lkew55" path="res://scenes/entities/armament/harvester.tscn" id="3_1e5kd"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_rs2ox"]
+[ext_resource type="Resource" uid="uid://dlq26gp2cxk8k" path="res://resources/weapons/harvester.tres" id="5_r1m6l"]
+[ext_resource type="Texture2D" uid="uid://cqva8i3h2kewe" path="res://sprites/players/necromancer_idle.png" id="6_7m7pk"]
+[ext_resource type="Texture2D" uid="uid://ci8eljxjpbofe" path="res://sprites/players/necromancer_walk.png" id="7_r1m6l"]
+[ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="7_r8oao"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikdk5"]
+atlas = ExtResource("6_7m7pk")
+region = Rect2(0, 0, 17, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ddnm"]
+atlas = ExtResource("6_7m7pk")
+region = Rect2(17, 0, 17, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_llket"]
+atlas = ExtResource("6_7m7pk")
+region = Rect2(0, 24, 17, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_un7rd"]
+atlas = ExtResource("6_7m7pk")
+region = Rect2(17, 24, 17, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e5kd"]
+atlas = ExtResource("7_r1m6l")
+region = Rect2(0, 0, 17, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rs2ox"]
+atlas = ExtResource("7_r1m6l")
+region = Rect2(17, 0, 17, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpl3f"]
+atlas = ExtResource("7_r1m6l")
+region = Rect2(0, 24, 17, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7m7pk"]
+atlas = ExtResource("7_r1m6l")
+region = Rect2(17, 24, 17, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3vqij"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikdk5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ddnm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_llket")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_un7rd")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1e5kd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rs2ox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dpl3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7m7pk")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rjw7n"]
+size = Vector2(12, 18)
+
+[node name="Necromancer" type="CharacterBody2D" groups=["player"]]
+z_index = 3
+position = Vector2(558, 272)
+collision_layer = 2
+collision_mask = 49
+script = ExtResource("1_npgna")
+bullet_scene = ExtResource("2_r1m6l")
+sword_scene = ExtResource("3_1e5kd")
+starter_weapons = Array[ExtResource("4_rs2ox")]([ExtResource("5_r1m6l")])
+damage_cooldown = 0.1
+max_health = 8
+current_health = 6
+speed = 90.0
+metadata/_edit_group_ = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_3vqij")
+animation = &"walk"
+autoplay = "idle"
+frame = 2
+frame_progress = 0.27879
+
+[node name="Muzzle" type="Marker2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_rjw7n")
+
+[node name="WeaponPivot" type="Node2D" parent="."]
+position = Vector2(2, 2)
+
+[node name="WeaponHolder" type="Node2D" parent="WeaponPivot"]
+
+[node name="PlayerUI" parent="." instance=ExtResource("7_r8oao")]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://4xpyvgutmdt3"]
+[gd_scene load_steps=21 format=3 uid="uid://4xpyvgutmdt3"]
 
 [ext_resource type="Script" uid="uid://bkuvgl854lmab" path="res://scripts/ui/character_select_screen.gd" id="1_3tfko"]
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="2_1mob5"]
@@ -11,9 +11,11 @@
 [ext_resource type="Resource" uid="uid://c1gj8b703hpw0" path="res://resources/player/templar_resource.tres" id="9_3wq2v"]
 [ext_resource type="Resource" uid="uid://cjh21qaneak1b" path="res://resources/player/minotaur_resource.tres" id="10_0y8v4"]
 [ext_resource type="Resource" uid="uid://dbfthhikslegf" path="res://resources/player/cyborg.tres" id="11_wp2tt"]
+[ext_resource type="Resource" uid="uid://groch81ytb2d" path="res://resources/player/cowboy.tres" id="12_7tsxr"]
 [ext_resource type="Resource" uid="uid://c8oa3ch6yos0t" path="res://resources/player/dark_knight.tres" id="12_aa7pc"]
 [ext_resource type="PackedScene" uid="uid://bed6bay3ba3hv" path="res://scenes/ui/character_slot.tscn" id="13_dkydb"]
 [ext_resource type="FontFile" uid="uid://db35ttterqnpj" path="res://resources/pixel_art_font.ttf" id="14_36isr"]
+[ext_resource type="Resource" uid="uid://de3d5ydn13de6" path="res://resources/player/necromancer_resource.tres" id="14_avkpe"]
 [ext_resource type="Texture2D" uid="uid://bduv0evw5ah3y" path="res://sprites/UI/dragon_margin.png" id="14_hwxaa"]
 [ext_resource type="Texture2D" uid="uid://bm8u0de165mdk" path="res://sprites/UI/transparent_dragon_panel.png" id="16_v4nnl"]
 
@@ -39,7 +41,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3tfko")
-characters = Array[ExtResource("2_1mob5")]([ExtResource("3_hwxaa"), ExtResource("4_36isr"), ExtResource("5_v4nnl"), ExtResource("6_7tsxr"), ExtResource("7_avkpe"), ExtResource("8_1rln5"), ExtResource("9_3wq2v"), ExtResource("10_0y8v4"), ExtResource("11_wp2tt"), ExtResource("12_aa7pc")])
+characters = Array[ExtResource("2_1mob5")]([ExtResource("3_hwxaa"), ExtResource("4_36isr"), ExtResource("5_v4nnl"), ExtResource("6_7tsxr"), ExtResource("7_avkpe"), ExtResource("8_1rln5"), ExtResource("9_3wq2v"), ExtResource("10_0y8v4"), ExtResource("11_wp2tt"), ExtResource("12_7tsxr"), ExtResource("12_aa7pc"), ExtResource("14_avkpe")])
 character_slot_scene = ExtResource("13_dkydb")
 
 [node name="CharacterGrid" type="GridContainer" parent="."]

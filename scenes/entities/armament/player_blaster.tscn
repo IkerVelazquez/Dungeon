@@ -1,79 +1,84 @@
-[gd_scene load_steps=22 format=3 uid="uid://dphhtpu2j3oh"]
+[gd_scene load_steps=24 format=3 uid="uid://dov1x43cr4tnu"]
 
 [ext_resource type="Script" uid="uid://jvuxt7ivec42" path="res://scripts/entities/armament/player_bow.gd" id="1_5ha1b"]
 [ext_resource type="PackedScene" uid="uid://gm6jhb64ks4b" path="res://scenes/entities/armament/player_laser.tscn" id="2_8vxqy"]
-[ext_resource type="Texture2D" uid="uid://cxikacewg7sq1" path="res://sprites/armament/Blaster.png" id="3_ehxqs"]
+[ext_resource type="Texture2D" uid="uid://dpecl5ag6bpr" path="res://sprites/armament/Blaster.png" id="3_ehxqs"]
+[ext_resource type="AudioStream" uid="uid://fw6aftukwatt" path="res://Sounds/Effects/blaster_sound.mp3" id="3_o0bd8"]
 [ext_resource type="Texture2D" uid="uid://2k7u2wckghwo" path="res://sprites/armament/Animated_blaster.png" id="4_8vxqy"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_o0bd8"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vxqy"]
 atlas = ExtResource("3_ehxqs")
 region = Rect2(0, 0, 33, 18)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8vxqy"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ehxqs"]
+atlas = ExtResource("4_8vxqy")
+region = Rect2(0, 0, 33, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0bd8"]
 atlas = ExtResource("4_8vxqy")
 region = Rect2(33, 0, 33, 18)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ehxqs"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cy0nk"]
 atlas = ExtResource("4_8vxqy")
 region = Rect2(66, 0, 33, 18)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cy0nk"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_02oto"]
 atlas = ExtResource("4_8vxqy")
 region = Rect2(0, 18, 33, 18)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_02oto"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ksw6m"]
 atlas = ExtResource("4_8vxqy")
 region = Rect2(33, 18, 33, 18)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ksw6m"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_xw6lm"]
 atlas = ExtResource("4_8vxqy")
 region = Rect2(66, 18, 33, 18)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xw6lm"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0l81"]
 atlas = ExtResource("4_8vxqy")
 region = Rect2(0, 36, 33, 18)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_l0l81"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrd4b"]
 atlas = ExtResource("4_8vxqy")
 region = Rect2(33, 36, 33, 18)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nrd4b"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpffk"]
 atlas = ExtResource("4_8vxqy")
 region = Rect2(66, 36, 33, 18)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tpffk"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4b0hu"]
 atlas = ExtResource("4_8vxqy")
 region = Rect2(0, 54, 33, 18)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4b0hu"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_dvhe4"]
 atlas = ExtResource("4_8vxqy")
 region = Rect2(33, 54, 33, 18)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dvhe4"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ln7lu"]
 atlas = ExtResource("4_8vxqy")
 region = Rect2(66, 54, 33, 18)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ln7lu"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8k4i"]
 atlas = ExtResource("4_8vxqy")
 region = Rect2(0, 72, 33, 18)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_p8k4i"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_hu767"]
 atlas = ExtResource("4_8vxqy")
 region = Rect2(33, 72, 33, 18)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hu767"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_aqhu8"]
 atlas = ExtResource("4_8vxqy")
 region = Rect2(66, 72, 33, 18)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_aqhu8"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_btgpl"]
 atlas = ExtResource("4_8vxqy")
 region = Rect2(0, 90, 33, 18)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_cy0nk"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_t7ij0"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_o0bd8")
+"texture": SubResource("AtlasTexture_8vxqy")
 }],
 "loop": false,
 "name": &"default",
@@ -81,10 +86,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8vxqy")
+"texture": SubResource("AtlasTexture_ehxqs")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ehxqs")
+"texture": SubResource("AtlasTexture_o0bd8")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cy0nk")
@@ -124,10 +129,13 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_aqhu8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btgpl")
 }],
 "loop": false,
 "name": &"shoot",
-"speed": 60.0
+"speed": 64.0
 }]
 
 [node name="PlayerBlaster" type="Node2D"]
@@ -135,10 +143,12 @@ script = ExtResource("1_5ha1b")
 projectile_scene = ExtResource("2_8vxqy")
 damage = 20
 attack_cooldown = 0.7
+sound_effect = ExtResource("3_o0bd8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-sprite_frames = SubResource("SpriteFrames_cy0nk")
+sprite_frames = SubResource("SpriteFrames_t7ij0")
 animation = &"shoot"
+frame = 15
+frame_progress = 1.0
 
 [node name="FirePoint" type="Marker2D" parent="."]
-position = Vector2(7, -1)

@@ -44,7 +44,7 @@ animations = [{
 [node name="PlayerBow" type="Node2D"]
 script = ExtResource("1_4xj7y")
 projectile_scene = ExtResource("2_tnt6c")
-damage = 1
+damage = 10
 attack_cooldown = 0.7
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

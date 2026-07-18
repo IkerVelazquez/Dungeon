@@ -10,6 +10,7 @@ extends Node2D
 
 @onready var fire_point: Marker2D = $FirePoint
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer")
 
 var can_attack := true
 
@@ -48,6 +49,11 @@ func play_shoot_animation() -> void:
 	animated_sprite.stop()
 	animated_sprite.frame = 0
 	animated_sprite.play(shoot_animation)
+	
+	if animation_player and animation_player.has_animation(shoot_animation):
+		animation_player.stop()
+		animation_player.play(shoot_animation)
+
 
 	if not animated_sprite.animation_finished.is_connected(_on_shoot_animation_finished):
 		animated_sprite.animation_finished.connect(_on_shoot_animation_finished)
@@ -59,7 +65,7 @@ func _on_shoot_animation_finished() -> void:
 
 	if animated_sprite.sprite_frames and animated_sprite.sprite_frames.has_animation(idle_animation):
 		animated_sprite.play(idle_animation)
-
+		
 
 func spawn_projectile() -> void:
 	var projectile = projectile_scene.instantiate()

@@ -1,0 +1,120 @@
+[gd_scene load_steps=19 format=3 uid="uid://bc3iuptchv15u"]
+
+[ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_67a74"]
+[ext_resource type="PackedScene" uid="uid://bhr2xa4sroyot" path="res://scenes/entities/armament/simple_bullet.tscn" id="2_3osk1"]
+[ext_resource type="PackedScene" uid="uid://buysq05e7372f" path="res://scenes/entities/armament/player_revolver.tscn" id="3_bvyxe"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_gago8"]
+[ext_resource type="Resource" uid="uid://di2qbs8fxobsu" path="res://resources/weapons/revolver.tres" id="5_gago8"]
+[ext_resource type="Texture2D" uid="uid://bi8bb736t4yel" path="res://sprites/players/cowboy_idle.png" id="6_048th"]
+[ext_resource type="Texture2D" uid="uid://b73f3on75caq8" path="res://sprites/players/cowboy_walk.png" id="7_d6ysk"]
+[ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="7_iornr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pa6xd"]
+atlas = ExtResource("6_048th")
+region = Rect2(0, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4hsc"]
+atlas = ExtResource("6_048th")
+region = Rect2(22, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebbt8"]
+atlas = ExtResource("6_048th")
+region = Rect2(0, 22, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmlxq"]
+atlas = ExtResource("6_048th")
+region = Rect2(22, 22, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_048th"]
+atlas = ExtResource("7_d6ysk")
+region = Rect2(0, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iornr"]
+atlas = ExtResource("7_d6ysk")
+region = Rect2(22, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6dba"]
+atlas = ExtResource("7_d6ysk")
+region = Rect2(0, 22, 22, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uc32s"]
+atlas = ExtResource("7_d6ysk")
+region = Rect2(22, 22, 22, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a6dba"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pa6xd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4hsc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebbt8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmlxq")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_048th")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iornr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6dba")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uc32s")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rjw7n"]
+size = Vector2(12, 18)
+
+[node name="Cowboy" type="CharacterBody2D" groups=["player"]]
+z_index = 3
+position = Vector2(558, 272)
+collision_layer = 2
+collision_mask = 49
+script = ExtResource("1_67a74")
+bullet_scene = ExtResource("2_3osk1")
+sword_scene = ExtResource("3_bvyxe")
+starter_weapons = Array[ExtResource("4_gago8")]([ExtResource("5_gago8")])
+fallback_weapon_distance = 18.0
+damage_cooldown = 0.1
+max_health = 8
+current_health = 8
+speed = 90.0
+metadata/_edit_group_ = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_a6dba")
+animation = &"walk"
+autoplay = "idle"
+frame_progress = 0.292647
+
+[node name="Muzzle" type="Marker2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 3)
+shape = SubResource("RectangleShape2D_rjw7n")
+
+[node name="WeaponPivot" type="Node2D" parent="."]
+position = Vector2(2, 2)
+
+[node name="WeaponHolder" type="Node2D" parent="WeaponPivot"]
+
+[node name="PlayerUI" parent="." instance=ExtResource("7_iornr")]

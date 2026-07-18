@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=5 format=3 uid="uid://di2qbs8fxobsu"]
+
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="1_pjo7t"]
+[ext_resource type="Texture2D" uid="uid://dvucaru72a522" path="res://sprites/armament/revolver.png" id="1_ymkch"]
+[ext_resource type="PackedScene" uid="uid://pkmvbcqg7l6x" path="res://scenes/entities/props/WeaponPickup.tscn" id="2_himro"]
+[ext_resource type="PackedScene" uid="uid://buysq05e7372f" path="res://scenes/entities/armament/player_revolver.tscn" id="4_kgaq5"]
+
+[resource]
+script = ExtResource("1_pjo7t")
+weapon_name = "Revolver"
+kind = 0
+icon = ExtResource("1_ymkch")
+weapon_scene = ExtResource("4_kgaq5")
+pickup_scene = ExtResource("2_himro")
+weapon_distance = 18.0
+weapon_rotation_offset = 0.0
+rarity = 1
+metadata/_custom_type_script = "uid://djhmcwvlwbh1a"
