@@ -44,6 +44,9 @@ const START_ROOM_DIR := W
 @export var corridor_tile_size := 64
 @export var corridor_width := 3
 
+@export var corridor_wall_scene: PackedScene
+@export var corridor_wall_tile_size := 16
+@export var corridor_wall_rotation_vertical := PI / 2.0
 
 @export var start_room_scene: PackedScene
 @export var fallback_player_scene: PackedScene
@@ -239,6 +242,7 @@ func get_connection_key(a: Vector2i, b: Vector2i) -> String:
 	return "%s:%s" % [first, second]
 
 
+
 # ==============================
 # PASILLO ENTRE SALAS
 # ==============================
@@ -259,6 +263,42 @@ func create_corridor_between(a: Vector2i, b: Vector2i, dir_from_a: int) -> void:
 	create_corridor_path(start, end, dir_from_a)
 
 
+func create_corridor_thick(start: Vector2, end: Vector2) -> void:
+	var diff := end - start
+
+	if diff.length() == 0:
+		return
+
+	var dir := diff.normalized()
+	var distance := diff.length()
+
+	var step_size: float = float(min(corridor_tile_size, corridor_wall_tile_size))
+	var steps: int = int(ceil(distance / step_size))
+	if steps <= 0:
+		steps = 1
+
+	var perp := Vector2(-dir.y, dir.x)
+	var half: int = int(corridor_width / 2)
+
+	var is_vertical: bool = abs(dir.y) > abs(dir.x)
+	var wall_rotation: float = 0.0
+
+	if is_vertical:
+		wall_rotation = corridor_wall_rotation_vertical
+
+	for i in range(steps + 1):
+		var center := start + dir * corridor_tile_size * i
+
+		for w in range(-half, half + 1):
+			var offset := perp * corridor_tile_size * w
+			spawn_corridor_tile(center + offset)
+
+		var wall_offset_a := perp * corridor_tile_size * float(half + 1)
+		var wall_offset_b := perp * corridor_tile_size * float(-(half + 1))
+
+		spawn_corridor_wall_tile(center + wall_offset_a, wall_rotation)
+		spawn_corridor_wall_tile(center + wall_offset_b, wall_rotation)
+		
 func get_door_world_position(room: Node2D, door_name: String) -> Vector2:
 	var path := "Doors/" + door_name
 
@@ -277,28 +317,36 @@ func create_corridor_path(start: Vector2, end: Vector2, dir_from_a: int) -> void
 	start = snap_to_tile(start)
 	end = snap_to_tile(end)
 
-	# Para salas vecinas debería ser recto. Si las puertas no quedan perfectamente
-	# alineadas, se crea un pasillo en L para que no falle visualmente.
+	var tolerance: float = float(corridor_tile_size) * 0.5
+
 	if is_horizontal(dir_from_a):
+		if abs(start.y - end.y) <= tolerance:
+			create_corridor_segment(start, end)
+			return
+
 		var middle := Vector2(end.x, start.y)
 		create_corridor_segment(start, middle)
 		create_corridor_segment(middle, end)
 	else:
+		if abs(start.x - end.x) <= tolerance:
+			create_corridor_segment(start, end)
+			return
+
 		var middle := Vector2(start.x, end.y)
 		create_corridor_segment(start, middle)
 		create_corridor_segment(middle, end)
 
-
 func create_corridor_segment(start: Vector2, end: Vector2) -> void:
 	var diff := end - start
 
-	if diff.length() < 1.0:
-		spawn_corridor_stamp(start, Vector2.RIGHT)
+	if diff.length() < corridor_tile_size * 0.5:
 		return
 
 	var direction := diff.normalized()
 	var distance := diff.length()
-	var steps := int(ceil(distance / float(corridor_tile_size)))
+
+	var step_size: float = float(min(corridor_tile_size, corridor_wall_tile_size))
+	var steps: int = int(ceil(distance / step_size))
 
 	for i in range(steps + 1):
 		var t := float(i) / float(max(steps, 1))
@@ -320,6 +368,7 @@ func spawn_start_corridor():
 	var first_room_door_pos := get_door_world_position(first_room, "Left")
 
 	create_corridor_path(start_door_pos, first_room_door_pos, E)
+
 	
 func spawn_corridor_stamp(center: Vector2, direction: Vector2) -> void:
 	var perp := Vector2(-direction.y, direction.x)
@@ -331,9 +380,23 @@ func spawn_corridor_stamp(center: Vector2, direction: Vector2) -> void:
 
 	var radius := int(floor(corridor_width / 2.0))
 
+	# Piso del pasillo
 	for offset_index in range(-radius, radius + 1):
 		var tile_pos := center + perp * corridor_tile_size * offset_index
 		spawn_corridor_tile(tile_pos)
+
+	# Muros laterales del pasillo
+	var is_vertical: bool = abs(direction.y) > abs(direction.x)
+	var wall_rotation: float = 0.0
+
+	if is_vertical:
+		wall_rotation = corridor_wall_rotation_vertical
+
+	var wall_pos_a := center + perp * corridor_tile_size * float(radius + 1)
+	var wall_pos_b := center + perp * corridor_tile_size * float(-(radius + 1))
+
+	spawn_corridor_wall_tile(wall_pos_a, wall_rotation)
+	spawn_corridor_wall_tile(wall_pos_b, wall_rotation)
 
 
 func spawn_corridor_tile(pos: Vector2) -> void:
@@ -367,7 +430,21 @@ func snap_to_tile(pos: Vector2) -> Vector2:
 func is_horizontal(dir: int) -> bool:
 	return dir == E or dir == W
 
+func spawn_corridor_wall_tile(pos: Vector2, rot: float) -> void:
+	if corridor_wall_scene == null:
+		print("No hay corridor_wall_scene asignada")
+		return
 
+	var wall := corridor_wall_scene.instantiate() as Node2D
+
+	if corridor_container:
+		corridor_container.add_child(wall)
+	else:
+		add_child(wall)
+
+	wall.global_position = pos
+	wall.rotation = rot
+	
 # ==============================
 # TEXTURA DEBUG
 # ==============================

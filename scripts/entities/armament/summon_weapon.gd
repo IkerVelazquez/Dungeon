@@ -17,8 +17,8 @@ extends Node2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var fire_effect: AnimatedSprite2D = $Container/fire_effect
 @onready var dash: AnimatedSprite2D = $Dash
-@onready var dash_hitbox: Area2D = $DashHitbox
-@onready var dash_collision: CollisionShape2D = $DashHitbox/CollisionShape2D
+@onready var dash_hitbox: Area2D = $Container/DashHitbox
+@onready var dash_collision: CollisionShape2D = $Container/DashHitbox/CollisionShape2D
 
 var can_attack := true
 var hit_bodies: Array[Node] = []

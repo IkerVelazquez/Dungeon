@@ -55,10 +55,11 @@ func open_existing_doors():
 			
 			
 func _on_room_entered():
+	await get_tree().create_timer(0.2).timeout
 	close_doors()
+
 	if has_node("Checkpoint"):
 		GameManager.current_checkpoint_position = $Checkpoint.global_position
-
 
 
 func _on_room_cleared():

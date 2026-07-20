@@ -63,4 +63,4 @@ scale = Vector2(0.45, 0.3)
 position = Vector2(-3, -1)
 scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_44g8g")
-frame_progress = 0.70909
+frame_progress = 0.157004

@@ -121,6 +121,9 @@ animations = [{
 "speed": 24.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_su2kl"]
+size = Vector2(15, 6)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_oxvup"]
 atlas = ExtResource("5_su2kl")
 region = Rect2(0, 0, 64, 64)
@@ -199,14 +202,12 @@ animations = [{
 "speed": 24.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_su2kl"]
-size = Vector2(15, 6)
-
 [node name="Harvester" type="Node2D"]
 script = ExtResource("1_x8gop")
 projectile_scene = ExtResource("2_su2kl")
 damage = 10
 melee_damage = 20
+dash_hitbox_active_time = 0.3
 
 [node name="FirePoint" type="Marker2D" parent="."]
 position = Vector2(0, -11)
@@ -233,6 +234,16 @@ sprite_frames = SubResource("SpriteFrames_oxvup")
 autoplay = "default"
 frame_progress = 0.740569
 
+[node name="DashHitbox" type="Area2D" parent="Container"]
+position = Vector2(0, -1)
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Container/DashHitbox"]
+position = Vector2(0.5, -7)
+shape = SubResource("RectangleShape2D_su2kl")
+debug_color = Color(1, 0, 0.0857318, 0.42)
+
 [node name="Dash" type="AnimatedSprite2D" parent="."]
 position = Vector2(-5, 8)
 rotation = -0.471239
@@ -240,13 +251,3 @@ sprite_frames = SubResource("SpriteFrames_uh65s")
 frame = 9
 frame_progress = 1.0
 flip_h = true
-
-[node name="DashHitbox" type="Area2D" parent="."]
-position = Vector2(0, -6)
-collision_layer = 32
-collision_mask = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DashHitbox"]
-position = Vector2(0.5, -7)
-shape = SubResource("RectangleShape2D_su2kl")
-debug_color = Color(1, 0, 0.0857318, 0.42)

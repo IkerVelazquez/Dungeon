@@ -1,10 +1,11 @@
-[gd_scene load_steps=21 format=3 uid="uid://bw60gs427rgxh"]
+[gd_scene load_steps=22 format=3 uid="uid://bw60gs427rgxh"]
 
 [ext_resource type="Script" uid="uid://bxrl630vyrdj7" path="res://scripts/core/door.gd" id="1_ewl7v"]
 [ext_resource type="Texture2D" uid="uid://dbwuvfa46bgt5" path="res://sprites/effects/smoke/smoke_1.png" id="2_ewl7v"]
+[ext_resource type="Texture2D" uid="uid://c1h2gty0cd6cw" path="res://sprites/barrier_down_horizontal.png" id="2_htbgl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_de05j"]
-size = Vector2(24, 202)
+size = Vector2(116, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_htbgl"]
 atlas = ExtResource("2_ewl7v")
@@ -132,15 +133,21 @@ script = ExtResource("1_ewl7v")
 close_effect_position = Vector2(0, -10)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_htbgl")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="TriggerArea" type="Area2D" parent="."]
 position = Vector2(0, 4)
+collision_mask = 14
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(0, -3)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerArea"]
+position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_de05j")
 
 [node name="CloseEffect" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_vg0oe")
 frame = 15
 frame_progress = 1.0
+
+[node name="Blocker" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker"]
