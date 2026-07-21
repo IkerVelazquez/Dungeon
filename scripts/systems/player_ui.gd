@@ -21,6 +21,8 @@ extends Control
 
 @onready var loot_toast_container: VBoxContainer = $LootToastContainer
 
+@onready var passive_icon: TextureRect = $PassiveIcon
+
 var player: PlayerBase
 
 
@@ -49,6 +51,11 @@ func _ready() -> void:
 	GameManager.coins_changed.connect(_on_coins_changed)
 
 	_on_coins_changed(GameManager.coins)
+	
+	if GameManager.selected_passive and GameManager.selected_passive.icon:
+		passive_icon.texture = GameManager.selected_passive.icon
+	else:
+		passive_icon.visible = false
 
 
 func _on_player_weapons_changed(weapons: Array[WeaponData], selected_index: int) -> void:

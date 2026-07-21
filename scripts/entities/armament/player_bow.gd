@@ -27,6 +27,11 @@ func attack() -> void:
 	if projectile_scene == null:
 		return
 
+	var owner_player := get_owner_player()
+
+	if owner_player and owner_player.has_method("on_player_attack"):
+		owner_player.on_player_attack()
+
 	can_attack = false
 
 	play_shoot_animation()

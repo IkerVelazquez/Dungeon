@@ -73,6 +73,7 @@ offset_bottom = 273.0
 label_settings = SubResource("LabelSettings_36isr")
 
 [node name="DescriptionLabel" type="Label" parent="DetailsPanel"]
+visible = false
 layout_mode = 0
 offset_left = 1270.0
 offset_top = 615.0
@@ -92,19 +93,21 @@ offset_bottom = 590.0
 
 [node name="UnlockButton" type="Button" parent="DetailsPanel"]
 layout_mode = 0
-offset_left = 804.0
-offset_top = 397.0
-offset_right = 877.0
-offset_bottom = 424.0
+offset_left = 1353.0
+offset_top = 840.0
+offset_right = 1426.0
+offset_bottom = 871.0
 text = "
 "
 
 [node name="PassiveContainer" type="HBoxContainer" parent="DetailsPanel"]
 layout_mode = 0
-offset_left = 1861.0
-offset_top = 345.0
-offset_right = 1901.0
-offset_bottom = 385.0
+offset_left = 1368.0
+offset_top = 656.0
+offset_right = 1416.0
+offset_bottom = 696.0
+scale = Vector2(2, 2)
+theme_override_constants/separation = 24
 
 [node name="PassiveSlot1" type="TextureButton" parent="DetailsPanel/PassiveContainer"]
 layout_mode = 2
@@ -117,10 +120,10 @@ layout_mode = 2
 
 [node name="StartButton" type="Button" parent="."]
 layout_mode = 0
-offset_left = 881.0
-offset_top = 560.0
-offset_right = 929.0
-offset_bottom = 591.0
+offset_left = 1659.0
+offset_top = 849.0
+offset_right = 1707.0
+offset_bottom = 880.0
 text = "jugar"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -140,6 +143,6 @@ mouse_filter = 2
 color = Color(0.196078, 0.141176, 0.12549, 1)
 
 [node name="Sprite2D2" type="Sprite2D" parent="."]
-position = Vector2(1494, 742)
-scale = Vector2(5, 2.5)
+position = Vector2(1513, 658.5)
+scale = Vector2(4.45, 1.63021)
 texture = ExtResource("16_v4nnl")

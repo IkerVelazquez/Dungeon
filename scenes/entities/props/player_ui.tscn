@@ -130,3 +130,11 @@ offset_left = 310.5
 offset_top = 195.0
 offset_right = 350.5
 offset_bottom = 235.0
+
+[node name="PassiveIcon" type="TextureRect" parent="PlayerUI"]
+layout_mode = 0
+offset_left = 130.5
+offset_top = 223.0
+offset_right = 170.5
+offset_bottom = 263.0
+scale = Vector2(0.8, 0.8)

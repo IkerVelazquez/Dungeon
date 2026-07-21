@@ -42,6 +42,11 @@ func attack() -> void:
 	if projectile_scene == null:
 		return
 
+	var owner_player := get_owner_player()
+
+	if owner_player and owner_player.has_method("on_player_attack"):
+		owner_player.on_player_attack()
+
 	can_attack = false
 	hit_bodies.clear()
 
@@ -122,7 +127,7 @@ func get_final_damage() -> int:
 	var owner_player := get_owner_player()
 
 	if owner_player and "ranged_damage_multiplier" in owner_player:
-		return int(round(damage * owner_player.ranged_damage_multiplier))
+		return int(round(damage * owner_player.ranged_damage_multiplier * owner_player.temporary_damage_bonus))
 
 	return damage
 
@@ -131,7 +136,7 @@ func get_final_melee_damage() -> int:
 	var owner_player := get_owner_player()
 
 	if owner_player and "melee_damage_multiplier" in owner_player:
-		return int(round(melee_damage * owner_player.melee_damage_multiplier))
+		return int(round(melee_damage * owner_player.melee_damage_multiplier * owner_player.temporary_damage_bonus))
 
 	return melee_damage
 

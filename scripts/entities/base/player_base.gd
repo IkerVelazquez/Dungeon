@@ -36,6 +36,9 @@ var passive_slow_percent := 0.0
 var temporary_damage_bonus := 1.0
 var is_passive_invulnerable := false
 
+var character_modified_speed := 90.0
+var character_modified_max_health := 8
+
 signal player_stats_changed(
 	current_health: int,
 	max_health: int,
@@ -152,7 +155,10 @@ func apply_character_data(data: CharacterData) -> void:
 	max_shield_points = max(0, int(round(data.base_shield * shield_multiplier)))
 	current_shield_points = max_shield_points
 
-	speed = max(10.0, data.base_speed * speed_multiplier)
+	character_modified_speed = max(10.0, data.base_speed * speed_multiplier)
+	speed = character_modified_speed
+	
+	character_modified_max_health = max_health_points
 
 	melee_damage_multiplier = max(0.1, 1.0 + data.melee_damage_bonus_percent / 100.0 - data.melee_damage_penalty_percent / 100.0)
 	ranged_damage_multiplier = max(0.1, 1.0 + data.ranged_damage_bonus_percent / 100.0 - data.ranged_damage_penalty_percent / 100.0)
@@ -261,13 +267,13 @@ func apply_scaling_health_on_kill() -> void:
 	passive_slow_percent = min(passive_slow_percent, 16.0)
 
 	if character_data:
-		var new_max := int(round(character_data.base_health * (1.0 + passive_bonus_health_percent / 100.0)))
+		var new_max := int(round(character_modified_max_health * (1.0 + passive_bonus_health_percent / 100.0)))
 		var health_gain := new_max - max_health_points
 
 		max_health_points = new_max
 		current_health_points += max(0, health_gain)
 
-		speed = character_data.base_speed * (1.0 - passive_slow_percent / 100.0)
+		speed = max(10.0, character_modified_speed * (1.0 - passive_slow_percent / 100.0))
 
 	emit_stats_changed()
 	

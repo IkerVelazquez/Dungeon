@@ -11,13 +11,17 @@ extends Control
 @onready var bonuses_label: RichTextLabel = $DetailsPanel/BonusesLabel
 @onready var unlock_button: Button = $DetailsPanel/UnlockButton
 @onready var start_button: Button = $StartButton
+
 @onready var passive_container: HBoxContainer = $DetailsPanel/PassiveContainer
+
 
 
 var selected_character: CharacterData = null
 
 var character_slots: Array = []
 var selected_passive: PassiveData = null
+
+var passive_buttons: Dictionary = {}
 
 func _ready() -> void:
 	bonuses_label.bbcode_enabled = true
@@ -174,14 +178,50 @@ func show_passives(character_data: CharacterData) -> void:
 	for child in passive_container.get_children():
 		child.queue_free()
 
+	passive_buttons.clear()
+
 	for passive in character_data.possible_passives:
+		if passive == null:
+			continue
+
 		var button := TextureButton.new()
 		passive_container.add_child(button)
 
+		button.custom_minimum_size = Vector2(32, 32)
 		button.texture_normal = passive.icon
+		button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		button.mouse_filter = Control.MOUSE_FILTER_STOP
 		button.tooltip_text = passive.passive_name + "\n" + passive.description
 
+		passive_buttons[passive] = button
+
 		button.pressed.connect(func():
-			selected_passive = passive
-			GameManager.select_passive(passive)
+			print("Click en pasiva: ", passive.passive_name)
+			select_passive(passive)
 		)
+
+	if not character_data.possible_passives.is_empty():
+		select_passive(character_data.possible_passives[0])
+
+		
+func select_passive(passive: PassiveData) -> void:
+	if passive == null:
+		return
+
+	selected_passive = passive
+	GameManager.select_passive(passive)
+
+	print("Pasiva seleccionada: ", passive.passive_name)
+
+	update_passive_buttons()
+	
+func update_passive_buttons() -> void:
+	for passive in passive_buttons.keys():
+		var button: TextureButton = passive_buttons[passive]
+
+		if passive == selected_passive:
+			button.modulate = Color(1.4, 1.4, 1.4)
+			button.scale = Vector2(1.15, 1.15)
+		else:
+			button.modulate = Color.WHITE
+			button.scale = Vector2.ONE
