@@ -1,10 +1,12 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=12 format=3 uid="uid://cjh21qaneak1b"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=14 format=3 uid="uid://cjh21qaneak1b"]
 
 [ext_resource type="Texture2D" uid="uid://b5ovmikg68bjk" path="res://sprites/players/Minotaur_icon.png" id="1_p1hxp"]
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_pexdm"]
 [ext_resource type="Texture2D" uid="uid://4vye4786028e" path="res://sprites/players/Minotaur_locked.png" id="2_44u17"]
 [ext_resource type="PackedScene" uid="uid://bhi1yackudcl5" path="res://scenes/entities/players/minotaur.tscn" id="3_e8xvo"]
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="4_e8xvo"]
 [ext_resource type="Texture2D" uid="uid://dhyhs6kjgdxqh" path="res://sprites/players/Minotaur_idle.png" id="4_ikdfd"]
+[ext_resource type="Resource" uid="uid://tk0tdwwf6eyp" path="res://resources/pasive/power_absorption.tres" id="5_ikdfd"]
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="6_44u17"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_44u17"]
@@ -55,6 +57,7 @@ locked_icon = ExtResource("2_44u17")
 preview_frames = SubResource("SpriteFrames_ykwc5")
 player_scene = ExtResource("3_e8xvo")
 unlock_cost = 0
+possible_passives = Array[ExtResource("4_e8xvo")]([ExtResource("5_ikdfd")])
 starter_weapons = Array[ExtResource("6_44u17")]([])
 starter_selected_weapon_index = 0
 base_health = 7

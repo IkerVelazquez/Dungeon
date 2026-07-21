@@ -1,0 +1,77 @@
+[gd_scene load_steps=12 format=3 uid="uid://dwbeik8c3rjtx"]
+
+[ext_resource type="Texture2D" uid="uid://c1qgpnqvxieuj" path="res://sprites/effects/red_portal.png" id="1_7uhff"]
+[ext_resource type="Script" uid="uid://c40er7a0v2t8d" path="res://scripts/entities/base/portal.gd" id="1_kh7xq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kh7xq"]
+atlas = ExtResource("1_7uhff")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4eta"]
+atlas = ExtResource("1_7uhff")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6px6"]
+atlas = ExtResource("1_7uhff")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgsfa"]
+atlas = ExtResource("1_7uhff")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pi7g"]
+atlas = ExtResource("1_7uhff")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7pdf"]
+atlas = ExtResource("1_7uhff")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71d0h"]
+atlas = ExtResource("1_7uhff")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tn6xi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kh7xq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4eta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6px6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgsfa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6pi7g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7pdf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71d0h")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7uhff"]
+radius = 36.8782
+
+[node name="RedPortal" type="Area2D"]
+z_index = 100
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_kh7xq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_tn6xi")
+autoplay = "default"
+frame_progress = 0.605918
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_7uhff")

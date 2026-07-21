@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PassiveData" load_steps=3 format=3 uid="uid://tie6ha4g1wlh"]
+
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="1_eymhm"]
+[ext_resource type="Texture2D" uid="uid://cawjxpyvvwn4g" path="res://sprites/UI/icono_midas.png" id="1_ww0hy"]
+
+[resource]
+script = ExtResource("1_eymhm")
+passive_name = "Midas"
+description = "Obten el doble de monedas al eliminar un enemigo"
+icon = ExtResource("1_ww0hy")
+type = 2
+metadata/_custom_type_script = "uid://6nlik5qillwl"

@@ -1,10 +1,11 @@
-[gd_scene load_steps=19 format=3 uid="uid://de6ubv4r0mttd"]
+[gd_scene load_steps=20 format=3 uid="uid://de6ubv4r0mttd"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_tnfsg"]
 [ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_fcgs7"]
 [ext_resource type="PackedScene" uid="uid://dvioywtfe346k" path="res://scenes/entities/armament/sword.tscn" id="3_g4mn1"]
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_bch6v"]
 [ext_resource type="Resource" uid="uid://0l4b1tduhipa" path="res://resources/weapons/maze.tres" id="5_tnfsg"]
+[ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_fcgs7"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="7_gdxu4"]
 [ext_resource type="Texture2D" uid="uid://cmbtq2c4amb5o" path="res://sprites/players/Barbarian_walk.png" id="8_fcgs7"]
 [ext_resource type="Texture2D" uid="uid://bham0qbcu6fwr" path="res://sprites/players/Barbarian_idle.png" id="8_xxpa7"]
@@ -90,6 +91,7 @@ script = ExtResource("1_tnfsg")
 bullet_scene = ExtResource("2_fcgs7")
 sword_scene = ExtResource("3_g4mn1")
 starter_weapons = Array[ExtResource("4_bch6v")]([ExtResource("5_tnfsg")])
+meteor_scene = ExtResource("6_fcgs7")
 max_health = 6
 current_health = 6
 speed = 90.0
@@ -110,10 +112,6 @@ position = Vector2(2, 2)
 zoom = Vector2(4, 4)
 
 [node name="PlayerUI" parent="Camera2D" instance=ExtResource("7_gdxu4")]
-offset_left = -286.0
-offset_top = -165.0
-offset_right = -286.0
-offset_bottom = -165.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(2, 2.5)

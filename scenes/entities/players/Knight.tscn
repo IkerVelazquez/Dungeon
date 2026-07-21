@@ -1,10 +1,11 @@
-[gd_scene load_steps=19 format=3 uid="uid://cnk8la7mt4qr8"]
+[gd_scene load_steps=20 format=3 uid="uid://cnk8la7mt4qr8"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_yhfwu"]
 [ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_xghdm"]
 [ext_resource type="PackedScene" uid="uid://dvioywtfe346k" path="res://scenes/entities/armament/sword.tscn" id="3_xghdm"]
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_cfv6d"]
 [ext_resource type="Resource" uid="uid://70hvh6pqmt5d" path="res://resources/weapons/knight_sword.tres" id="5_2tdcs"]
+[ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_xiqk8"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="7_13v74"]
 [ext_resource type="Texture2D" uid="uid://brc8qbv8nqs5q" path="res://sprites/players/Knight_idle.png" id="9_13v74"]
 [ext_resource type="Texture2D" uid="uid://8rnoclg0s1ju" path="res://sprites/players/Knight_walk.png" id="10_4rx7k"]
@@ -91,6 +92,7 @@ bullet_scene = ExtResource("2_xghdm")
 sword_scene = ExtResource("3_xghdm")
 starter_weapons = Array[ExtResource("4_cfv6d")]([ExtResource("5_2tdcs")])
 damage_cooldown = 0.1
+meteor_scene = ExtResource("6_xiqk8")
 max_health = 6
 current_health = 6
 speed = 90.0

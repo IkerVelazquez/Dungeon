@@ -42,6 +42,11 @@ func attack() -> void:
 		push_warning("No existe la animación: " + attack_animation)
 		return
 
+	var owner_player := get_owner_player()
+
+	if owner_player and owner_player.has_method("on_player_attack"):
+		owner_player.on_player_attack()
+
 	can_attack = false
 	is_attacking = true
 	hit_enemies.clear()
@@ -72,12 +77,11 @@ func attack() -> void:
 	can_attack = true
 
 
-
 func get_final_damage() -> int:
-	var owner_player := get_parent().get_parent().get_parent()
+	var owner_player := get_owner_player()
 
 	if owner_player and "melee_damage_multiplier" in owner_player:
-		return int(round(damage * owner_player.melee_damage_multiplier))
+		return int(round(damage * owner_player.melee_damage_multiplier * owner_player.temporary_damage_bonus))
 
 	return damage
 	
@@ -92,3 +96,16 @@ func _on_hitbox_body_entered(body: Node) -> void:
 		hit_enemies.append(body)
 		GameManager.shake_camera(camera_shake)
 		body.take_damage(get_final_damage(), global_position)
+		
+func get_owner_player() -> Node2D:
+	var node := get_parent()
+
+	while node:
+		if node is PlayerBase:
+			return node
+
+		node = node.get_parent()
+
+	return null
+	
+	

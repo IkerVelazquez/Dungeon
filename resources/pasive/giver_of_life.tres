@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PassiveData" load_steps=3 format=3 uid="uid://ssulovcb0xki"]
+
+[ext_resource type="Texture2D" uid="uid://cy2v8iahjtvhu" path="res://sprites/UI/icono_dador_de_vida.png" id="1_eyc17"]
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="1_p73is"]
+
+[resource]
+script = ExtResource("1_p73is")
+passive_name = "Dador de Vida"
+description = "Cada tres enemigos derrotados hace que el jugador recupere un punto de vida"
+icon = ExtResource("1_eyc17")
+type = 6
+metadata/_custom_type_script = "uid://6nlik5qillwl"

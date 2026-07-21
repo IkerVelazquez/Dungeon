@@ -1,0 +1,76 @@
+[gd_scene load_steps=12 format=3 uid="uid://de7xwbwy7hy3g"]
+
+[ext_resource type="Script" uid="uid://c40er7a0v2t8d" path="res://scripts/entities/base/portal.gd" id="1_rhs7s"]
+[ext_resource type="Texture2D" uid="uid://bc8qrqctsqfiy" path="res://sprites/effects/casttle_portal.png" id="2_rhs7s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7uhff"]
+radius = 36.8782
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dn6fu"]
+atlas = ExtResource("2_rhs7s")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7bqv"]
+atlas = ExtResource("2_rhs7s")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejhcd"]
+atlas = ExtResource("2_rhs7s")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0r6ix"]
+atlas = ExtResource("2_rhs7s")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7erh"]
+atlas = ExtResource("2_rhs7s")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dm7xp"]
+atlas = ExtResource("2_rhs7s")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vm738"]
+atlas = ExtResource("2_rhs7s")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6cagn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dn6fu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7bqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejhcd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0r6ix")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d7erh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dm7xp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vm738")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="PurplePortal" type="Area2D"]
+script = ExtResource("1_rhs7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_7uhff")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 100
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_6cagn")
+autoplay = "default"

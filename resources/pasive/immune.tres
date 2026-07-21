@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PassiveData" load_steps=3 format=3 uid="uid://buomu0kdmrhcm"]
+
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="1_fbwkm"]
+[ext_resource type="Texture2D" uid="uid://bd7ol7tger7lw" path="res://sprites/UI/icono_inmune.png" id="1_icaph"]
+
+[resource]
+script = ExtResource("1_fbwkm")
+passive_name = "Inmune"
+description = "1 de cada 8 golpes recibidos no harán efecto en el jugador"
+icon = ExtResource("1_icaph")
+type = 1
+metadata/_custom_type_script = "uid://6nlik5qillwl"

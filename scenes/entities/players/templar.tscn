@@ -1,10 +1,11 @@
-[gd_scene load_steps=19 format=3 uid="uid://dlrfg2xqoyy04"]
+[gd_scene load_steps=20 format=3 uid="uid://dlrfg2xqoyy04"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_lp1xn"]
 [ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_sosx6"]
 [ext_resource type="PackedScene" uid="uid://dvioywtfe346k" path="res://scenes/entities/armament/sword.tscn" id="3_ilagw"]
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_kbnbw"]
 [ext_resource type="Resource" uid="uid://70hvh6pqmt5d" path="res://resources/weapons/knight_sword.tres" id="5_yd775"]
+[ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_sosx6"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="7_siohc"]
 [ext_resource type="Texture2D" uid="uid://cddjc4wd0xg4l" path="res://sprites/players/Templar_walk.png" id="8_sosx6"]
 [ext_resource type="Texture2D" uid="uid://dpm40irmxfwyv" path="res://sprites/players/Templar_idle.png" id="8_ul6xa"]
@@ -91,6 +92,7 @@ bullet_scene = ExtResource("2_sosx6")
 sword_scene = ExtResource("3_ilagw")
 starter_weapons = Array[ExtResource("4_kbnbw")]([ExtResource("5_yd775")])
 damage_cooldown = 0.1
+meteor_scene = ExtResource("6_sosx6")
 max_health = 6
 current_health = 6
 speed = 90.0

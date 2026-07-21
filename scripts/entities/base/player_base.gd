@@ -10,6 +10,8 @@ class_name PlayerBase
 @export var roll_cooldown: float = 1.0
 @export var damage_cooldown := 1.5
 
+@export var meteor_scene: PackedScene
+
 var can_take_damage := true
 var is_rolling: bool = false
 var move_direction: Vector2 = Vector2.ZERO
@@ -22,6 +24,17 @@ var magic_damage_multiplier := 1.0
 var melee_damage_taken_multiplier := 1.0
 var projectile_damage_taken_multiplier := 1.0
 var magic_damage_taken_multiplier := 1.0
+
+var active_passive: PassiveData = null
+
+var passive_kill_count := 0
+var passive_hit_count := 0
+var passive_attack_count := 0
+var passive_bonus_health_percent := 0.0
+var passive_slow_percent := 0.0
+
+var temporary_damage_bonus := 1.0
+var is_passive_invulnerable := false
 
 signal player_stats_changed(
 	current_health: int,
@@ -39,9 +52,18 @@ func _ready() -> void:
 	var camera = get_tree().get_first_node_in_group("camera")
 	if camera:
 		camera.target = self
+	
+func apply_passive(passive: PassiveData) -> void:
+	active_passive = passive
 
 func take_damage(amount: int, damage_type: DamageType.Type = DamageType.Type.MELEE) -> void:
 	if amount <= 0:
+		return
+
+	if is_passive_invulnerable:
+		return
+
+	if should_passive_ignore_damage():
 		return
 
 	if not can_take_damage:
@@ -49,6 +71,7 @@ func take_damage(amount: int, damage_type: DamageType.Type = DamageType.Type.MEL
 
 	can_take_damage = false
 
+	var old_shield := current_shield_points
 	var final_amount := get_modified_incoming_damage(amount, damage_type)
 
 	var remaining_damage: int = final_amount
@@ -57,6 +80,9 @@ func take_damage(amount: int, damage_type: DamageType.Type = DamageType.Type.MEL
 		var shield_damage: int = mini(current_shield_points, remaining_damage)
 		current_shield_points -= shield_damage
 		remaining_damage -= shield_damage
+
+	if old_shield > 0 and current_shield_points <= 0:
+		on_shield_broken()
 
 	if remaining_damage > 0:
 		current_health_points -= remaining_damage
@@ -116,7 +142,10 @@ func apply_character_data(data: CharacterData) -> void:
 	var health_multiplier := 1.0 + data.health_bonus_percent / 100.0 - data.health_penalty_percent / 100.0
 	var shield_multiplier := 1.0 + data.shield_bonus_percent / 100.0 - data.shield_penalty_percent / 100.0
 	var speed_multiplier := 1.0 + data.speed_bonus_percent / 100.0 - data.speed_penalty_percent / 100.0
-
+	
+	if GameManager.selected_passive:
+		apply_passive(GameManager.selected_passive)
+	
 	max_health_points = max(1, int(round(data.base_health * health_multiplier)))
 	current_health_points = max_health_points
 
@@ -160,3 +189,150 @@ func handle_movement(delta: float) -> void:
 	move_direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = move_direction * speed
 	move_and_slide()
+
+func should_passive_ignore_damage() -> bool:
+	if active_passive == null:
+		return false
+
+	if active_passive.type != PassiveData.PassiveType.DODGE_EVERY_N_HITS:
+		return false
+
+	passive_hit_count += 1
+
+	if passive_hit_count >= 8:
+		passive_hit_count = 0
+		print("Pasiva: daño ignorado")
+		return true
+
+	return false
+	
+func on_shield_broken() -> void:
+	if active_passive == null:
+		return
+
+	if active_passive.type != PassiveData.PassiveType.SHIELD_BREAK_INVULNERABILITY:
+		return
+
+	start_passive_invulnerability(3.0)
+
+
+func start_passive_invulnerability(duration: float) -> void:
+	is_passive_invulnerable = true
+
+	await get_tree().create_timer(duration).timeout
+
+	is_passive_invulnerable = false
+	
+func on_enemy_killed() -> void:
+	if active_passive == null:
+		return
+
+	match active_passive.type:
+		PassiveData.PassiveType.DAMAGE_ON_KILL:
+			activate_damage_on_kill()
+
+		PassiveData.PassiveType.HEAL_EVERY_N_KILLS:
+			passive_kill_count += 1
+
+			if passive_kill_count >= 3:
+				passive_kill_count = 0
+
+				if current_health_points < max_health_points:
+					heal(1)
+
+		PassiveData.PassiveType.SCALING_HEALTH_ON_KILL:
+			apply_scaling_health_on_kill()
+			
+func activate_damage_on_kill() -> void:
+	temporary_damage_bonus = 1.05
+
+	await get_tree().create_timer(3.0).timeout
+
+	temporary_damage_bonus = 1.0
+	
+func apply_scaling_health_on_kill() -> void:
+	if passive_bonus_health_percent >= 40.0:
+		return
+
+	passive_bonus_health_percent += 5.0
+	passive_slow_percent += 2.0
+
+	passive_bonus_health_percent = min(passive_bonus_health_percent, 40.0)
+	passive_slow_percent = min(passive_slow_percent, 16.0)
+
+	if character_data:
+		var new_max := int(round(character_data.base_health * (1.0 + passive_bonus_health_percent / 100.0)))
+		var health_gain := new_max - max_health_points
+
+		max_health_points = new_max
+		current_health_points += max(0, health_gain)
+
+		speed = character_data.base_speed * (1.0 - passive_slow_percent / 100.0)
+
+	emit_stats_changed()
+	
+func modify_coin_drop_amount(amount: int) -> int:
+	if active_passive == null:
+		return amount
+
+	if active_passive.type == PassiveData.PassiveType.DOUBLE_COIN_DROP:
+		return amount * 2
+
+	return amount
+	
+func should_projectile_pierce() -> bool:
+	if active_passive == null:
+		return false
+
+	if active_passive.type != PassiveData.PassiveType.PROJECTILE_PIERCE_CHANCE:
+		return false
+
+	return randf() <= 0.15
+	
+func try_apply_projectile_poison(enemy: Node) -> void:
+	if active_passive == null:
+		return
+
+	if active_passive.type != PassiveData.PassiveType.POISON_PROJECTILE_CHANCE:
+		return
+
+	if randf() > 0.20:
+		return
+
+	if enemy.has_method("apply_poison"):
+		enemy.apply_poison(4, 1.0)
+		
+func on_player_attack() -> void:
+	if active_passive == null:
+		return
+
+	if active_passive.type != PassiveData.PassiveType.METEOR_EVERY_N_ATTACKS:
+		return
+
+	passive_attack_count += 1
+
+	if passive_attack_count < 5:
+		return
+
+	passive_attack_count = 0
+	spawn_passive_meteor()
+	
+func spawn_passive_meteor() -> void:
+	if meteor_scene == null:
+		return
+
+	var enemies := get_tree().get_nodes_in_group("enemy")
+
+	if enemies.is_empty():
+		enemies = get_tree().get_nodes_in_group("enemies")
+
+	if enemies.is_empty():
+		return
+
+	var enemy := enemies.pick_random() as Node2D
+	if enemy == null:
+		return
+
+	var meteor := meteor_scene.instantiate() as Node2D
+	get_tree().current_scene.add_child(meteor)
+	meteor.global_position = enemy.global_position

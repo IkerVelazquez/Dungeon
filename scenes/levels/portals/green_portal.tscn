@@ -1,0 +1,77 @@
+[gd_scene load_steps=12 format=3 uid="uid://cqwp5e2ljkru5"]
+
+[ext_resource type="Script" uid="uid://c40er7a0v2t8d" path="res://scripts/entities/base/portal.gd" id="1_ir34y"]
+[ext_resource type="Texture2D" uid="uid://cfrfqv3p1qqw0" path="res://sprites/effects/green_portal.png" id="2_18si6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7uhff"]
+radius = 36.8782
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hyx0q"]
+atlas = ExtResource("2_18si6")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_webb5"]
+atlas = ExtResource("2_18si6")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nbsmm"]
+atlas = ExtResource("2_18si6")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3px4o"]
+atlas = ExtResource("2_18si6")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0oau"]
+atlas = ExtResource("2_18si6")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jr08k"]
+atlas = ExtResource("2_18si6")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hyhc4"]
+atlas = ExtResource("2_18si6")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_02axx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hyx0q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_webb5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nbsmm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3px4o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n0oau")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jr08k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hyhc4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="GreenPortal" type="Area2D"]
+z_index = 100
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_ir34y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_7uhff")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_02axx")
+autoplay = "default"
+frame_progress = 0.7161

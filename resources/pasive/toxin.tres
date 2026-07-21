@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PassiveData" load_steps=3 format=3 uid="uid://cyfv1mfrca2nb"]
+
+[ext_resource type="Texture2D" uid="uid://kqi8py4h5rmv" path="res://sprites/UI/icono_toxina.png" id="1_26xah"]
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="1_f53ot"]
+
+[resource]
+script = ExtResource("1_f53ot")
+passive_name = "Toxina"
+description = "20% de probabilidad de envenenar enemigos con proyectiles"
+icon = ExtResource("1_26xah")
+type = 7
+metadata/_custom_type_script = "uid://6nlik5qillwl"

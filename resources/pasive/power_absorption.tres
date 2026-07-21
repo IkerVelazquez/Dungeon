@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PassiveData" load_steps=3 format=3 uid="uid://tk0tdwwf6eyp"]
+
+[ext_resource type="Texture2D" uid="uid://d2jtsaqnhsdqj" path="res://sprites/UI/icono_absorcion_de_fuerza.png" id="1_bym5h"]
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="1_jy4xd"]
+
+[resource]
+script = ExtResource("1_jy4xd")
+passive_name = "Absorcion de fuerza"
+description = "Ganas un porcentaje de daño al matar a un enemigo"
+icon = ExtResource("1_bym5h")
+type = 0
+metadata/_custom_type_script = "uid://6nlik5qillwl"

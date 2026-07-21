@@ -1,10 +1,12 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=13 format=3 uid="uid://df5gp5kf6tpwy"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=15 format=3 uid="uid://df5gp5kf6tpwy"]
 
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_44482"]
 [ext_resource type="Texture2D" uid="uid://lp2jdhneamgm" path="res://sprites/players/Valkyrie_icon.png" id="1_kehtp"]
 [ext_resource type="Texture2D" uid="uid://kmpg1mfwrnn3" path="res://sprites/players/Valkyrie_locked.png" id="2_lqdat"]
 [ext_resource type="PackedScene" uid="uid://cy38o83q33g6o" path="res://scenes/entities/players/valkyrie.tscn" id="3_dta4h"]
 [ext_resource type="Texture2D" uid="uid://3dedtlfeloq6" path="res://sprites/players/Valkyrie_idle.png" id="4_lqdat"]
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="4_mp1j6"]
+[ext_resource type="Resource" uid="uid://ssulovcb0xki" path="res://resources/pasive/giver_of_life.tres" id="5_5hqcn"]
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="6_dta4h"]
 [ext_resource type="Resource" uid="uid://cyrvn6s2ncfo8" path="res://resources/weapons/axe.tres" id="7_xoro7"]
 
@@ -58,6 +60,7 @@ locked_icon = ExtResource("2_lqdat")
 preview_frames = SubResource("SpriteFrames_wiwhb")
 player_scene = ExtResource("3_dta4h")
 unlock_cost = 0
+possible_passives = Array[ExtResource("4_mp1j6")]([ExtResource("5_5hqcn")])
 starter_weapons = Array[ExtResource("6_dta4h")]([ExtResource("7_xoro7")])
 starter_selected_weapon_index = 0
 base_health = 6

@@ -1,6 +1,6 @@
 [gd_scene load_steps=20 format=3 uid="uid://dyk1o6bya6bjs"]
 
-[ext_resource type="Script" uid="uid://ddxane68esak4" path="res://scripts/entities/armament/sword.gd" id="1_buv4v"]
+[ext_resource type="Script" uid="uid://ddxane68esak4" path="res://scripts/entities/armament/basic_melee_player_armament.gd" id="1_buv4v"]
 [ext_resource type="AudioStream" uid="uid://cjvsxdiccyjrk" path="res://Sounds/Effects/sword_whoosh2.wav" id="2_57u2l"]
 [ext_resource type="Texture2D" uid="uid://dfkvce8wlfeqy" path="res://sprites/armament/Pirate_sword.png" id="2_buv4v"]
 [ext_resource type="Texture2D" uid="uid://bm3ce0w2fysl7" path="res://sprites/effects/white_swing.png" id="4_ignqi"]

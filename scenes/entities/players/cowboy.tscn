@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://bc3iuptchv15u"]
+[gd_scene load_steps=20 format=3 uid="uid://bc3iuptchv15u"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_67a74"]
 [ext_resource type="PackedScene" uid="uid://bhr2xa4sroyot" path="res://scenes/entities/armament/simple_bullet.tscn" id="2_3osk1"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_gago8"]
 [ext_resource type="Resource" uid="uid://di2qbs8fxobsu" path="res://resources/weapons/revolver.tres" id="5_gago8"]
 [ext_resource type="Texture2D" uid="uid://bi8bb736t4yel" path="res://sprites/players/cowboy_idle.png" id="6_048th"]
+[ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_bvyxe"]
 [ext_resource type="Texture2D" uid="uid://b73f3on75caq8" path="res://sprites/players/cowboy_walk.png" id="7_d6ysk"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="7_iornr"]
 
@@ -92,6 +93,7 @@ sword_scene = ExtResource("3_bvyxe")
 starter_weapons = Array[ExtResource("4_gago8")]([ExtResource("5_gago8")])
 fallback_weapon_distance = 18.0
 damage_cooldown = 0.1
+meteor_scene = ExtResource("6_bvyxe")
 max_health = 8
 current_health = 8
 speed = 90.0

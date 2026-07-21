@@ -89,7 +89,7 @@ func get_final_damage() -> int:
 	var owner_player := get_owner_player()
 
 	if owner_player and "ranged_damage_multiplier" in owner_player:
-		return int(round(damage * owner_player.ranged_damage_multiplier))
+		return int(round(damage * owner_player.ranged_damage_multiplier * owner_player.temporary_damage_bonus))
 
 	return damage
 

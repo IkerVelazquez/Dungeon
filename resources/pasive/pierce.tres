@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PassiveData" load_steps=3 format=3 uid="uid://djggnbb3qivbc"]
+
+[ext_resource type="Texture2D" uid="uid://b6umucb4i4hju" path="res://sprites/UI/icono_perforado.png" id="1_3dmxx"]
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="1_eto3p"]
+
+[resource]
+script = ExtResource("1_eto3p")
+passive_name = "Perforado"
+description = "Probabilidad de atravesar enemigos con los proyectiles"
+icon = ExtResource("1_3dmxx")
+type = 4
+metadata/_custom_type_script = "uid://6nlik5qillwl"

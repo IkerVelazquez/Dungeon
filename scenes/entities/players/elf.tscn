@@ -1,10 +1,11 @@
-[gd_scene load_steps=19 format=3 uid="uid://r6adx15oentv"]
+[gd_scene load_steps=20 format=3 uid="uid://r6adx15oentv"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_t0efs"]
 [ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_uovt7"]
 [ext_resource type="PackedScene" uid="uid://vwrig3ymv4kb" path="res://scenes/entities/armament/player_bow.tscn" id="3_xx0dp"]
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_g7t07"]
 [ext_resource type="Resource" uid="uid://c1cx5pxpccbr4" path="res://resources/weapons/player_bow.tres" id="5_xx0dp"]
+[ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_g7t07"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="6_j6hqo"]
 [ext_resource type="Texture2D" uid="uid://cbk2dx1761ibu" path="res://sprites/players/elf_idle.png" id="6_xx0dp"]
 [ext_resource type="Texture2D" uid="uid://c4pme4f3u3sko" path="res://sprites/players/elf_walking.png" id="7_g7t07"]
@@ -92,6 +93,7 @@ sword_scene = ExtResource("3_xx0dp")
 starter_weapons = Array[ExtResource("4_g7t07")]([ExtResource("5_xx0dp")])
 fallback_weapon_distance = 18.0
 damage_cooldown = 0.1
+meteor_scene = ExtResource("6_g7t07")
 max_health = 6
 current_health = 6
 speed = 90.0

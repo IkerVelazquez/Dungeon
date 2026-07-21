@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PassiveData" load_steps=3 format=3 uid="uid://d0h4v5hdf5f8x"]
+
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="1_4o1sc"]
+[ext_resource type="Texture2D" uid="uid://7q8veymglp7i" path="res://sprites/UI/icono_deuda_de_sangre.png" id="1_tq3i4"]
+
+[resource]
+script = ExtResource("1_4o1sc")
+passive_name = "Deuda de Sangre"
+description = "Cada eliminación da un 5% mas de vida a costa de 2% menos de velocidad"
+icon = ExtResource("1_tq3i4")
+type = 8
+metadata/_custom_type_script = "uid://6nlik5qillwl"

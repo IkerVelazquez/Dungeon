@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://c5mcpf7dhegld"]
 
-[ext_resource type="Script" uid="uid://crue2akcp8262" path="res://scripts/entities/armament/player_arrow.gd" id="1_5k7cg"]
+[ext_resource type="Script" uid="uid://crue2akcp8262" path="res://scripts/entities/armament/basic_ranged_player_proyectile.gd" id="1_5k7cg"]
 [ext_resource type="Texture2D" uid="uid://bphp7gssksj2m" path="res://sprites/armament/arrow.png" id="1_rywsv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_03rkc"]

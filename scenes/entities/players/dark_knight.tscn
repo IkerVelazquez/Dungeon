@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://bc3kgt8y6e3ix"]
+[gd_scene load_steps=33 format=3 uid="uid://bc3kgt8y6e3ix"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_4jtcy"]
 [ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_ljv7o"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_5jb8r"]
 [ext_resource type="Resource" uid="uid://dtdpjwakmyrbq" path="res://resources/weapons/eternal_grudge.tres" id="5_vpiqo"]
 [ext_resource type="Texture2D" uid="uid://by7wifb5wum37" path="res://sprites/players/dark_knight_idle.png" id="6_bnaca"]
+[ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_vpiqo"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="7_j18is"]
 [ext_resource type="Texture2D" uid="uid://c4vx03mx0e6bx" path="res://sprites/effects/smoke/purple_smoke_1.png" id="8_ljv7o"]
 
@@ -253,6 +254,7 @@ bullet_scene = ExtResource("2_ljv7o")
 sword_scene = ExtResource("3_ljv7o")
 starter_weapons = Array[ExtResource("4_5jb8r")]([ExtResource("5_vpiqo")])
 damage_cooldown = 0.1
+meteor_scene = ExtResource("6_vpiqo")
 max_health = 7
 current_health = 8
 speed = 90.0

@@ -22,6 +22,9 @@ enum CharacterType {
 @export var player_scene: PackedScene
 @export var unlock_cost := 0
 
+@export_group("Passives")
+@export var possible_passives: Array[PassiveData] = []
+
 @export_group("Starter Equipment")
 @export var starter_weapons: Array[WeaponData] = []
 @export var starter_selected_weapon_index := 0

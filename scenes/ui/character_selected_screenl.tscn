@@ -99,6 +99,22 @@ offset_bottom = 424.0
 text = "
 "
 
+[node name="PassiveContainer" type="HBoxContainer" parent="DetailsPanel"]
+layout_mode = 0
+offset_left = 1861.0
+offset_top = 345.0
+offset_right = 1901.0
+offset_bottom = 385.0
+
+[node name="PassiveSlot1" type="TextureButton" parent="DetailsPanel/PassiveContainer"]
+layout_mode = 2
+
+[node name="PassiveSlot2" type="TextureButton" parent="DetailsPanel/PassiveContainer"]
+layout_mode = 2
+
+[node name="PassiveSlot3" type="TextureButton" parent="DetailsPanel/PassiveContainer"]
+layout_mode = 2
+
 [node name="StartButton" type="Button" parent="."]
 layout_mode = 0
 offset_left = 881.0

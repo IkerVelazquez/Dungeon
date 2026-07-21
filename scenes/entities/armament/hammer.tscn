@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://4s46wjgd2btf"]
 
-[ext_resource type="Script" uid="uid://ddxane68esak4" path="res://scripts/entities/armament/sword.gd" id="1_d3lde"]
+[ext_resource type="Script" uid="uid://ddxane68esak4" path="res://scripts/entities/armament/basic_melee_player_armament.gd" id="1_d3lde"]
 [ext_resource type="Texture2D" uid="uid://bxkxcq0lcvb5w" path="res://sprites/armament/Hammer.png" id="2_rcj8h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pdjnw"]

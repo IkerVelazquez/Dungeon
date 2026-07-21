@@ -31,9 +31,12 @@ signal died()
 
 var is_dead := false
 
-# 🔥 NUEVO
 var knockback_velocity := Vector2.ZERO
 var can_take_damage := true
+
+var coin_amount := coin_reward_amount
+var is_poisoned := false
+
 
 # -------------------------
 # 💥 DAMAGE SYSTEM
@@ -162,4 +165,31 @@ func try_drop_coin_reward() -> void:
 	if randf() > coin_drop_chance:
 		return
 
-	GameManager.request_coin_reward(global_position, coin_reward_amount)
+	if GameManager.current_player and GameManager.current_player.has_method("modify_coin_drop_amount"):
+		coin_amount = GameManager.current_player.modify_coin_drop_amount(coin_amount)
+
+	GameManager.request_coin_reward(global_position, coin_amount)
+
+func apply_poison(total_damage: int, seconds: float) -> void:
+	if is_dead or is_poisoned:
+		return
+
+	is_poisoned = true
+
+	var ticks := total_damage
+
+	for i in range(ticks):
+		if is_dead:
+			return
+
+		if animations:
+			animations.modulate = Color.GREEN
+
+		take_damage(1)
+
+		await get_tree().create_timer(seconds).timeout
+
+	if animations:
+		animations.modulate = Color.WHITE
+
+	is_poisoned = false

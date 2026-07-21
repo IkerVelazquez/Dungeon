@@ -11,11 +11,13 @@ extends Control
 @onready var bonuses_label: RichTextLabel = $DetailsPanel/BonusesLabel
 @onready var unlock_button: Button = $DetailsPanel/UnlockButton
 @onready var start_button: Button = $StartButton
+@onready var passive_container: HBoxContainer = $DetailsPanel/PassiveContainer
+
 
 var selected_character: CharacterData = null
 
 var character_slots: Array = []
-
+var selected_passive: PassiveData = null
 
 func _ready() -> void:
 	bonuses_label.bbcode_enabled = true
@@ -62,7 +64,12 @@ func select_character(character_data: CharacterData) -> void:
 
 	unlock_button.visible = not unlocked
 	start_button.disabled = not unlocked
-
+	
+	show_passives(character_data)
+	if not character_data.possible_passives.is_empty():
+		selected_passive = character_data.possible_passives[0]
+		GameManager.select_passive(selected_passive)
+	
 	if not unlocked:
 		unlock_button.text = "Unlock " + str(character_data.unlock_cost)
 		
@@ -162,3 +169,19 @@ func format_percent(value: float) -> String:
 		return str(int(round(value)))
 
 	return str(value)
+	
+func show_passives(character_data: CharacterData) -> void:
+	for child in passive_container.get_children():
+		child.queue_free()
+
+	for passive in character_data.possible_passives:
+		var button := TextureButton.new()
+		passive_container.add_child(button)
+
+		button.texture_normal = passive.icon
+		button.tooltip_text = passive.passive_name + "\n" + passive.description
+
+		button.pressed.connect(func():
+			selected_passive = passive
+			GameManager.select_passive(passive)
+		)

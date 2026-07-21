@@ -1,10 +1,12 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=13 format=3 uid="uid://t38kvj6ax2pr"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=15 format=3 uid="uid://t38kvj6ax2pr"]
 
 [ext_resource type="Texture2D" uid="uid://b86jknnlrw88u" path="res://sprites/players/Knight_icon.png" id="1_xnyfk"]
 [ext_resource type="Texture2D" uid="uid://b78lgiuk8582l" path="res://sprites/players/Knight_locked.png" id="2_5wnu5"]
 [ext_resource type="PackedScene" uid="uid://cnk8la7mt4qr8" path="res://scenes/entities/players/Knight.tscn" id="3_50yrm"]
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="4_8ioj2"]
 [ext_resource type="Texture2D" uid="uid://brc8qbv8nqs5q" path="res://sprites/players/Knight_idle.png" id="4_rnqvp"]
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="5_8ioj2"]
+[ext_resource type="Resource" uid="uid://buomu0kdmrhcm" path="res://resources/pasive/immune.tres" id="5_iulyi"]
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="6_50yrm"]
 [ext_resource type="Resource" uid="uid://70hvh6pqmt5d" path="res://resources/weapons/knight_sword.tres" id="7_rnqvp"]
 
@@ -58,6 +60,7 @@ locked_icon = ExtResource("2_5wnu5")
 preview_frames = SubResource("SpriteFrames_lapyo")
 player_scene = ExtResource("3_50yrm")
 unlock_cost = 0
+possible_passives = Array[ExtResource("4_8ioj2")]([ExtResource("5_iulyi")])
 starter_weapons = Array[ExtResource("6_50yrm")]([ExtResource("7_rnqvp")])
 starter_selected_weapon_index = 0
 base_health = 6

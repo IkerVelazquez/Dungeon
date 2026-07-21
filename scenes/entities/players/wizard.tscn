@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://g1voayncxip3"]
+[gd_scene load_steps=20 format=3 uid="uid://g1voayncxip3"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_nshii"]
 [ext_resource type="PackedScene" uid="uid://ovu70biff1i5" path="res://scenes/entities/armament/player_fire_ball.tscn" id="2_nshii"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_61bu3"]
 [ext_resource type="Resource" uid="uid://bcio83cyj5puh" path="res://resources/weapons/fire_wand.tres" id="5_nshii"]
 [ext_resource type="Texture2D" uid="uid://btmi5kq5pw0l7" path="res://sprites/players/Wizard_idle.png" id="6_5k8ou"]
+[ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_fl64g"]
 [ext_resource type="Texture2D" uid="uid://bk05hlktuvti0" path="res://sprites/players/Wizard_walk.png" id="7_2kv2j"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="8_k6ebl"]
 
@@ -91,6 +92,7 @@ bullet_scene = ExtResource("2_nshii")
 sword_scene = ExtResource("3_bvvxd")
 starter_weapons = Array[ExtResource("4_61bu3")]([ExtResource("5_nshii")])
 damage_cooldown = 0.1
+meteor_scene = ExtResource("6_fl64g")
 max_health = 6
 current_health = 6
 speed = 90.0

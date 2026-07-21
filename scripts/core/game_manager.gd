@@ -17,6 +17,8 @@ var extra_health_bonus := 0
 var extra_shield_bonus := 0
 var extra_speed_bonus := 0.0
 
+var selected_passive: PassiveData = null
+
 var unlocked_characters: Dictionary = {
 	"default": true
 }
@@ -36,11 +38,11 @@ func enemy_spawned() -> void:
 
 func enemy_died() -> void:
 	enemies_in_current_room -= 1
-	print("💀 Enemigos restantes en sala: ", enemies_in_current_room)
-	
+
+	if current_player and current_player.has_method("on_enemy_killed"):
+		current_player.on_enemy_killed()
+
 	if enemies_in_current_room <= 0:
-		print("🏆 Sala limpiada!")
-		# Llamar directamente a la función de la sala
 		on_room_cleared()
 
 func on_room_cleared():
@@ -161,3 +163,6 @@ func add_coins(amount: int) -> void:
 
 func notify_loot_collected(item_name: String, rarity: ItemRarity.Rarity) -> void:
 	loot_collected.emit(item_name, rarity)
+
+func select_passive(passive: PassiveData) -> void:
+	selected_passive = passive

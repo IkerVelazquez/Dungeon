@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://gm6jhb64ks4b"]
 
-[ext_resource type="Script" uid="uid://crue2akcp8262" path="res://scripts/entities/armament/player_arrow.gd" id="1_durkq"]
+[ext_resource type="Script" uid="uid://crue2akcp8262" path="res://scripts/entities/armament/basic_ranged_player_proyectile.gd" id="1_durkq"]
 [ext_resource type="Texture2D" uid="uid://da1qjm632lws8" path="res://sprites/armament/laser.png" id="2_1641p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_durkq"]

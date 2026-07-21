@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=13 format=3 uid="uid://groch81ytb2d"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=15 format=3 uid="uid://groch81ytb2d"]
 
 [ext_resource type="Texture2D" uid="uid://pkqiv2pasey" path="res://sprites/players/cowboy_icon.png" id="1_8pua4"]
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_akwqw"]
@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://d1jnbbwe6xmq6" path="res://sprites/players/cowboy_locked.png" id="2_v0xr3"]
 [ext_resource type="PackedScene" uid="uid://bc3iuptchv15u" path="res://scenes/entities/players/cowboy.tscn" id="3_pu0d0"]
 [ext_resource type="Texture2D" uid="uid://bi8bb736t4yel" path="res://sprites/players/cowboy_idle.png" id="4_5mrgx"]
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="4_v0xr3"]
+[ext_resource type="Resource" uid="uid://djggnbb3qivbc" path="res://resources/pasive/pierce.tres" id="5_pu0d0"]
 [ext_resource type="Resource" uid="uid://di2qbs8fxobsu" path="res://resources/weapons/revolver.tres" id="7_acjwq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7nq8v"]
@@ -56,6 +58,7 @@ locked_icon = ExtResource("2_v0xr3")
 preview_frames = SubResource("SpriteFrames_ywheh")
 player_scene = ExtResource("3_pu0d0")
 unlock_cost = 0
+possible_passives = Array[ExtResource("4_v0xr3")]([ExtResource("5_pu0d0")])
 starter_weapons = Array[ExtResource("2_egt0r")]([ExtResource("7_acjwq")])
 starter_selected_weapon_index = 0
 base_health = 8

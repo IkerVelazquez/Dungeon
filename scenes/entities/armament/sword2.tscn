@@ -1,6 +1,6 @@
 [gd_scene load_steps=20 format=3 uid="uid://b06nyovefyq8y"]
 
-[ext_resource type="Script" uid="uid://ddxane68esak4" path="res://scripts/entities/armament/sword.gd" id="1_5y2qw"]
+[ext_resource type="Script" uid="uid://ddxane68esak4" path="res://scripts/entities/armament/basic_melee_player_armament.gd" id="1_5y2qw"]
 [ext_resource type="AudioStream" uid="uid://dwugvlloppkbt" path="res://Sounds/Effects/sword_whoosh1.wav" id="2_8qmbw"]
 [ext_resource type="Texture2D" uid="uid://0qcdysv0do8m" path="res://sprites/armament/knight_sword.png" id="3_ppt5s"]
 [ext_resource type="Texture2D" uid="uid://bm3ce0w2fysl7" path="res://sprites/effects/white_swing.png" id="4_fh4j2"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://budmc0b160gyt"]
+[gd_scene load_steps=20 format=3 uid="uid://budmc0b160gyt"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_dj2bl"]
 [ext_resource type="PackedScene" uid="uid://gm6jhb64ks4b" path="res://scenes/entities/armament/player_laser.tscn" id="2_dj2bl"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_chtg3"]
 [ext_resource type="Resource" uid="uid://b6hdqiwv046no" path="res://sprites/armament/blaster.tres" id="5_syrtl"]
 [ext_resource type="Texture2D" uid="uid://bk4xa3ggo5kye" path="res://sprites/players/cyborg_idle.png" id="6_1771u"]
+[ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_syrtl"]
 [ext_resource type="Texture2D" uid="uid://bgoriexg7an4x" path="res://sprites/players/cyborg_walk.png" id="7_2di5t"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="8_rneny"]
 
@@ -91,6 +92,7 @@ bullet_scene = ExtResource("2_dj2bl")
 sword_scene = ExtResource("3_nhdek")
 starter_weapons = Array[ExtResource("4_chtg3")]([ExtResource("5_syrtl")])
 damage_cooldown = 0.1
+meteor_scene = ExtResource("6_syrtl")
 max_health = 6
 current_health = 6
 speed = 90.0

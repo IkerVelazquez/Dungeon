@@ -51,10 +51,19 @@ const START_ROOM_DIR := W
 @export var start_room_scene: PackedScene
 @export var fallback_player_scene: PackedScene
 
+@export var possible_portals: Array[PortalData] = []
+@export var portal_count := 3
+@export var portal_spacing := 68.0
+@export var portal_spawn_offset := Vector2(0, -64)
+
+
 @onready var camera: Camera2D = $Camera2D
 
 var player_node: PlayerBase = null
 var start_room_node: Node2D
+var completed_rooms := 0
+var portals_spawned := false
+var last_completed_room: Node2D = null
 
 
 # ==============================
@@ -174,6 +183,9 @@ func spawn_rooms():
 		var room = selected_room_scene.instantiate()
 		add_child(room)
 
+		if room.has_signal("room_completed"):
+			room.room_completed.connect(_on_room_completed)
+
 		room.position = Vector2(
 			pos.x * (room_size.x + room_spacing),
 			pos.y * (room_size.y + room_spacing)
@@ -192,7 +204,55 @@ func spawn_rooms():
 		if room.has_method("set_doors"):
 			room.set_doors(up, down, left, right)
 
+func _on_room_completed(room: Node2D) -> void:
+	last_completed_room = room
+	completed_rooms += 1
 
+	print("Salas completadas: ", completed_rooms, "/", room_positions.size())
+
+	if completed_rooms >= room_positions.size():
+		spawn_end_portals()
+
+
+func spawn_end_portals() -> void:
+	if portals_spawned:
+		return
+
+	if possible_portals.is_empty():
+		push_warning("No hay possible_portals asignados.")
+		return
+
+	portals_spawned = true
+
+	var center_position := global_position
+
+	if last_completed_room and last_completed_room.has_method("get_portal_spawn_position"):
+		center_position = last_completed_room.get_portal_spawn_position()
+	elif GameManager.current_player:
+		center_position = GameManager.current_player.global_position + portal_spawn_offset
+
+	var portals_to_spawn := possible_portals.duplicate()
+	portals_to_spawn.shuffle()
+
+	var amount: int = mini(portal_count, portals_to_spawn.size())
+
+	for i in range(amount):
+		var portal_data: PortalData = portals_to_spawn[i]
+
+		if portal_data == null or portal_data.portal_scene == null:
+			continue
+
+		var portal := portal_data.portal_scene.instantiate() as Node2D
+		add_child(portal)
+
+		var x_offset := float(i - (amount - 1) / 2.0) * portal_spacing
+		portal.global_position = center_position + Vector2(x_offset, 0)
+
+		if portal.has_method("setup"):
+			portal.setup(portal_data)
+
+
+		
 func grid_to_world(pos: Vector2i) -> Vector2:
 	return Vector2(
 		pos.x * (room_size.x + room_spacing),

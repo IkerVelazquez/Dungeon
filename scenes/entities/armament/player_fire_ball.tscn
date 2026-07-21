@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://ovu70biff1i5"]
 
-[ext_resource type="Script" uid="uid://crue2akcp8262" path="res://scripts/entities/armament/player_arrow.gd" id="1_pnxjd"]
+[ext_resource type="Script" uid="uid://crue2akcp8262" path="res://scripts/entities/armament/basic_ranged_player_proyectile.gd" id="1_pnxjd"]
 [ext_resource type="Texture2D" uid="uid://d37e6p5kxmkl2" path="res://sprites/armament/Dark_projectile/Fire_ball_moving.png" id="2_gg84l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pnxjd"]

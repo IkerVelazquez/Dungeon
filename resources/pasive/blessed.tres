@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PassiveData" load_steps=3 format=3 uid="uid://l4b47dylyrj3"]
+
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="1_5vhr7"]
+[ext_resource type="Texture2D" uid="uid://dy2oyobirn38f" path="res://sprites/UI/icono_bendecido.png" id="1_nh47o"]
+
+[resource]
+script = ExtResource("1_5vhr7")
+passive_name = "Bendecido"
+description = "Recibe inmunidad unos segundos al tener cero escudos"
+icon = ExtResource("1_nh47o")
+type = 3
+metadata/_custom_type_script = "uid://6nlik5qillwl"

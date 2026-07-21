@@ -1,10 +1,11 @@
-[gd_scene load_steps=19 format=3 uid="uid://bhi1yackudcl5"]
+[gd_scene load_steps=20 format=3 uid="uid://bhi1yackudcl5"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_liihb"]
 [ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_dm31n"]
 [ext_resource type="PackedScene" uid="uid://dvioywtfe346k" path="res://scenes/entities/armament/sword.tscn" id="3_ufjnu"]
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_ox16i"]
 [ext_resource type="Resource" uid="uid://behyiege6gain" path="res://resources/weapons/hammer.tres" id="5_liihb"]
+[ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_dm31n"]
 [ext_resource type="Texture2D" uid="uid://dhyhs6kjgdxqh" path="res://sprites/players/Minotaur_idle.png" id="7_lg4ud"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="8_1bk1k"]
 [ext_resource type="Texture2D" uid="uid://bp2qd68j0o6f2" path="res://sprites/players/Minotaur_walk.png" id="8_dm31n"]
@@ -90,6 +91,7 @@ script = ExtResource("1_liihb")
 bullet_scene = ExtResource("2_dm31n")
 sword_scene = ExtResource("3_ufjnu")
 starter_weapons = Array[ExtResource("4_ox16i")]([ExtResource("5_liihb")])
+meteor_scene = ExtResource("6_dm31n")
 max_health = 6
 current_health = 6
 speed = 90.0

@@ -1,6 +1,6 @@
 [gd_scene load_steps=23 format=4 uid="uid://d3mha3e5ho5c0"]
 
-[ext_resource type="Script" uid="uid://bhwv4uvlnr6hd" path="res://scripts/core/room.gd" id="1_sn3ev"]
+[ext_resource type="Script" uid="uid://bhwv4uvlnr6hd" path="res://scripts/resources/potions/room.gd" id="1_sn3ev"]
 [ext_resource type="Texture2D" uid="uid://di6ntcdjy570n" path="res://sprites/Blue_tiles.png" id="2_8h04v"]
 [ext_resource type="PackedScene" uid="uid://b4wbghcjuo8xj" path="res://scenes/levels/chest.tscn" id="2_bnn1f"]
 [ext_resource type="PackedScene" uid="uid://bw60gs427rgxh" path="res://scenes/entities/door.tscn" id="3_bnn1f"]
@@ -396,7 +396,7 @@ closed_texture = ExtResource("5_t0i05")
 horizontal_collision_size = Vector2(112, 112)
 
 [node name="Down" parent="Doors" instance=ExtResource("3_bnn1f")]
-position = Vector2(224, 358)
+position = Vector2(224, 360)
 open_texture = ExtResource("4_jvghi")
 closed_texture = ExtResource("5_t0i05")
 horizontal_collision_size = Vector2(112, 112)
@@ -451,5 +451,8 @@ position = Vector2(224, 191)
 
 [node name="ChestSpawn" type="Marker2D" parent="."]
 position = Vector2(215, 183)
+
+[node name="PortalSpawn" type="Marker2D" parent="."]
+position = Vector2(131, 232)
 
 [connection signal="body_entered" from="spawn/Active_spawner" to="spawn" method="_on_active_spawner_body_entered"]

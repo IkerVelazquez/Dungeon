@@ -10,6 +10,8 @@ extends Node2D
 
 @onready var chest_spawn: Marker2D = get_node_or_null("ChestSpawn")
 
+@onready var portal_spawn: Marker2D = get_node_or_null("PortalSpawn")
+
 @export var wall_source_id := 0
 @export var wall_up_atlas_coords := Vector2i(4, 14)
 @export var wall_down_atlas_coords := Vector2i(3, 1)
@@ -26,7 +28,10 @@ extends Node2D
 
 @export var chest_scene: PackedScene
 
+signal room_completed(room: Node2D)
+
 var chest_spawned := false
+var room_already_completed := false
 
 func _ready():
 	if enemy_spawner:
@@ -63,9 +68,17 @@ func _on_room_entered():
 
 
 func _on_room_cleared():
+	if room_already_completed:
+		return
+
+	room_already_completed = true
+
 	open_doors()
+
 	await get_tree().create_timer(1.5).timeout
 	spawn_chest()
+
+	room_completed.emit(self)
 
 
 func close_doors():
@@ -121,3 +134,9 @@ func spawn_chest() -> void:
 		chest.global_position = chest_spawn.global_position
 	else:
 		chest.global_position = global_position
+
+func get_portal_spawn_position() -> Vector2:
+	if portal_spawn:
+		return portal_spawn.global_position
+
+	return global_position

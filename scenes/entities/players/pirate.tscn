@@ -1,9 +1,10 @@
-[gd_scene load_steps=19 format=3 uid="uid://cb6d8xkcpilg6"]
+[gd_scene load_steps=20 format=3 uid="uid://cb6d8xkcpilg6"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_2miqd"]
 [ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_sn2s0"]
 [ext_resource type="PackedScene" uid="uid://dvioywtfe346k" path="res://scenes/entities/armament/sword.tscn" id="3_caty7"]
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_4kt20"]
+[ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_2miqd"]
 [ext_resource type="Resource" uid="uid://bwvmxya4ckoc5" path="res://resources/weapons/pirate_sword.tres" id="6_cef5h"]
 [ext_resource type="Texture2D" uid="uid://c20pbd02qgqo" path="res://sprites/players/Pirate_idle.png" id="7_55bnf"]
 [ext_resource type="Texture2D" uid="uid://d4c0uaslw06pp" path="res://sprites/players/Pirate_walk.png" id="8_2miqd"]
@@ -91,6 +92,7 @@ bullet_scene = ExtResource("2_sn2s0")
 sword_scene = ExtResource("3_caty7")
 starter_weapons = Array[ExtResource("4_4kt20")]([ExtResource("6_cef5h")])
 damage_cooldown = 0.1
+meteor_scene = ExtResource("6_2miqd")
 max_health = 6
 current_health = 6
 speed = 90.0

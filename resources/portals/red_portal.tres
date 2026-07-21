@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PortalData" load_steps=3 format=3 uid="uid://cdxnphwwhfp7"]
+
+[ext_resource type="Script" uid="uid://c6lnqgef178pe" path="res://scripts/core/portal.gd" id="1_hcgfb"]
+[ext_resource type="PackedScene" uid="uid://dwbeik8c3rjtx" path="res://scenes/levels/portals/red_portal.tscn" id="1_xcrlc"]
+
+[resource]
+script = ExtResource("1_hcgfb")
+portal_name = "Rojo"
+portal_scene = ExtResource("1_xcrlc")
+target_scene_path = ""
+metadata/_custom_type_script = "uid://c6lnqgef178pe"
