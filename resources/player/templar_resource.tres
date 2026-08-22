@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=15 format=3 uid="uid://c1gj8b703hpw0"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://c1gj8b703hpw0"]
 
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_3xtb3"]
 [ext_resource type="Texture2D" uid="uid://1bcpmu1nsen4" path="res://sprites/players/Templar_icon.png" id="1_86lgr"]
@@ -7,8 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://cddjc4wd0xg4l" path="res://sprites/players/Templar_walk.png" id="4_78agg"]
 [ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="4_u4xgj"]
 [ext_resource type="Resource" uid="uid://l4b47dylyrj3" path="res://resources/pasive/blessed.tres" id="5_ixvt7"]
+[ext_resource type="Resource" uid="uid://qg3s06em83ny" path="res://resources/pasive/miracle.tres" id="6_clejx"]
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="6_ktsth"]
 [ext_resource type="Resource" uid="uid://70hvh6pqmt5d" path="res://resources/weapons/knight_sword.tres" id="7_78agg"]
+[ext_resource type="Resource" uid="uid://ssulovcb0xki" path="res://resources/pasive/giver_of_life.tres" id="7_x4nvt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u4xgj"]
 atlas = ExtResource("4_78agg")
@@ -58,30 +60,31 @@ armas, lo que le da clara ventaja en el campo de batalla"
 icon = ExtResource("1_86lgr")
 locked_icon = ExtResource("2_ktsth")
 preview_frames = SubResource("SpriteFrames_kqsph")
+preview_scale = Vector2(8, 8)
 player_scene = ExtResource("3_78agg")
 unlock_cost = 0
-possible_passives = Array[ExtResource("4_u4xgj")]([ExtResource("5_ixvt7")])
+possible_passives = Array[ExtResource("4_u4xgj")]([ExtResource("5_ixvt7"), ExtResource("6_clejx"), ExtResource("7_x4nvt")])
 starter_weapons = Array[ExtResource("6_ktsth")]([ExtResource("7_78agg")])
 starter_selected_weapon_index = 0
-base_health = 6
-base_shield = 3
-base_speed = 90.0
-health_bonus_percent = 10.0
-shield_bonus_percent = 5.0
-speed_bonus_percent = 2.0
-melee_damage_bonus_percent = 10.0
+base_health = 7
+base_shield = 7
+base_speed = 75.0
+health_bonus_percent = 0.0
+shield_bonus_percent = 0.0
+speed_bonus_percent = 0.0
+melee_damage_bonus_percent = 0.0
 ranged_damage_bonus_percent = 0.0
 magic_damage_bonus_percent = 0.0
 health_penalty_percent = 0.0
 shield_penalty_percent = 0.0
 speed_penalty_percent = 0.0
 melee_damage_penalty_percent = 0.0
-ranged_damage_penalty_percent = 10.0
-magic_damage_penalty_percent = 10.0
+ranged_damage_penalty_percent = 15.0
+magic_damage_penalty_percent = 0.0
 melee_resistance_penalty_percent = 0.0
 projectile_resistance_penalty_percent = 0.0
 magic_resistance_penalty_percent = 5.0
-melee_resistance_percent = 0.0
+melee_resistance_percent = 20.0
 projectile_resistance_percent = 0.0
-magic_resistance_percent = 0.0
+magic_resistance_percent = 15.0
 metadata/_custom_type_script = "uid://blqqk4gbm5y0c"

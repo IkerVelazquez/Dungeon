@@ -1,13 +1,15 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=15 format=3 uid="uid://t38kvj6ax2pr"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://t38kvj6ax2pr"]
 
 [ext_resource type="Texture2D" uid="uid://b86jknnlrw88u" path="res://sprites/players/Knight_icon.png" id="1_xnyfk"]
 [ext_resource type="Texture2D" uid="uid://b78lgiuk8582l" path="res://sprites/players/Knight_locked.png" id="2_5wnu5"]
 [ext_resource type="PackedScene" uid="uid://cnk8la7mt4qr8" path="res://scenes/entities/players/Knight.tscn" id="3_50yrm"]
 [ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="4_8ioj2"]
 [ext_resource type="Texture2D" uid="uid://brc8qbv8nqs5q" path="res://sprites/players/Knight_idle.png" id="4_rnqvp"]
+[ext_resource type="Resource" uid="uid://qg3s06em83ny" path="res://resources/pasive/miracle.tres" id="5_4h6o2"]
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="5_8ioj2"]
-[ext_resource type="Resource" uid="uid://buomu0kdmrhcm" path="res://resources/pasive/immune.tres" id="5_iulyi"]
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="6_50yrm"]
+[ext_resource type="Resource" uid="uid://l4b47dylyrj3" path="res://resources/pasive/blessed.tres" id="6_f5fv5"]
+[ext_resource type="Resource" uid="uid://ssulovcb0xki" path="res://resources/pasive/giver_of_life.tres" id="7_j70sc"]
 [ext_resource type="Resource" uid="uid://70hvh6pqmt5d" path="res://resources/weapons/knight_sword.tres" id="7_rnqvp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iulyi"]
@@ -58,26 +60,27 @@ podrá mejorar sus reflejos."
 icon = ExtResource("1_xnyfk")
 locked_icon = ExtResource("2_5wnu5")
 preview_frames = SubResource("SpriteFrames_lapyo")
+preview_scale = Vector2(8, 8)
 player_scene = ExtResource("3_50yrm")
 unlock_cost = 0
-possible_passives = Array[ExtResource("4_8ioj2")]([ExtResource("5_iulyi")])
+possible_passives = Array[ExtResource("4_8ioj2")]([ExtResource("5_4h6o2"), ExtResource("6_f5fv5"), ExtResource("7_j70sc")])
 starter_weapons = Array[ExtResource("6_50yrm")]([ExtResource("7_rnqvp")])
 starter_selected_weapon_index = 0
-base_health = 6
-base_shield = 3
+base_health = 8
+base_shield = 4
 base_speed = 90.0
 health_bonus_percent = 0.0
 shield_bonus_percent = 0.0
-speed_bonus_percent = 10.0
-melee_damage_bonus_percent = 5.0
+speed_bonus_percent = 0.0
+melee_damage_bonus_percent = 10.0
 ranged_damage_bonus_percent = 0.0
 magic_damage_bonus_percent = 0.0
 health_penalty_percent = 0.0
 shield_penalty_percent = 0.0
 speed_penalty_percent = 0.0
 melee_damage_penalty_percent = 0.0
-ranged_damage_penalty_percent = 20.0
-magic_damage_penalty_percent = 5.0
+ranged_damage_penalty_percent = 0.0
+magic_damage_penalty_percent = 0.0
 melee_resistance_penalty_percent = 0.0
 projectile_resistance_penalty_percent = 0.0
 magic_resistance_penalty_percent = 0.0

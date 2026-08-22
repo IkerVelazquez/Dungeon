@@ -126,8 +126,12 @@ func spawn_projectile(direction: Vector2) -> void:
 func get_final_damage() -> int:
 	var owner_player := get_owner_player()
 
-	if owner_player and "ranged_damage_multiplier" in owner_player:
-		return int(round(damage * owner_player.ranged_damage_multiplier * owner_player.temporary_damage_bonus))
+	if owner_player:
+		return int(round(
+			damage
+			* owner_player.ranged_damage_multiplier
+			* owner_player.get_total_damage_bonus()
+		))
 
 	return damage
 
@@ -135,8 +139,12 @@ func get_final_damage() -> int:
 func get_final_melee_damage() -> int:
 	var owner_player := get_owner_player()
 
-	if owner_player and "melee_damage_multiplier" in owner_player:
-		return int(round(melee_damage * owner_player.melee_damage_multiplier * owner_player.temporary_damage_bonus))
+	if owner_player:
+		return int(round(
+			melee_damage
+			* owner_player.melee_damage_multiplier
+			* owner_player.get_total_damage_bonus()
+		))
 
 	return melee_damage
 

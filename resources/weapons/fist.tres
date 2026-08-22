@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=5 format=3 uid="uid://bm5qosbraapmg"]
+
+[ext_resource type="Texture2D" uid="uid://cbb01a6n22nxx" path="res://sprites/armament/fist.png" id="1_5lmfl"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="1_l2qhy"]
+[ext_resource type="PackedScene" uid="uid://pkmvbcqg7l6x" path="res://scenes/entities/props/WeaponPickup.tscn" id="2_63k71"]
+[ext_resource type="PackedScene" uid="uid://bbicjthl3hv7h" path="res://scenes/entities/armament/fist.tscn" id="4_4q1a7"]
+
+[resource]
+script = ExtResource("1_l2qhy")
+weapon_name = "Puños"
+kind = 1
+icon = ExtResource("1_5lmfl")
+weapon_scene = ExtResource("4_4q1a7")
+pickup_scene = ExtResource("2_63k71")
+weapon_distance = 28.0
+weapon_rotation_offset = 0.0
+rarity = 1
+metadata/_custom_type_script = "uid://djhmcwvlwbh1a"

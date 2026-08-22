@@ -23,11 +23,15 @@ var character_data: CharacterData
 var is_selected := false
 
 signal character_pressed(character_data: CharacterData)
+signal character_focused(character_data: CharacterData)
 
 
 func _ready() -> void:
 	apply_layout()
-
+	focus_entered.connect(_on_focus_entered)
+	
+func _on_focus_entered() -> void:
+	character_focused.emit(character_data)
 
 func setup(data: CharacterData) -> void:
 	character_data = data

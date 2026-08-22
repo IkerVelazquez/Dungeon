@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PassiveData" load_steps=3 format=3 uid="uid://dqpewvbv8v1sl"]
+
+[ext_resource type="Texture2D" uid="uid://ct45fo1xqy876" path="res://sprites/UI/icono_sed_de_sangre.png" id="1_qi1xn"]
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="1_ypmet"]
+
+[resource]
+script = ExtResource("1_ypmet")
+passive_name = "Sed de Sangre"
+description = "Cada 5 enemigos eliminados, recuperas 1 punto de vida. Si tu vida está completa, obtienes +10% de daño durante 5 segundos."
+icon = ExtResource("1_qi1xn")
+type = 11
+metadata/_custom_type_script = "uid://6nlik5qillwl"

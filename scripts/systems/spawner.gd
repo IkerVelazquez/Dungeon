@@ -170,6 +170,8 @@ func spawn_round_enemies() -> void:
 	is_spawning = false
 
 	if current_enemies <= 0:
+		notify_round_completed()
+
 		await get_tree().create_timer(time_between_rounds).timeout
 		start_next_round()
 
@@ -226,12 +228,22 @@ func _on_enemy_died():
 	print("💀 Enemigos restantes: ", current_enemies)
 
 	if current_enemies <= 0 and not is_spawning:
+
+		notify_round_completed()
+
 		if current_round >= total_rounds:
 			print("🏆 ¡SALA LIMPIADA!")
 			on_room_cleared()
 		else:
 			await get_tree().create_timer(time_between_rounds).timeout
 			start_next_round()
+			
+func notify_round_completed() -> void:
+	if GameManager.current_player == null:
+		return
+
+	if GameManager.current_player.has_method("on_round_completed"):
+		GameManager.current_player.on_round_completed()
 
 
 func on_room_cleared():

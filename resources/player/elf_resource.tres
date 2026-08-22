@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=16 format=3 uid="uid://sbhb0rnu2kpb"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://sbhb0rnu2kpb"]
 
 [ext_resource type="Texture2D" uid="uid://d1jscofco2u5w" path="res://sprites/players/elf_icon.png" id="1_5petb"]
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_aqlvy"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cbk2dx1761ibu" path="res://sprites/players/elf_idle.png" id="4_xlmw7"]
 [ext_resource type="Resource" uid="uid://cyfv1mfrca2nb" path="res://resources/pasive/toxin.tres" id="5_xlmw7"]
 [ext_resource type="Resource" uid="uid://djggnbb3qivbc" path="res://resources/pasive/pierce.tres" id="6_a3a0b"]
+[ext_resource type="Resource" uid="uid://buomu0kdmrhcm" path="res://resources/pasive/immune.tres" id="7_7jv4b"]
 [ext_resource type="Resource" uid="uid://c1cx5pxpccbr4" path="res://resources/weapons/player_bow.tres" id="7_a3a0b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7jv4b"]
@@ -57,30 +58,31 @@ description = ""
 icon = ExtResource("1_5petb")
 locked_icon = ExtResource("2_4hg41")
 preview_frames = SubResource("SpriteFrames_2tacq")
+preview_scale = Vector2(8, 8)
 player_scene = ExtResource("3_bajf2")
 unlock_cost = 0
-possible_passives = Array[ExtResource("4_4hg41")]([ExtResource("5_xlmw7"), ExtResource("6_a3a0b")])
+possible_passives = Array[ExtResource("4_4hg41")]([ExtResource("5_xlmw7"), ExtResource("6_a3a0b"), ExtResource("7_7jv4b")])
 starter_weapons = Array[ExtResource("2_6csdn")]([ExtResource("7_a3a0b")])
 starter_selected_weapon_index = 0
 base_health = 6
-base_shield = 3
-base_speed = 90.0
+base_shield = 2
+base_speed = 115.0
 health_bonus_percent = 0.0
 shield_bonus_percent = 0.0
 speed_bonus_percent = 0.0
 melee_damage_bonus_percent = 0.0
 ranged_damage_bonus_percent = 20.0
-magic_damage_bonus_percent = 10.0
+magic_damage_bonus_percent = 0.0
 health_penalty_percent = 0.0
-shield_penalty_percent = 5.0
+shield_penalty_percent = 0.0
 speed_penalty_percent = 0.0
-melee_damage_penalty_percent = 5.0
+melee_damage_penalty_percent = 0.0
 ranged_damage_penalty_percent = 0.0
 magic_damage_penalty_percent = 0.0
-melee_resistance_penalty_percent = 10.0
+melee_resistance_penalty_percent = 20.0
 projectile_resistance_penalty_percent = 0.0
 magic_resistance_penalty_percent = 0.0
 melee_resistance_percent = 0.0
-projectile_resistance_percent = 0.0
-magic_resistance_percent = 10.0
+projectile_resistance_percent = 10.0
+magic_resistance_percent = 0.0
 metadata/_custom_type_script = "uid://blqqk4gbm5y0c"

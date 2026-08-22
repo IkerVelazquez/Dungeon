@@ -54,42 +54,38 @@ func handle_movement(delta: float) -> void:
 
 func shoot_bow() -> void:
 	shooting = true
-	
-	# EXACTAMENTE igual que el debug
-	var mouse_local = to_local(get_global_mouse_position())
-	
-	# Dirección basada en el debug (clave)
-	var direction = mouse_local.normalized()
-	
+
+	var direction: Vector2 = get_aim_direction()
+
+	if direction == Vector2.ZERO:
+		direction = Vector2.RIGHT
+
 	var bala = bullet_scene.instantiate()
-	
-	# Posición inicial (player)
+
 	bala.global_position = global_position
-	
-	#Convertir dirección LOCAL a GLOBAL correctamente
-	bala.direction = direction.rotated(global_rotation)
-	
+	bala.direction = direction
+
 	get_parent().add_child(bala)
-	
+
 	await get_tree().create_timer(0.15).timeout
 	shooting = false
 
 func handle_weapon_rotation() -> void:
-	var mouse_direction := get_global_mouse_position() - global_position
+	var aim_dir: Vector2 = get_aim_direction()
 
-	if mouse_direction.length() <= 0.1:
+	if aim_dir.length() <= 0.1:
 		return
 
 	var weapon_data := get_current_weapon_data()
 
-	var distance := fallback_weapon_distance
-	var rotation_offset := fallback_weapon_rotation_offset
+	var distance: float = fallback_weapon_distance
+	var rotation_offset: float = fallback_weapon_rotation_offset
 
 	if weapon_data:
 		distance = weapon_data.weapon_distance
 		rotation_offset = weapon_data.weapon_rotation_offset
 
-	weapon_pivot.rotation = mouse_direction.angle() + rotation_offset
+	weapon_pivot.rotation = aim_dir.angle() + rotation_offset
 	weapon_holder.position = Vector2(distance, 0)
 	
 func handle_weapon_switch() -> void:

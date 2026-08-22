@@ -18,6 +18,7 @@ enum CharacterType {
 @export var icon: Texture2D
 @export var locked_icon: Texture2D
 @export var preview_frames: SpriteFrames
+@export var preview_scale: Vector2 = Vector2.ONE
 
 @export var player_scene: PackedScene
 @export var unlock_cost := 0

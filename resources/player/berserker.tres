@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=16 format=3 uid="uid://3krgyrqj54x6"]
+
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="1_csned"]
+[ext_resource type="Texture2D" uid="uid://b2om02u01ijhu" path="res://sprites/players/berserker_icon.png" id="1_jf52k"]
+[ext_resource type="Texture2D" uid="uid://xa4nxykshxh1" path="res://sprites/players/berserker_locked.png" id="2_jx0q3"]
+[ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="2_ooncc"]
+[ext_resource type="PackedScene" uid="uid://dklh1e0j3vt1c" path="res://scenes/entities/players/berserker.tscn" id="3_1ij2m"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="3_yj2lb"]
+[ext_resource type="Texture2D" uid="uid://b83qy3fm8scll" path="res://sprites/players/berserker_idle.png" id="5_eadft"]
+[ext_resource type="Resource" uid="uid://dqpewvbv8v1sl" path="res://resources/pasive/blood_thrist.tres" id="5_jx0q3"]
+[ext_resource type="Resource" uid="uid://b1k6scfrc3wm8" path="res://resources/pasive/blood_fury.tres" id="6_1ij2m"]
+[ext_resource type="Resource" uid="uid://bm5qosbraapmg" path="res://resources/weapons/fist.tres" id="8_fwiu0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2bjd"]
+atlas = ExtResource("5_eadft")
+region = Rect2(0, 0, 44, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bi47x"]
+atlas = ExtResource("5_eadft")
+region = Rect2(44, 0, 44, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvqot"]
+atlas = ExtResource("5_eadft")
+region = Rect2(0, 52, 44, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rua4"]
+atlas = ExtResource("5_eadft")
+region = Rect2(44, 52, 44, 52)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hycdj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2bjd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bi47x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvqot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rua4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[resource]
+script = ExtResource("2_ooncc")
+character_id = "brs"
+character_name = "Berserker"
+character_type = 0
+rarity = 2
+description = ""
+icon = ExtResource("1_jf52k")
+locked_icon = ExtResource("2_jx0q3")
+preview_frames = SubResource("SpriteFrames_hycdj")
+preview_scale = Vector2(4.2, 4.2)
+player_scene = ExtResource("3_1ij2m")
+unlock_cost = 0
+possible_passives = Array[ExtResource("1_csned")]([ExtResource("5_jx0q3"), ExtResource("6_1ij2m")])
+starter_weapons = Array[ExtResource("3_yj2lb")]([ExtResource("8_fwiu0")])
+starter_selected_weapon_index = 0
+base_health = 7
+base_shield = 2
+base_speed = 90.0
+health_bonus_percent = 0.0
+shield_bonus_percent = 0.0
+speed_bonus_percent = 0.0
+melee_damage_bonus_percent = 10.0
+ranged_damage_bonus_percent = 0.0
+magic_damage_bonus_percent = 0.0
+health_penalty_percent = 0.0
+shield_penalty_percent = 0.0
+speed_penalty_percent = 0.0
+melee_damage_penalty_percent = 0.0
+ranged_damage_penalty_percent = 0.0
+magic_damage_penalty_percent = 0.0
+melee_resistance_penalty_percent = 0.0
+projectile_resistance_penalty_percent = 10.0
+magic_resistance_penalty_percent = 5.0
+melee_resistance_percent = 30.0
+projectile_resistance_percent = 0.0
+magic_resistance_percent = 0.0
+metadata/_custom_type_script = "uid://blqqk4gbm5y0c"

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=15 format=3 uid="uid://df5gp5kf6tpwy"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://df5gp5kf6tpwy"]
 
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_44482"]
 [ext_resource type="Texture2D" uid="uid://lp2jdhneamgm" path="res://sprites/players/Valkyrie_icon.png" id="1_kehtp"]
@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="4_mp1j6"]
 [ext_resource type="Resource" uid="uid://ssulovcb0xki" path="res://resources/pasive/giver_of_life.tres" id="5_5hqcn"]
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="6_dta4h"]
+[ext_resource type="Resource" uid="uid://tk0tdwwf6eyp" path="res://resources/pasive/power_absorption.tres" id="6_qg2il"]
+[ext_resource type="Resource" uid="uid://buomu0kdmrhcm" path="res://resources/pasive/immune.tres" id="7_e4khm"]
 [ext_resource type="Resource" uid="uid://cyrvn6s2ncfo8" path="res://resources/weapons/axe.tres" id="7_xoro7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dta4h"]
@@ -58,30 +60,31 @@ Siempre se puede ser mas fuerte con una valquiria en tu equipo"
 icon = ExtResource("1_kehtp")
 locked_icon = ExtResource("2_lqdat")
 preview_frames = SubResource("SpriteFrames_wiwhb")
+preview_scale = Vector2(8, 8)
 player_scene = ExtResource("3_dta4h")
 unlock_cost = 0
-possible_passives = Array[ExtResource("4_mp1j6")]([ExtResource("5_5hqcn")])
+possible_passives = Array[ExtResource("4_mp1j6")]([ExtResource("5_5hqcn"), ExtResource("6_qg2il"), ExtResource("7_e4khm")])
 starter_weapons = Array[ExtResource("6_dta4h")]([ExtResource("7_xoro7")])
 starter_selected_weapon_index = 0
-base_health = 6
-base_shield = 4
-base_speed = 90.0
+base_health = 8
+base_shield = 3
+base_speed = 105.0
 health_bonus_percent = 0.0
-shield_bonus_percent = 10.0
+shield_bonus_percent = 0.0
 speed_bonus_percent = 0.0
 melee_damage_bonus_percent = 10.0
-ranged_damage_bonus_percent = 0.0
+ranged_damage_bonus_percent = 10.0
 magic_damage_bonus_percent = 0.0
 health_penalty_percent = 0.0
 shield_penalty_percent = 0.0
-speed_penalty_percent = 10.0
+speed_penalty_percent = 0.0
 melee_damage_penalty_percent = 0.0
 ranged_damage_penalty_percent = 0.0
-magic_damage_penalty_percent = 20.0
+magic_damage_penalty_percent = 0.0
 melee_resistance_penalty_percent = 0.0
 projectile_resistance_penalty_percent = 0.0
 magic_resistance_penalty_percent = 10.0
-melee_resistance_percent = 10.0
+melee_resistance_percent = 0.0
 projectile_resistance_percent = 0.0
 magic_resistance_percent = 0.0
 metadata/_custom_type_script = "uid://blqqk4gbm5y0c"

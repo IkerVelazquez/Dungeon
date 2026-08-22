@@ -56,6 +56,8 @@ const START_ROOM_DIR := W
 @export var portal_spacing := 68.0
 @export var portal_spawn_offset := Vector2(0, -64)
 
+@export_group("Audio")
+@export var dungeon_music: AudioStream
 
 @onready var camera: Camera2D = $Camera2D
 
@@ -79,7 +81,10 @@ var used_corridor_tiles: Dictionary = {}
 
 func _ready() -> void:
 	randomize()
-
+	
+	if dungeon_music:
+		AudioManager.play_music(dungeon_music, 0.7, 1.2)
+		
 	if room_scenes.is_empty():
 		push_error("Falta asignar room_scenes.")
 		return

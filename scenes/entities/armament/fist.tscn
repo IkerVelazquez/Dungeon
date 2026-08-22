@@ -1,0 +1,71 @@
+[gd_scene load_steps=7 format=3 uid="uid://bbicjthl3hv7h"]
+
+[ext_resource type="Script" uid="uid://ddxane68esak4" path="res://scripts/entities/armament/basic_melee_player_armament.gd" id="1_eryvu"]
+[ext_resource type="Texture2D" uid="uid://cbb01a6n22nxx" path="res://sprites/armament/fist.png" id="3_caupq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caupq"]
+size = Vector2(23.3333, 23.3333)
+
+[sub_resource type="Animation" id="Animation_eryvu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_i8y7f"]
+resource_name = "punch"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-3, 0), Vector2(5, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_caupq"]
+_data = {
+&"RESET": SubResource("Animation_eryvu"),
+&"punch": SubResource("Animation_i8y7f")
+}
+
+[node name="Fist" type="Node2D"]
+scale = Vector2(0.6, 0.6)
+script = ExtResource("1_eryvu")
+damage = 15
+attack_animation = "punch"
+attack_cooldown = 0.1
+time_to_activate_collision = 0.01
+camera_shake = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5708
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_caupq")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_caupq")
+debug_color = Color(0.981321, 0.10201, 0.228716, 0.42)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_caupq")
+}
+speed_scale = 4.0

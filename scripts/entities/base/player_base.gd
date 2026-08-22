@@ -39,6 +39,11 @@ var is_passive_invulnerable := false
 var character_modified_speed := 90.0
 var character_modified_max_health := 8
 
+var aim_direction: Vector2 = Vector2.RIGHT
+var using_gamepad_aim := false
+
+@export var aim_deadzone := 0.25
+
 signal player_stats_changed(
 	current_health: int,
 	max_health: int,
@@ -56,8 +61,41 @@ func _ready() -> void:
 	if camera:
 		camera.target = self
 	
+func _process(_delta: float) -> void:
+	update_aim_direction()
+	
 func apply_passive(passive: PassiveData) -> void:
 	active_passive = passive
+	
+func update_aim_direction() -> void:
+	var stick_direction := Input.get_vector(
+		"aim_left",
+		"aim_right",
+		"aim_up",
+		"aim_down"
+	)
+
+	# JOYSTICK DERECHO
+	if stick_direction.length() > aim_deadzone:
+		using_gamepad_aim = true
+		aim_direction = stick_direction.normalized()
+		return
+
+	# Si el mouse se mueve, volvemos al mouse
+	if Input.get_last_mouse_velocity().length() > 0.0:
+		using_gamepad_aim = false
+
+	# MOUSE
+	if not using_gamepad_aim:
+		var mouse_direction := global_position.direction_to(
+			get_global_mouse_position()
+		)
+
+		if mouse_direction != Vector2.ZERO:
+			aim_direction = mouse_direction.normalized()
+			
+func get_aim_direction() -> Vector2:
+	return aim_direction
 
 func take_damage(amount: int, damage_type: DamageType.Type = DamageType.Type.MELEE) -> void:
 	if amount <= 0:
@@ -249,6 +287,24 @@ func on_enemy_killed() -> void:
 		PassiveData.PassiveType.SCALING_HEALTH_ON_KILL:
 			apply_scaling_health_on_kill()
 			
+		PassiveData.PassiveType.BLOOD_THIRST:
+			passive_kill_count += 1
+
+			if passive_kill_count >= 5:
+				passive_kill_count = 0
+				activate_blood_thirst()
+
+func activate_blood_thirst() -> void:
+	if current_health_points < max_health_points:
+		heal(1)
+		return
+
+	temporary_damage_bonus = 1.10
+
+	await get_tree().create_timer(5.0).timeout
+
+	temporary_damage_bonus = 1.0
+	
 func activate_damage_on_kill() -> void:
 	temporary_damage_bonus = 1.05
 
@@ -342,3 +398,42 @@ func spawn_passive_meteor() -> void:
 	var meteor := meteor_scene.instantiate() as Node2D
 	get_tree().current_scene.add_child(meteor)
 	meteor.global_position = enemy.global_position
+	
+func get_blood_fury_multiplier() -> float:
+	if active_passive == null:
+		return 1.0
+
+	if active_passive.type != PassiveData.PassiveType.BLOOD_FURY:
+		return 1.0
+
+	if max_health_points <= 0:
+		return 1.0
+
+	var health_percent: float = (
+		float(current_health_points) /
+		float(max_health_points)
+	)
+
+	var lost_percent: float = 1.0 - health_percent
+
+	# Cada 10% de vida perdida = +5% de daño
+	var stacks: int = int(floor(lost_percent * 10.0))
+
+	var bonus: float = float(stacks) * 0.05
+
+	return 1.0 + bonus
+	
+func get_total_damage_bonus() -> float:
+	return temporary_damage_bonus * get_blood_fury_multiplier()
+
+func on_round_completed() -> void:
+	if active_passive == null:
+		return
+
+	if active_passive.type != PassiveData.PassiveType.MIRACLE:
+		return
+
+	if current_shield_points < max_shield_points:
+		recover_shield(1)
+	elif current_health_points < max_health_points:
+		heal(1)

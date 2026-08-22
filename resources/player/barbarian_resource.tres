@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=14 format=3 uid="uid://c3crodg7jy62j"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=16 format=3 uid="uid://c3crodg7jy62j"]
 
 [ext_resource type="Texture2D" uid="uid://c3qfeoe0vh6qs" path="res://sprites/players/Barbarian_icon.png" id="1_rmoj8"]
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_xye2e"]
@@ -6,8 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://de6ubv4r0mttd" path="res://scenes/entities/players/barbarian.tscn" id="3_6gy68"]
 [ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="4_msy5a"]
 [ext_resource type="Texture2D" uid="uid://bham0qbcu6fwr" path="res://sprites/players/Barbarian_idle.png" id="4_s8skl"]
-[ext_resource type="Resource" uid="uid://buomu0kdmrhcm" path="res://resources/pasive/immune.tres" id="5_kd2uc"]
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="6_c44ou"]
+[ext_resource type="Resource" uid="uid://dqpewvbv8v1sl" path="res://resources/pasive/blood_thrist.tres" id="6_kd2uc"]
+[ext_resource type="Resource" uid="uid://b1k6scfrc3wm8" path="res://resources/pasive/blood_fury.tres" id="6_msy5a"]
+[ext_resource type="Resource" uid="uid://d0h4v5hdf5f8x" path="res://resources/pasive/blod_debt.tres" id="7_4k0vk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_msy5a"]
 atlas = ExtResource("4_s8skl")
@@ -57,15 +59,16 @@ resistente y furioso"
 icon = ExtResource("1_rmoj8")
 locked_icon = ExtResource("2_c44ou")
 preview_frames = SubResource("SpriteFrames_sjga1")
+preview_scale = Vector2(8, 8)
 player_scene = ExtResource("3_6gy68")
 unlock_cost = 0
-possible_passives = Array[ExtResource("4_msy5a")]([ExtResource("5_kd2uc")])
+possible_passives = Array[ExtResource("4_msy5a")]([ExtResource("6_msy5a"), ExtResource("6_kd2uc"), ExtResource("7_4k0vk")])
 starter_weapons = Array[ExtResource("6_c44ou")]([])
 starter_selected_weapon_index = 0
-base_health = 7
-base_shield = 2
+base_health = 10
+base_shield = 1
 base_speed = 90.0
-health_bonus_percent = 30.0
+health_bonus_percent = 0.0
 shield_bonus_percent = 0.0
 speed_bonus_percent = 0.0
 melee_damage_bonus_percent = 25.0
@@ -73,14 +76,14 @@ ranged_damage_bonus_percent = 0.0
 magic_damage_bonus_percent = 0.0
 health_penalty_percent = 0.0
 shield_penalty_percent = 0.0
-speed_penalty_percent = 10.0
+speed_penalty_percent = 0.0
 melee_damage_penalty_percent = 0.0
 ranged_damage_penalty_percent = 0.0
-magic_damage_penalty_percent = 0.0
+magic_damage_penalty_percent = 15.0
 melee_resistance_penalty_percent = 0.0
 projectile_resistance_penalty_percent = 15.0
-magic_resistance_penalty_percent = 25.0
-melee_resistance_percent = 20.0
+magic_resistance_penalty_percent = 0.0
+melee_resistance_percent = 0.0
 projectile_resistance_percent = 0.0
 magic_resistance_percent = 0.0
 metadata/_custom_type_script = "uid://blqqk4gbm5y0c"

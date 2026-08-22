@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PassiveData" load_steps=3 format=3 uid="uid://b1k6scfrc3wm8"]
+
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="1_uqehf"]
+[ext_resource type="Texture2D" uid="uid://p2merekjenbu" path="res://sprites/UI/icono_furia_de_sangre.png" id="1_w25sm"]
+
+[resource]
+script = ExtResource("1_uqehf")
+passive_name = "Furia Sangrienta"
+description = "Obtienes +5% de daño por cada 10% de vida que hayas perdido."
+icon = ExtResource("1_w25sm")
+type = 9
+metadata/_custom_type_script = "uid://6nlik5qillwl"

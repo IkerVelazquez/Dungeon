@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=16 format=3 uid="uid://de3d5ydn13de6"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://de3d5ydn13de6"]
 
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_660ug"]
 [ext_resource type="Texture2D" uid="uid://ba2vm0wx3lhyy" path="res://sprites/players/necromancer_icon.png" id="1_g4qs0"]
@@ -7,8 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://drhddexql2ye0" path="res://sprites/players/necromancer_locked.png" id="2_pbo5p"]
 [ext_resource type="Texture2D" uid="uid://cqva8i3h2kewe" path="res://sprites/players/necromancer_idle.png" id="4_6bdma"]
 [ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="4_pbo5p"]
-[ext_resource type="Resource" uid="uid://ssulovcb0xki" path="res://resources/pasive/giver_of_life.tres" id="5_6bdma"]
+[ext_resource type="Resource" uid="uid://dqpewvbv8v1sl" path="res://resources/pasive/blood_thrist.tres" id="6_6po6n"]
 [ext_resource type="Resource" uid="uid://cd0errs86wbwl" path="res://resources/pasive/starry_night.tres" id="6_t31fk"]
+[ext_resource type="Resource" uid="uid://cyfv1mfrca2nb" path="res://resources/pasive/toxin.tres" id="7_gaeuq"]
 [ext_resource type="Resource" uid="uid://dlq26gp2cxk8k" path="res://resources/weapons/harvester.tres" id="7_t31fk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6po6n"]
@@ -57,27 +58,28 @@ description = ""
 icon = ExtResource("1_g4qs0")
 locked_icon = ExtResource("2_pbo5p")
 preview_frames = SubResource("SpriteFrames_72u20")
+preview_scale = Vector2(8, 8)
 player_scene = ExtResource("1_mcoyy")
 unlock_cost = 0
-possible_passives = Array[ExtResource("4_pbo5p")]([ExtResource("5_6bdma"), ExtResource("6_t31fk")])
+possible_passives = Array[ExtResource("4_pbo5p")]([ExtResource("6_t31fk"), ExtResource("6_6po6n"), ExtResource("7_gaeuq")])
 starter_weapons = Array[ExtResource("2_mcoyy")]([ExtResource("7_t31fk")])
 starter_selected_weapon_index = 0
-base_health = 8
+base_health = 5
 base_shield = 3
 base_speed = 90.0
-health_bonus_percent = 20.0
+health_bonus_percent = 0.0
 shield_bonus_percent = 0.0
 speed_bonus_percent = 0.0
 melee_damage_bonus_percent = 0.0
-ranged_damage_bonus_percent = 10.0
-magic_damage_bonus_percent = 10.0
+ranged_damage_bonus_percent = 0.0
+magic_damage_bonus_percent = 30.0
 health_penalty_percent = 0.0
-shield_penalty_percent = 30.0
+shield_penalty_percent = 0.0
 speed_penalty_percent = 0.0
-melee_damage_penalty_percent = 10.0
+melee_damage_penalty_percent = 20.0
 ranged_damage_penalty_percent = 0.0
 magic_damage_penalty_percent = 0.0
-melee_resistance_penalty_percent = 20.0
+melee_resistance_penalty_percent = 15.0
 projectile_resistance_penalty_percent = 0.0
 magic_resistance_penalty_percent = 0.0
 melee_resistance_percent = 0.0

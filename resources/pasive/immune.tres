@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_fbwkm")
-passive_name = "Inmune"
+passive_name = ""
 description = "1 de cada 8 golpes recibidos no harán efecto en el jugador"
 icon = ExtResource("1_icaph")
 type = 1

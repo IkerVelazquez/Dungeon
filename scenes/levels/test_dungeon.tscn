@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://u155jiscnl00"]
+[gd_scene load_steps=15 format=3 uid="uid://u155jiscnl00"]
 
 [ext_resource type="Script" uid="uid://d0qd514sttxhi" path="res://scripts/core/dungeon_generator.gd" id="4_8dbsj"]
 [ext_resource type="PackedScene" uid="uid://cip2o80hnoh3p" path="res://scenes/levels/rooms/room_1.tscn" id="6_4whrg"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bixcr7il10cjs" path="res://scenes/levels/rooms/start_room.tscn" id="10_pvgqd"]
 [ext_resource type="Resource" uid="uid://bn8h73glo6ipy" path="res://resources/portals/purple_portal.tres" id="11_7my18"]
 [ext_resource type="Resource" uid="uid://cdxnphwwhfp7" path="res://resources/portals/red_portal.tres" id="12_5p1vy"]
+[ext_resource type="AudioStream" uid="uid://b0pqoosmijhpc" path="res://Sounds/Music/music1.mp3" id="14_5ucme"]
 
 [node name="TestLevel" type="Node2D"]
 
@@ -28,6 +29,7 @@ corridor_width = 5
 corridor_wall_scene = ExtResource("7_mgo4g")
 start_room_scene = ExtResource("10_pvgqd")
 possible_portals = Array[ExtResource("9_b3bk6")]([ExtResource("10_5ucme"), ExtResource("11_7my18"), ExtResource("12_5p1vy")])
+dungeon_music = ExtResource("14_5ucme")
 
 [node name="Camera2D" type="Camera2D" parent="." groups=["camera"]]
 zoom = Vector2(4, 4)

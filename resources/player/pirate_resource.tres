@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=15 format=3 uid="uid://hyaeqpvp2c33"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://hyaeqpvp2c33"]
 
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_0520c"]
 [ext_resource type="Texture2D" uid="uid://dusat8fo770am" path="res://sprites/players/Pirate_icon.png" id="1_e45kc"]
@@ -7,7 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://c20pbd02qgqo" path="res://sprites/players/Pirate_idle.png" id="3_f6t2x"]
 [ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="4_dcscd"]
 [ext_resource type="Resource" uid="uid://tie6ha4g1wlh" path="res://resources/pasive/midas.tres" id="5_ispd6"]
+[ext_resource type="Resource" uid="uid://djggnbb3qivbc" path="res://resources/pasive/pierce.tres" id="6_4yvwm"]
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="6_f6t2x"]
+[ext_resource type="Resource" uid="uid://tk0tdwwf6eyp" path="res://resources/pasive/power_absorption.tres" id="7_hm1kt"]
 [ext_resource type="Resource" uid="uid://bwvmxya4ckoc5" path="res://resources/weapons/pirate_sword.tres" id="7_i0irt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i0irt"]
@@ -57,24 +59,25 @@ incluso si eso significa pelear sin parar."
 icon = ExtResource("1_e45kc")
 locked_icon = ExtResource("2_dx5s6")
 preview_frames = SubResource("SpriteFrames_4yvwm")
+preview_scale = Vector2(8, 8)
 player_scene = ExtResource("3_dx5s6")
 unlock_cost = 0
-possible_passives = Array[ExtResource("4_dcscd")]([ExtResource("5_ispd6")])
+possible_passives = Array[ExtResource("4_dcscd")]([ExtResource("5_ispd6"), ExtResource("6_4yvwm"), ExtResource("7_hm1kt")])
 starter_weapons = Array[ExtResource("6_f6t2x")]([ExtResource("7_i0irt")])
 starter_selected_weapon_index = 0
-base_health = 6
+base_health = 7
 base_shield = 3
-base_speed = 90.0
+base_speed = 100.0
 health_bonus_percent = 0.0
 shield_bonus_percent = 0.0
 speed_bonus_percent = 0.0
 melee_damage_bonus_percent = 0.0
-ranged_damage_bonus_percent = 0.0
+ranged_damage_bonus_percent = 15.0
 magic_damage_bonus_percent = 0.0
 health_penalty_percent = 0.0
 shield_penalty_percent = 0.0
 speed_penalty_percent = 0.0
-melee_damage_penalty_percent = 0.0
+melee_damage_penalty_percent = 10.0
 ranged_damage_penalty_percent = 0.0
 magic_damage_penalty_percent = 0.0
 melee_resistance_penalty_percent = 0.0

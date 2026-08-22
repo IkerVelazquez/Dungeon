@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=15 format=3 uid="uid://dbfthhikslegf"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://dbfthhikslegf"]
 
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_gt1d7"]
 [ext_resource type="Texture2D" uid="uid://lgjererqo22u" path="res://sprites/players/cyborg_icon.png" id="1_j00dh"]
@@ -7,7 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://budmc0b160gyt" path="res://scenes/entities/players/cyborg.tscn" id="3_0o5du"]
 [ext_resource type="Texture2D" uid="uid://bk4xa3ggo5kye" path="res://sprites/players/cyborg_idle.png" id="4_u4ffj"]
 [ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="4_y0uh6"]
-[ext_resource type="Resource" uid="uid://d0h4v5hdf5f8x" path="res://resources/pasive/blod_debt.tres" id="5_0o5du"]
+[ext_resource type="Resource" uid="uid://djggnbb3qivbc" path="res://resources/pasive/pierce.tres" id="5_pho04"]
+[ext_resource type="Resource" uid="uid://cd0errs86wbwl" path="res://resources/pasive/starry_night.tres" id="6_vj3w6"]
+[ext_resource type="Resource" uid="uid://l4b47dylyrj3" path="res://resources/pasive/blessed.tres" id="7_dmfu1"]
 [ext_resource type="Resource" uid="uid://csqf2vfhwtmn4" path="res://resources/weapons/blaster.tres" id="7_pho04"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vj3w6"]
@@ -56,30 +58,31 @@ description = ""
 icon = ExtResource("1_j00dh")
 locked_icon = ExtResource("2_y0uh6")
 preview_frames = SubResource("SpriteFrames_sbwvj")
+preview_scale = Vector2(8, 8)
 player_scene = ExtResource("3_0o5du")
 unlock_cost = 0
-possible_passives = Array[ExtResource("4_y0uh6")]([ExtResource("5_0o5du")])
+possible_passives = Array[ExtResource("4_y0uh6")]([ExtResource("5_pho04"), ExtResource("6_vj3w6"), ExtResource("7_dmfu1")])
 starter_weapons = Array[ExtResource("2_rxcnc")]([ExtResource("7_pho04")])
 starter_selected_weapon_index = 0
 base_health = 6
-base_shield = 3
-base_speed = 90.0
+base_shield = 7
+base_speed = 85.0
 health_bonus_percent = 0.0
-shield_bonus_percent = 30.0
+shield_bonus_percent = 0.0
 speed_bonus_percent = 0.0
 melee_damage_bonus_percent = 0.0
-ranged_damage_bonus_percent = 10.0
+ranged_damage_bonus_percent = 20.0
 magic_damage_bonus_percent = 0.0
 health_penalty_percent = 0.0
 shield_penalty_percent = 0.0
-speed_penalty_percent = 20.0
-melee_damage_penalty_percent = 30.0
+speed_penalty_percent = 0.0
+melee_damage_penalty_percent = 15.0
 ranged_damage_penalty_percent = 0.0
-magic_damage_penalty_percent = 90.0
-melee_resistance_penalty_percent = 0.0
+magic_damage_penalty_percent = 0.0
+melee_resistance_penalty_percent = 10.0
 projectile_resistance_penalty_percent = 0.0
 magic_resistance_penalty_percent = 0.0
 melee_resistance_percent = 0.0
-projectile_resistance_percent = 0.0
-magic_resistance_percent = 100.0
+projectile_resistance_percent = 15.0
+magic_resistance_percent = 0.0
 metadata/_custom_type_script = "uid://blqqk4gbm5y0c"

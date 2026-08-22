@@ -20,7 +20,8 @@ var hit_enemies: Array[Node] = []
 
 
 func _ready() -> void:
-	swing_animations.visible = false
+	if swing_animations:
+		swing_animations.visible = false
 
 	collision.set_deferred("disabled", true)
 
@@ -55,10 +56,11 @@ func attack() -> void:
 
 	animation_player.stop()
 	animation_player.play(attack_animation)
-
-	swing_animations.visible = true
-	swing_animations.frame = 0
-	swing_animations.play("default")
+	
+	if swing_animations:
+		swing_animations.visible = true
+		swing_animations.frame = 0
+		swing_animations.play("default")
 
 	AudioManager.play_sfx(sound_effect)
 
@@ -71,7 +73,8 @@ func attack() -> void:
 
 	collision.disabled = true
 	is_attacking = false
-	swing_animations.visible = false
+	if swing_animations:
+		swing_animations.visible = false
 
 	await get_tree().create_timer(attack_cooldown).timeout
 	can_attack = true
@@ -80,8 +83,12 @@ func attack() -> void:
 func get_final_damage() -> int:
 	var owner_player := get_owner_player()
 
-	if owner_player and "melee_damage_multiplier" in owner_player:
-		return int(round(damage * owner_player.melee_damage_multiplier * owner_player.temporary_damage_bonus))
+	if owner_player:
+		return int(round(
+			damage
+			* owner_player.melee_damage_multiplier
+			* owner_player.get_total_damage_bonus()
+		))
 
 	return damage
 	

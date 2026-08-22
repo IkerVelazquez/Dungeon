@@ -34,7 +34,7 @@ func attack() -> void:
 	var direction := Vector2.RIGHT.rotated(global_rotation)
 
 	if owner_player:
-		direction = owner_player.global_position.direction_to(owner_player.get_global_mouse_position())
+		direction = owner_player.get_aim_direction()
 
 	var projectile = projectile_scene.instantiate()
 	get_tree().current_scene.add_child(projectile)
@@ -77,11 +77,14 @@ func get_owner_player() -> Node2D:
 
 	return null
 
-
 func get_final_damage() -> int:
 	var owner_player := get_owner_player()
 
-	if owner_player and "melee_damage_multiplier" in owner_player:
-		return int(round(damage * owner_player.melee_damage_multiplier))
+	if owner_player:
+		return int(round(
+			damage
+			* owner_player.melee_damage_multiplier
+			* owner_player.get_total_damage_bonus()
+		))
 
 	return damage

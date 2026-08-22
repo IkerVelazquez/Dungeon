@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://4xpyvgutmdt3"]
+[gd_scene load_steps=25 format=3 uid="uid://4xpyvgutmdt3"]
 
 [ext_resource type="Script" uid="uid://bkuvgl854lmab" path="res://scripts/ui/character_select_screen.gd" id="1_3tfko"]
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="2_1mob5"]
@@ -17,6 +17,7 @@
 [ext_resource type="FontFile" uid="uid://db35ttterqnpj" path="res://resources/pixel_art_font.ttf" id="14_36isr"]
 [ext_resource type="Resource" uid="uid://de3d5ydn13de6" path="res://resources/player/necromancer_resource.tres" id="14_avkpe"]
 [ext_resource type="Texture2D" uid="uid://bduv0evw5ah3y" path="res://sprites/UI/dragon_margin.png" id="14_hwxaa"]
+[ext_resource type="Resource" uid="uid://3krgyrqj54x6" path="res://resources/player/berserker.tres" id="15_1rln5"]
 [ext_resource type="Texture2D" uid="uid://bm8u0de165mdk" path="res://sprites/UI/transparent_dragon_panel.png" id="16_v4nnl"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_v4nnl"]
@@ -33,6 +34,19 @@ font_color = Color(0.133333, 0.0980392, 0.0823529, 1)
 outline_size = 12
 outline_color = Color(0.964706, 0.898039, 0.705882, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_3wq2v"]
+font = ExtResource("14_36isr")
+font_size = 200
+
+[sub_resource type="LabelSettings" id="LabelSettings_1rln5"]
+font = ExtResource("14_36isr")
+font_size = 150
+font_color = Color(0.937255, 0.756863, 0.298039, 1)
+outline_size = 25
+outline_color = Color(0.752941, 0.482353, 0.188235, 1)
+
+[sub_resource type="Theme" id="Theme_3wq2v"]
+
 [node name="Control" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -41,7 +55,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3tfko")
-characters = Array[ExtResource("2_1mob5")]([ExtResource("3_hwxaa"), ExtResource("4_36isr"), ExtResource("5_v4nnl"), ExtResource("6_7tsxr"), ExtResource("7_avkpe"), ExtResource("8_1rln5"), ExtResource("9_3wq2v"), ExtResource("10_0y8v4"), ExtResource("11_wp2tt"), ExtResource("12_7tsxr"), ExtResource("12_aa7pc"), ExtResource("14_avkpe")])
+characters = Array[ExtResource("2_1mob5")]([ExtResource("3_hwxaa"), ExtResource("4_36isr"), ExtResource("5_v4nnl"), ExtResource("6_7tsxr"), ExtResource("7_avkpe"), ExtResource("8_1rln5"), ExtResource("9_3wq2v"), ExtResource("10_0y8v4"), ExtResource("11_wp2tt"), ExtResource("12_7tsxr"), ExtResource("12_aa7pc"), ExtResource("14_avkpe"), ExtResource("15_1rln5")])
 character_slot_scene = ExtResource("13_dkydb")
 
 [node name="CharacterGrid" type="GridContainer" parent="."]
@@ -49,6 +63,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 scale = Vector2(4, 4)
+focus_mode = 2
 columns = 6
 
 [node name="DetailsPanel" type="Control" parent="."]
@@ -60,9 +75,12 @@ offset_bottom = 40.0
 layout_mode = 0
 offset_left = 1212.0
 offset_top = 126.0
-offset_right = 1252.0
-offset_bottom = 149.0
+offset_right = 1785.0
+offset_bottom = 179.0
 label_settings = SubResource("LabelSettings_v4nnl")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="TypeLabel" type="Label" parent="DetailsPanel"]
 layout_mode = 0
@@ -80,33 +98,73 @@ offset_top = 615.0
 offset_right = 1310.0
 offset_bottom = 638.0
 
+[node name="HealthLabel" type="Label" parent="DetailsPanel"]
+layout_mode = 0
+offset_left = 1465.0
+offset_top = 248.0
+offset_right = 1505.0
+offset_bottom = 271.0
+
+[node name="ShieldLabel" type="Label" parent="DetailsPanel"]
+layout_mode = 0
+offset_left = 1564.0
+offset_top = 244.0
+offset_right = 1604.0
+offset_bottom = 267.0
+
+[node name="PassiveDescriptionLabel" type="Label" parent="DetailsPanel"]
+layout_mode = 0
+offset_left = 1290.0
+offset_top = 825.0
+offset_right = 6070.0
+offset_bottom = 1325.0
+scale = Vector2(0.1, 0.1)
+label_settings = SubResource("LabelSettings_3wq2v")
+vertical_alignment = 1
+autowrap_mode = 3
+
 [node name="Preview" type="AnimatedSprite2D" parent="DetailsPanel"]
-position = Vector2(1479, 350)
+position = Vector2(1629, 408)
 scale = Vector2(5, 5)
 
 [node name="BonusesLabel" type="RichTextLabel" parent="DetailsPanel"]
 layout_mode = 0
-offset_left = 1624.0
-offset_top = 286.0
-offset_right = 1830.0
-offset_bottom = 590.0
+offset_left = 1239.0
+offset_top = 365.0
+offset_right = 1490.0
+offset_bottom = 609.0
 
 [node name="UnlockButton" type="Button" parent="DetailsPanel"]
 layout_mode = 0
-offset_left = 1353.0
-offset_top = 840.0
-offset_right = 1426.0
-offset_bottom = 871.0
+offset_left = 1034.0
+offset_top = 679.0
+offset_right = 1107.0
+offset_bottom = 710.0
+scale = Vector2(2, 2)
 text = "
 "
 
+[node name="Sprite2D2" type="Sprite2D" parent="DetailsPanel"]
+position = Vector2(1521, 756.25)
+scale = Vector2(5.1375, 2.03385)
+texture = ExtResource("16_v4nnl")
+
+[node name="Label" type="Label" parent="DetailsPanel"]
+layout_mode = 2
+offset_left = 1333.0
+offset_top = 662.0
+offset_right = 3003.0
+offset_bottom = 794.0
+scale = Vector2(0.2, 0.2)
+text = "Habilidades pasivas"
+label_settings = SubResource("LabelSettings_1rln5")
+
 [node name="PassiveContainer" type="HBoxContainer" parent="DetailsPanel"]
 layout_mode = 0
-offset_left = 1368.0
-offset_top = 656.0
-offset_right = 1416.0
-offset_bottom = 696.0
-scale = Vector2(2, 2)
+offset_left = 1351.0
+offset_top = 717.0
+offset_right = 1399.0
+offset_bottom = 757.0
 theme_override_constants/separation = 24
 
 [node name="PassiveSlot1" type="TextureButton" parent="DetailsPanel/PassiveContainer"]
@@ -120,10 +178,11 @@ layout_mode = 2
 
 [node name="StartButton" type="Button" parent="."]
 layout_mode = 0
-offset_left = 1659.0
-offset_top = 849.0
-offset_right = 1707.0
-offset_bottom = 880.0
+offset_left = 1061.0
+offset_top = 760.0
+offset_right = 1109.0
+offset_bottom = 791.0
+scale = Vector2(2, 2)
 text = "jugar"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -137,12 +196,17 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.238
 anchor_bottom = 0.062
+offset_left = 813.0
 offset_right = 1802.82
 offset_bottom = 1018.82
 mouse_filter = 2
-color = Color(0.196078, 0.141176, 0.12549, 1)
+color = Color(0.129412, 0.0941176, 0.0862745, 1)
 
-[node name="Sprite2D2" type="Sprite2D" parent="."]
-position = Vector2(1513, 658.5)
-scale = Vector2(4.45, 1.63021)
-texture = ExtResource("16_v4nnl")
+[node name="ColorRect2" type="ColorRect" parent="."]
+z_index = -1
+layout_mode = 0
+offset_right = 813.0
+offset_bottom = 1050.0
+mouse_filter = 2
+theme = SubResource("Theme_3wq2v")
+color = Color(0.172549, 0.12549, 0.109804, 1)

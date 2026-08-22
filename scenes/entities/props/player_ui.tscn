@@ -126,10 +126,10 @@ label_settings = SubResource("LabelSettings_jxkgi")
 
 [node name="LootToastContainer" type="VBoxContainer" parent="PlayerUI"]
 layout_mode = 0
-offset_left = 310.5
-offset_top = 195.0
-offset_right = 350.5
-offset_bottom = 235.0
+offset_left = 512.5
+offset_top = 283.0
+offset_right = 552.5
+offset_bottom = 323.0
 
 [node name="PassiveIcon" type="TextureRect" parent="PlayerUI"]
 layout_mode = 0

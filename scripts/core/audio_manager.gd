@@ -14,6 +14,7 @@ var sfx_volume: float = 0.0
 var voice_volume: float = 0.0
 var ambient_volume: float = 0.0
 var master_volume: float = 0.0
+var music_tween: Tween = null
 
 # Diccionario para almacenar referencias a sonidos cargados
 var sound_cache = {}
@@ -54,14 +55,51 @@ func _setup_audio_player(player: AudioStreamPlayer, bus_name: String):
 # ============================================
 
 ## Reproduce música con fade (opcional)
-func play_music(stream: AudioStream, fade_time: float = 0.0):
-	if not stream:
+func play_music(
+	stream: AudioStream,
+	fade_out_time: float = 0.5,
+	fade_in_time: float = 1.0
+) -> void:
+	if stream == null:
 		return
+
+	# Si ya está sonando exactamente esta canción, no reiniciarla.
+	if music_player.stream == stream and music_player.playing:
+		return
+
+	# Detener una transición anterior si todavía existe.
+	if music_tween and music_tween.is_valid():
+		music_tween.kill()
+
+	# Si actualmente hay música, primero hacer fade out.
+	if music_player.playing:
+		music_tween = create_tween()
+
+		music_tween.tween_property(
+			music_player,
+			"volume_db",
+			-80.0,
+			fade_out_time
+		)
+
+		await music_tween.finished
+
+		music_player.stop()
+
+	# Cambiar canción.
 	music_player.stream = stream
-	if fade_time > 0:
-		_fade_in(music_player, fade_time)
-	else:
-		music_player.play()
+	music_player.volume_db = -80.0
+	music_player.play()
+
+	# Fade in hasta el volumen configurado.
+	music_tween = create_tween()
+
+	music_tween.tween_property(
+		music_player,
+		"volume_db",
+		music_volume + master_volume,
+		fade_in_time
+	)
 
 ## Reproduce un efecto de sonido (SFX)
 func play_sfx(stream: AudioStream, volume_override: float = 0.0):
@@ -87,11 +125,31 @@ func play_ambient(stream: AudioStream):
 # MÉTODOS PARA DETENER SONIDOS
 # ============================================
 
-func stop_music(fade_time: float = 0.0):
-	if fade_time > 0:
-		_fade_out(music_player, fade_time)
-	else:
+func stop_music(fade_time: float = 0.5) -> void:
+	if not music_player.playing:
+		return
+
+	if music_tween and music_tween.is_valid():
+		music_tween.kill()
+
+	if fade_time <= 0.0:
 		music_player.stop()
+		music_player.volume_db = music_volume + master_volume
+		return
+
+	music_tween = create_tween()
+
+	music_tween.tween_property(
+		music_player,
+		"volume_db",
+		-80.0,
+		fade_time
+	)
+
+	await music_tween.finished
+
+	music_player.stop()
+	music_player.volume_db = music_volume + master_volume
 
 func stop_sfx():
 	sfx_player.stop()
