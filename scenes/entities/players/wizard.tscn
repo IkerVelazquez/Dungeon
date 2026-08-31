@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://g1voayncxip3"]
+[gd_scene load_steps=22 format=3 uid="uid://g1voayncxip3"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_nshii"]
 [ext_resource type="PackedScene" uid="uid://ovu70biff1i5" path="res://scenes/entities/armament/player_fire_ball.tscn" id="2_nshii"]
@@ -8,7 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://btmi5kq5pw0l7" path="res://sprites/players/Wizard_idle.png" id="6_5k8ou"]
 [ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_fl64g"]
 [ext_resource type="Texture2D" uid="uid://bk05hlktuvti0" path="res://sprites/players/Wizard_walk.png" id="7_2kv2j"]
+[ext_resource type="Texture2D" uid="uid://btmtxndnlwgph" path="res://sprites/UI/kill_reticle.png" id="7_61bu3"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="8_k6ebl"]
+[ext_resource type="Texture2D" uid="uid://celbkc6iykedp" path="res://sprites/UI/reticle.png" id="10_bvvxd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tn5ok"]
 atlas = ExtResource("6_5k8ou")
@@ -26,21 +28,21 @@ region = Rect2(0, 24, 16, 24)
 atlas = ExtResource("6_5k8ou")
 region = Rect2(16, 24, 16, 24)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_spr2f"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_fl64g"]
 atlas = ExtResource("7_2kv2j")
-region = Rect2(0, 0, 16, 24)
+region = Rect2(0, 0, 16, 25)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_c82c6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvvxd"]
 atlas = ExtResource("7_2kv2j")
-region = Rect2(16, 0, 16, 24)
+region = Rect2(16, 0, 16, 25)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hi0vc"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_61bu3"]
 atlas = ExtResource("7_2kv2j")
-region = Rect2(0, 24, 16, 24)
+region = Rect2(32, 0, 16, 25)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1mt4y"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_njbcl"]
 atlas = ExtResource("7_2kv2j")
-region = Rect2(16, 24, 16, 24)
+region = Rect2(0, 25, 16, 25)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ujo62"]
 animations = [{
@@ -63,16 +65,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_spr2f")
+"texture": SubResource("AtlasTexture_fl64g")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_c82c6")
+"texture": SubResource("AtlasTexture_bvvxd")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hi0vc")
+"texture": SubResource("AtlasTexture_61bu3")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1mt4y")
+"texture": SubResource("AtlasTexture_njbcl")
 }],
 "loop": true,
 "name": &"walk",
@@ -91,6 +93,8 @@ script = ExtResource("1_nshii")
 bullet_scene = ExtResource("2_nshii")
 sword_scene = ExtResource("3_bvvxd")
 starter_weapons = Array[ExtResource("4_61bu3")]([ExtResource("5_nshii")])
+normal_reticle_texture = ExtResource("10_bvvxd")
+kill_reticle_texture = ExtResource("7_61bu3")
 damage_cooldown = 0.1
 meteor_scene = ExtResource("6_fl64g")
 max_health = 6
@@ -100,8 +104,9 @@ metadata/_edit_group_ = true
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_ujo62")
-animation = &"idle"
+animation = &"walk"
 autoplay = "idle"
+frame_progress = 0.588234
 
 [node name="Muzzle" type="Marker2D" parent="."]
 modulate = Color(0, 0, 0, 1)
@@ -112,8 +117,17 @@ position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_rjw7n")
 
 [node name="WeaponPivot" type="Node2D" parent="."]
-position = Vector2(2, 2)
 
 [node name="WeaponHolder" type="Node2D" parent="WeaponPivot"]
 
 [node name="PlayerUI" parent="." instance=ExtResource("8_k6ebl")]
+
+[node name="AimReticle" type="Sprite2D" parent="."]
+z_index = 101
+position = Vector2(1, 3)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("10_bvvxd")
+
+[node name="KillConfirmTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true

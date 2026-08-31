@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://sbhb0rnu2kpb"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=18 format=3 uid="uid://sbhb0rnu2kpb"]
 
 [ext_resource type="Texture2D" uid="uid://d1jscofco2u5w" path="res://sprites/players/elf_icon.png" id="1_5petb"]
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_aqlvy"]
@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://djggnbb3qivbc" path="res://resources/pasive/pierce.tres" id="6_a3a0b"]
 [ext_resource type="Resource" uid="uid://buomu0kdmrhcm" path="res://resources/pasive/immune.tres" id="7_7jv4b"]
 [ext_resource type="Resource" uid="uid://c1cx5pxpccbr4" path="res://resources/weapons/player_bow.tres" id="7_a3a0b"]
+[ext_resource type="Texture2D" uid="uid://bdncxhqoydp63" path="res://sprites/presents/elf_present.png" id="12_7jv4b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7jv4b"]
 atlas = ExtResource("4_xlmw7")
@@ -54,13 +55,16 @@ character_id = "Elf"
 character_name = "Elfo"
 character_type = 1
 rarity = 0
-description = ""
+description = "Un combatiente ágil y preciso que prefiere mantener la distancia y atacar antes de ser alcanzado. Su velocidad y dominio de los proyectiles recompensan una forma de jugar cuidadosa y certera."
 icon = ExtResource("1_5petb")
 locked_icon = ExtResource("2_4hg41")
 preview_frames = SubResource("SpriteFrames_2tacq")
 preview_scale = Vector2(8, 8)
 player_scene = ExtResource("3_bajf2")
 unlock_cost = 0
+unlock_art = ExtResource("12_7jv4b")
+unlock_art_scale = Vector2(1, 1)
+unlock_art_offset = Vector2(0, 0)
 possible_passives = Array[ExtResource("4_4hg41")]([ExtResource("5_xlmw7"), ExtResource("6_a3a0b"), ExtResource("7_7jv4b")])
 starter_weapons = Array[ExtResource("2_6csdn")]([ExtResource("7_a3a0b")])
 starter_selected_weapon_index = 0

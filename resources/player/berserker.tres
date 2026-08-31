@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=16 format=3 uid="uid://3krgyrqj54x6"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=18 format=3 uid="uid://3krgyrqj54x6"]
 
 [ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="1_csned"]
 [ext_resource type="Texture2D" uid="uid://b2om02u01ijhu" path="res://sprites/players/berserker_icon.png" id="1_jf52k"]
@@ -9,7 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://b83qy3fm8scll" path="res://sprites/players/berserker_idle.png" id="5_eadft"]
 [ext_resource type="Resource" uid="uid://dqpewvbv8v1sl" path="res://resources/pasive/blood_thrist.tres" id="5_jx0q3"]
 [ext_resource type="Resource" uid="uid://b1k6scfrc3wm8" path="res://resources/pasive/blood_fury.tres" id="6_1ij2m"]
+[ext_resource type="Resource" uid="uid://cdf4nfg4adh0x" path="res://resources/pasive/adrenaline.tres" id="7_fwiu0"]
 [ext_resource type="Resource" uid="uid://bm5qosbraapmg" path="res://resources/weapons/fist.tres" id="8_fwiu0"]
+[ext_resource type="Texture2D" uid="uid://cxmiostfe7mhn" path="res://sprites/presents/berserker_present.png" id="11_eadft"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y2bjd"]
 atlas = ExtResource("5_eadft")
@@ -53,14 +55,18 @@ character_id = "brs"
 character_name = "Berserker"
 character_type = 0
 rarity = 2
-description = ""
+description = "Un luchador brutal que convirtió su propio cuerpo en un arma. Sin espadas ni escudos que lo protejan, se abre paso a puñetazos y se vuelve más peligroso cuanto más cerca está de caer.
+"
 icon = ExtResource("1_jf52k")
 locked_icon = ExtResource("2_jx0q3")
 preview_frames = SubResource("SpriteFrames_hycdj")
 preview_scale = Vector2(4.2, 4.2)
 player_scene = ExtResource("3_1ij2m")
 unlock_cost = 0
-possible_passives = Array[ExtResource("1_csned")]([ExtResource("5_jx0q3"), ExtResource("6_1ij2m")])
+unlock_art = ExtResource("11_eadft")
+unlock_art_scale = Vector2(1, 1)
+unlock_art_offset = Vector2(0, 0)
+possible_passives = Array[ExtResource("1_csned")]([ExtResource("5_jx0q3"), ExtResource("6_1ij2m"), ExtResource("7_fwiu0")])
 starter_weapons = Array[ExtResource("3_yj2lb")]([ExtResource("8_fwiu0")])
 starter_selected_weapon_index = 0
 base_health = 7

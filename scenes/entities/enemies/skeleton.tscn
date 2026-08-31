@@ -1,62 +1,62 @@
-[gd_scene load_steps=61 format=3 uid="uid://tw7mq2q0wn5j"]
+[gd_scene load_steps=62 format=3 uid="uid://tw7mq2q0wn5j"]
 
 [ext_resource type="Script" uid="uid://cgj78ovug7p17" path="res://scripts/entities/enemies/basic_melee_enemy.gd" id="1_f0qv5"]
 [ext_resource type="Texture2D" uid="uid://b7umes7gw0cxm" path="res://sprites/dungeon_skeleton_idle.png" id="2_afr42"]
 [ext_resource type="Resource" uid="uid://bwvmxya4ckoc5" path="res://resources/weapons/pirate_sword.tres" id="2_gt0u0"]
 [ext_resource type="PackedScene" uid="uid://jyxl0gy5j0hc" path="res://scenes/entities/props/health_potion.tscn" id="3_iet1o"]
-[ext_resource type="Texture2D" uid="uid://cnieakewskyfj" path="res://sprites/dungeon_skeleton_walking.png" id="3_wbsuy"]
+[ext_resource type="Texture2D" uid="uid://0r5e2v1xaef4" path="res://sprites/dungeon_skeleton_walking.png" id="3_wbsuy"]
 [ext_resource type="Texture2D" uid="uid://dfkvce8wlfeqy" path="res://sprites/armament/Pirate_sword.png" id="4_7y3fa"]
 [ext_resource type="PackedScene" uid="uid://c3u48nrq4oggo" path="res://scenes/entities/props/shield_potion.tscn" id="4_aub10"]
 [ext_resource type="AudioStream" uid="uid://v7ubt4gynoyf" path="res://Sounds/Effects/enemy_hit.mp3" id="5_aub10"]
 [ext_resource type="Texture2D" uid="uid://c6ba3gobyega2" path="res://sprites/effects/smoke/red_smoke_1.png" id="6_3w83s"]
 [ext_resource type="AudioStream" uid="uid://bs1m80f2u12wp" path="res://Sounds/Effects/enemy_death.mp3" id="6_efa2h"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wbsuy"]
-atlas = ExtResource("2_afr42")
-region = Rect2(0, 0, 13, 21)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7y3fa"]
-atlas = ExtResource("2_afr42")
-region = Rect2(13, 0, 13, 21)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gt0u0"]
-atlas = ExtResource("2_afr42")
-region = Rect2(26, 0, 13, 21)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3w83s"]
-atlas = ExtResource("2_afr42")
-region = Rect2(0, 21, 13, 21)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ey25l"]
-atlas = ExtResource("3_wbsuy")
-region = Rect2(0, 0, 13, 21)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iet1o"]
-atlas = ExtResource("3_wbsuy")
-region = Rect2(13, 0, 13, 21)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_aub10"]
-atlas = ExtResource("3_wbsuy")
-region = Rect2(26, 0, 13, 21)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_efa2h"]
+atlas = ExtResource("2_afr42")
+region = Rect2(0, 0, 39, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ey412"]
+atlas = ExtResource("2_afr42")
+region = Rect2(39, 0, 39, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80wla"]
+atlas = ExtResource("2_afr42")
+region = Rect2(78, 0, 39, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n11lj"]
+atlas = ExtResource("2_afr42")
+region = Rect2(0, 63, 39, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_klb3n"]
 atlas = ExtResource("3_wbsuy")
-region = Rect2(0, 21, 13, 21)
+region = Rect2(0, 0, 39, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1butm"]
+atlas = ExtResource("3_wbsuy")
+region = Rect2(39, 0, 39, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ldfk"]
+atlas = ExtResource("3_wbsuy")
+region = Rect2(78, 0, 39, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nywpd"]
+atlas = ExtResource("3_wbsuy")
+region = Rect2(0, 63, 39, 63)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ey25l"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_wbsuy")
+"texture": SubResource("AtlasTexture_efa2h")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7y3fa")
+"texture": SubResource("AtlasTexture_ey412")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_gt0u0")
+"texture": SubResource("AtlasTexture_80wla")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3w83s")
+"texture": SubResource("AtlasTexture_n11lj")
 }],
 "loop": true,
 "name": &"idle",
@@ -64,16 +64,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ey25l")
+"texture": SubResource("AtlasTexture_klb3n")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_iet1o")
+"texture": SubResource("AtlasTexture_1butm")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_aub10")
+"texture": SubResource("AtlasTexture_5ldfk")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_efa2h")
+"texture": SubResource("AtlasTexture_nywpd")
 }],
 "loop": true,
 "name": &"walking",
@@ -340,9 +340,22 @@ tracks/0/keys = {
 "update": 0,
 "values": [0.0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(11, 1)]
+}
 
-[sub_resource type="Animation" id="Animation_oww1i"]
-resource_name = "one_way"
+[sub_resource type="Animation" id="Animation_efa2h"]
+resource_name = "idle"
+length = 3.0
 loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -351,16 +364,40 @@ tracks/0/path = NodePath(".:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.785398]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../..")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"disable_attack_hitbox"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 2.79253]
+"values": [Vector2(11, -1), Vector2(11, -3)]
 }
 
-[sub_resource type="Animation" id="Animation_7y3fa"]
-resource_name = "swing"
-length = 2.0
-loop_mode = 1
+[sub_resource type="Animation" id="Animation_mfyrh"]
+resource_name = "warning"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -368,44 +405,120 @@ tracks/0/path = NodePath(".:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, 2.14675]
+"values": [0.785398, -2.35619, -5.49779]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(11, 1), Vector2(11, -5), Vector2(11, 1)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"disable_attack_hitbox"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_rwbew"]
+resource_name = "swing"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(11, 1), Vector2(11, -14), Vector2(11, 9), Vector2(11, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.785398, -0.785398, 2.35619, 0.785398]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.5, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"enable_attack_hitbox"
+}, {
+"args": [],
+"method": &"disable_attack_hitbox"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tttxv"]
 _data = {
 &"RESET": SubResource("Animation_7jdp6"),
-&"one_way": SubResource("Animation_oww1i"),
-&"swing": SubResource("Animation_7y3fa")
+&"idle": SubResource("Animation_efa2h"),
+&"swing": SubResource("Animation_rwbew"),
+&"warning": SubResource("Animation_mfyrh")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gt0u0"]
-size = Vector2(26.6667, 21.6667)
+size = Vector2(7.77655, 23.5242)
 
 [node name="Skeleton" type="CharacterBody2D" groups=["enemy"]]
 collision_layer = 4
 collision_mask = 57
 script = ExtResource("1_f0qv5")
-attack_distance = 1.0
+keep_distance = 60.0
+attack_distance = 12.0
 armament_animation = "swing"
-flip_h_armament = true
 dropped_weapon = ExtResource("2_gt0u0")
 armament_final_pos = Vector2(-20, 0)
+weapon_drop_chance = 0.05
 max_health = 10
 current_health = 10
 damage = 1
+drop_health_potion_chance = 0.2
+drop_shield_potion_chance = 0.1
 health_potion_scene = ExtResource("3_iet1o")
 shield_potion_scene = ExtResource("4_aub10")
 hit_sound = ExtResource("5_aub10")
 death_sound = ExtResource("6_efa2h")
 
 [node name="Animations" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.33, 0.33)
 sprite_frames = SubResource("SpriteFrames_ey25l")
 animation = &"walking"
 autoplay = "idle"
-frame_progress = 0.360098
+frame_progress = 0.139257
 
 [node name="MoveTimer" type="Timer" parent="."]
 
@@ -451,16 +564,19 @@ metadata/_edit_group_ = true
 libraries = {
 &"": SubResource("AnimationLibrary_tttxv")
 }
-speed_scale = 2.0
+speed_scale = 5.0
 
 [node name="Armament_area" type="Area2D" parent="Armament/Armament_animations"]
 collision_layer = 32
 collision_mask = 2
 
 [node name="Armament_colision" type="CollisionShape2D" parent="Armament/Armament_animations/Armament_area"]
-position = Vector2(-4.76837e-07, 5.96046e-08)
+position = Vector2(-0.35274, 0.0230227)
+scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_gt0u0")
 debug_color = Color(0.912884, 0.29306, 0, 0.42)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Armament/Armament_animations"]
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 

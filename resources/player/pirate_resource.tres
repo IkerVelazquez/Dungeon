@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://hyaeqpvp2c33"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=18 format=3 uid="uid://hyaeqpvp2c33"]
 
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_0520c"]
 [ext_resource type="Texture2D" uid="uid://dusat8fo770am" path="res://sprites/players/Pirate_icon.png" id="1_e45kc"]
@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="6_f6t2x"]
 [ext_resource type="Resource" uid="uid://tk0tdwwf6eyp" path="res://resources/pasive/power_absorption.tres" id="7_hm1kt"]
 [ext_resource type="Resource" uid="uid://bwvmxya4ckoc5" path="res://resources/weapons/pirate_sword.tres" id="7_i0irt"]
+[ext_resource type="Texture2D" uid="uid://1d8ck4owkmi7" path="res://sprites/presents/pirate_present.png" id="12_hm1kt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i0irt"]
 atlas = ExtResource("3_f6t2x")
@@ -54,14 +55,16 @@ character_id = "05"
 character_name = "Pirata"
 character_type = 0
 rarity = 1
-description = "Este capitan del mar está en busca del mas grande tesoro existente
-incluso si eso significa pelear sin parar."
+description = "Un aventurero oportunista que lucha por gloria, fortuna y un buen botín. Su estilo impredecible recompensa a quienes saben aprovechar cada oportunidad."
 icon = ExtResource("1_e45kc")
 locked_icon = ExtResource("2_dx5s6")
 preview_frames = SubResource("SpriteFrames_4yvwm")
 preview_scale = Vector2(8, 8)
 player_scene = ExtResource("3_dx5s6")
 unlock_cost = 0
+unlock_art = ExtResource("12_hm1kt")
+unlock_art_scale = Vector2(1, 1)
+unlock_art_offset = Vector2(0, 0)
 possible_passives = Array[ExtResource("4_dcscd")]([ExtResource("5_ispd6"), ExtResource("6_4yvwm"), ExtResource("7_hm1kt")])
 starter_weapons = Array[ExtResource("6_f6t2x")]([ExtResource("7_i0irt")])
 starter_selected_weapon_index = 0

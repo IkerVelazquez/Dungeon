@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://r6adx15oentv"]
+[gd_scene load_steps=22 format=3 uid="uid://r6adx15oentv"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_t0efs"]
 [ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_uovt7"]
@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="6_j6hqo"]
 [ext_resource type="Texture2D" uid="uid://cbk2dx1761ibu" path="res://sprites/players/elf_idle.png" id="6_xx0dp"]
 [ext_resource type="Texture2D" uid="uid://c4pme4f3u3sko" path="res://sprites/players/elf_walking.png" id="7_g7t07"]
+[ext_resource type="Texture2D" uid="uid://btmtxndnlwgph" path="res://sprites/UI/kill_reticle.png" id="7_j6hqo"]
+[ext_resource type="Texture2D" uid="uid://celbkc6iykedp" path="res://sprites/UI/reticle.png" id="10_4nlp6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4nlp6"]
 atlas = ExtResource("6_xx0dp")
@@ -92,6 +94,8 @@ bullet_scene = ExtResource("2_uovt7")
 sword_scene = ExtResource("3_xx0dp")
 starter_weapons = Array[ExtResource("4_g7t07")]([ExtResource("5_xx0dp")])
 fallback_weapon_distance = 18.0
+normal_reticle_texture = ExtResource("10_4nlp6")
+kill_reticle_texture = ExtResource("7_j6hqo")
 damage_cooldown = 0.1
 meteor_scene = ExtResource("6_g7t07")
 max_health = 6
@@ -120,3 +124,13 @@ position = Vector2(2, 2)
 [node name="WeaponHolder" type="Node2D" parent="WeaponPivot"]
 
 [node name="PlayerUI" parent="." instance=ExtResource("6_j6hqo")]
+
+[node name="AimReticle" type="Sprite2D" parent="."]
+z_index = 101
+position = Vector2(3, 4)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("10_4nlp6")
+
+[node name="KillConfirmTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://cb6d8xkcpilg6"]
+[gd_scene load_steps=22 format=3 uid="uid://cb6d8xkcpilg6"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_2miqd"]
 [ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_sn2s0"]
@@ -7,8 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_2miqd"]
 [ext_resource type="Resource" uid="uid://bwvmxya4ckoc5" path="res://resources/weapons/pirate_sword.tres" id="6_cef5h"]
 [ext_resource type="Texture2D" uid="uid://c20pbd02qgqo" path="res://sprites/players/Pirate_idle.png" id="7_55bnf"]
+[ext_resource type="Texture2D" uid="uid://btmtxndnlwgph" path="res://sprites/UI/kill_reticle.png" id="7_caty7"]
 [ext_resource type="Texture2D" uid="uid://d4c0uaslw06pp" path="res://sprites/players/Pirate_walk.png" id="8_2miqd"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="9_rixfe"]
+[ext_resource type="Texture2D" uid="uid://celbkc6iykedp" path="res://sprites/UI/reticle.png" id="10_sn2s0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2miqd"]
 atlas = ExtResource("7_55bnf")
@@ -91,6 +93,8 @@ script = ExtResource("1_2miqd")
 bullet_scene = ExtResource("2_sn2s0")
 sword_scene = ExtResource("3_caty7")
 starter_weapons = Array[ExtResource("4_4kt20")]([ExtResource("6_cef5h")])
+normal_reticle_texture = ExtResource("10_sn2s0")
+kill_reticle_texture = ExtResource("7_caty7")
 damage_cooldown = 0.1
 meteor_scene = ExtResource("6_2miqd")
 max_health = 6
@@ -117,3 +121,13 @@ position = Vector2(2, 2)
 [node name="WeaponHolder" type="Node2D" parent="WeaponPivot"]
 
 [node name="PlayerUI" parent="." instance=ExtResource("9_rixfe")]
+
+[node name="AimReticle" type="Sprite2D" parent="."]
+z_index = 101
+position = Vector2(3, 5)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("10_sn2s0")
+
+[node name="KillConfirmTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true

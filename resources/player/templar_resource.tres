@@ -1,47 +1,48 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://c1gj8b703hpw0"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=18 format=3 uid="uid://c1gj8b703hpw0"]
 
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_3xtb3"]
 [ext_resource type="Texture2D" uid="uid://1bcpmu1nsen4" path="res://sprites/players/Templar_icon.png" id="1_86lgr"]
 [ext_resource type="Texture2D" uid="uid://dc4wfbfwpt4mj" path="res://sprites/players/Templar_locked.png" id="2_ktsth"]
 [ext_resource type="PackedScene" uid="uid://dlrfg2xqoyy04" path="res://scenes/entities/players/templar.tscn" id="3_78agg"]
-[ext_resource type="Texture2D" uid="uid://cddjc4wd0xg4l" path="res://sprites/players/Templar_walk.png" id="4_78agg"]
 [ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="4_u4xgj"]
 [ext_resource type="Resource" uid="uid://l4b47dylyrj3" path="res://resources/pasive/blessed.tres" id="5_ixvt7"]
 [ext_resource type="Resource" uid="uid://qg3s06em83ny" path="res://resources/pasive/miracle.tres" id="6_clejx"]
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="6_ktsth"]
 [ext_resource type="Resource" uid="uid://70hvh6pqmt5d" path="res://resources/weapons/knight_sword.tres" id="7_78agg"]
 [ext_resource type="Resource" uid="uid://ssulovcb0xki" path="res://resources/pasive/giver_of_life.tres" id="7_x4nvt"]
+[ext_resource type="Texture2D" uid="uid://dpm40irmxfwyv" path="res://sprites/players/Templar_idle.png" id="8_6xeq1"]
+[ext_resource type="Texture2D" uid="uid://b27ufq6ryb2xl" path="res://sprites/presents/templar_present.png" id="12_6xeq1"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_u4xgj"]
-atlas = ExtResource("4_78agg")
-region = Rect2(0, 0, 16, 21)
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqsph"]
+atlas = ExtResource("8_6xeq1")
+region = Rect2(0, 0, 19, 22)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ixvt7"]
-atlas = ExtResource("4_78agg")
-region = Rect2(16, 0, 16, 21)
+[sub_resource type="AtlasTexture" id="AtlasTexture_cls06"]
+atlas = ExtResource("8_6xeq1")
+region = Rect2(19, 0, 19, 22)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_clejx"]
-atlas = ExtResource("4_78agg")
-region = Rect2(0, 21, 16, 21)
+[sub_resource type="AtlasTexture" id="AtlasTexture_oidbp"]
+atlas = ExtResource("8_6xeq1")
+region = Rect2(0, 22, 19, 22)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_x4nvt"]
-atlas = ExtResource("4_78agg")
-region = Rect2(16, 21, 16, 21)
+[sub_resource type="AtlasTexture" id="AtlasTexture_4w4a4"]
+atlas = ExtResource("8_6xeq1")
+region = Rect2(19, 22, 19, 22)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_kqsph"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_2n3jk"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_u4xgj")
+"texture": SubResource("AtlasTexture_kqsph")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ixvt7")
+"texture": SubResource("AtlasTexture_cls06")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_clejx")
+"texture": SubResource("AtlasTexture_oidbp")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_x4nvt")
+"texture": SubResource("AtlasTexture_4w4a4")
 }],
 "loop": true,
 "name": &"default",
@@ -54,15 +55,16 @@ character_id = "04"
 character_name = "Templario"
 character_type = 4
 rarity = 1
-description = "Este antiguo caballero hace frente a lo que se le ponga encima.
-Incapaz de retroceder y sentir miedo. Muy buen estratega de
-armas, lo que le da clara ventaja en el campo de batalla"
+description = "Un guerrero sagrado protegido por una voluntad inquebrantable. Destaca por su resistencia y capacidad para mantenerse en pie incluso durante los enfrentamientos más largos."
 icon = ExtResource("1_86lgr")
 locked_icon = ExtResource("2_ktsth")
-preview_frames = SubResource("SpriteFrames_kqsph")
+preview_frames = SubResource("SpriteFrames_2n3jk")
 preview_scale = Vector2(8, 8)
 player_scene = ExtResource("3_78agg")
 unlock_cost = 0
+unlock_art = ExtResource("12_6xeq1")
+unlock_art_scale = Vector2(1, 1)
+unlock_art_offset = Vector2(0, 0)
 possible_passives = Array[ExtResource("4_u4xgj")]([ExtResource("5_ixvt7"), ExtResource("6_clejx"), ExtResource("7_x4nvt")])
 starter_weapons = Array[ExtResource("6_ktsth")]([ExtResource("7_78agg")])
 starter_selected_weapon_index = 0

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://c8oa3ch6yos0t"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=18 format=3 uid="uid://c8oa3ch6yos0t"]
 
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_l2po2"]
 [ext_resource type="Texture2D" uid="uid://bsa3pn56eb3ev" path="res://sprites/players/dark_knight_icon.png" id="1_oo0dx"]
@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://b1k6scfrc3wm8" path="res://resources/pasive/blood_fury.tres" id="6_0bfsk"]
 [ext_resource type="Resource" uid="uid://dtdpjwakmyrbq" path="res://resources/weapons/eternal_grudge.tres" id="7_7fb6h"]
 [ext_resource type="Resource" uid="uid://tk0tdwwf6eyp" path="res://resources/pasive/power_absorption.tres" id="7_t57kj"]
+[ext_resource type="Texture2D" uid="uid://byigedgmj28kc" path="res://sprites/presents/dark_knight_present.png" id="12_0bfsk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0bfsk"]
 atlas = ExtResource("4_bsm6h")
@@ -54,13 +55,16 @@ character_id = "Drk"
 character_name = "Caballero Oscuro"
 character_type = 0
 rarity = 2
-description = ""
+description = "Un guerrero consumido por un poder prohibido. Convierte el peligro en fuerza y alcanza su máximo potencial cuando la batalla comienza a inclinarse en su contra."
 icon = ExtResource("1_oo0dx")
 locked_icon = ExtResource("2_c01at")
 preview_frames = SubResource("SpriteFrames_8o2ol")
 preview_scale = Vector2(8, 8)
 player_scene = ExtResource("3_v8jug")
 unlock_cost = 0
+unlock_art = ExtResource("12_0bfsk")
+unlock_art_scale = Vector2(1, 1)
+unlock_art_offset = Vector2(0, 0)
 possible_passives = Array[ExtResource("4_c01at")]([ExtResource("5_7fb6h"), ExtResource("6_0bfsk"), ExtResource("7_t57kj")])
 starter_weapons = Array[ExtResource("2_k5cjt")]([ExtResource("7_7fb6h")])
 starter_selected_weapon_index = 0

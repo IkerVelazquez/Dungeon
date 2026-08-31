@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://cip2o80hnoh3p"]
+[gd_scene load_steps=22 format=4 uid="uid://cip2o80hnoh3p"]
 
 [ext_resource type="Script" uid="uid://bhwv4uvlnr6hd" path="res://scripts/resources/potions/room.gd" id="1_nhq2a"]
 [ext_resource type="Texture2D" uid="uid://di6ntcdjy570n" path="res://sprites/Blue_tiles.png" id="1_vscf6"]
@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://cesfw4c6udp0n" path="res://sprites/barrier_up_vertical.png" id="5_7mf7v"]
 [ext_resource type="Texture2D" uid="uid://c1h2gty0cd6cw" path="res://sprites/barrier_down_horizontal.png" id="5_his11"]
 [ext_resource type="Script" uid="uid://wc64q0180so1" path="res://scripts/resources/enemy_spawn_data.gd" id="5_qvcto"]
-[ext_resource type="Resource" uid="uid://jv4u0hc24fw" path="res://resources/enemies/ogre_resource.tres" id="6_7mf7v"]
 [ext_resource type="Texture2D" uid="uid://bc2yhqw2yeuo4" path="res://sprites/barrier_down_vertical.png" id="7_7gwux"]
 [ext_resource type="Resource" uid="uid://bftnnj6w03fok" path="res://resources/enemies/skeleton_resource.tres" id="7_vmb2e"]
 [ext_resource type="Resource" uid="uid://dtoxcytdhul7x" path="res://resources/enemies/wizard_skeleton_resource.tres" id="12_adtfq"]
@@ -415,7 +414,7 @@ script = ExtResource("4_wgbdj")
 spawn_radius = 1.0
 spawn_points = [NodePath("Marker2D"), NodePath("Marker2D2"), NodePath("Marker2D3"), NodePath("Marker2D4"), NodePath("Marker2D5")]
 min_one_enemy_per_spawn_point = true
-enemies = Array[ExtResource("5_qvcto")]([ExtResource("6_7mf7v"), ExtResource("7_vmb2e"), ExtResource("12_adtfq")])
+enemies = Array[ExtResource("5_qvcto")]([ExtResource("7_vmb2e"), ExtResource("12_adtfq")])
 
 [node name="Marker2D" type="Marker2D" parent="spawn"]
 position = Vector2(-113, -125)

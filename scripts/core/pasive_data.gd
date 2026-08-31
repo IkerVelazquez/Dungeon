@@ -13,7 +13,8 @@ enum PassiveType {
 	SCALING_HEALTH_ON_KILL,
 	BLOOD_FURY,
 	MIRACLE,
-	BLOOD_THIRST
+	BLOOD_THIRST,
+	ADRENALINE
 }
 
 @export var passive_name := ""

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://cnk8la7mt4qr8"]
+[gd_scene load_steps=22 format=3 uid="uid://cnk8la7mt4qr8"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_yhfwu"]
 [ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_xghdm"]
@@ -6,9 +6,11 @@
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_cfv6d"]
 [ext_resource type="Resource" uid="uid://70hvh6pqmt5d" path="res://resources/weapons/knight_sword.tres" id="5_2tdcs"]
 [ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_xiqk8"]
+[ext_resource type="Texture2D" uid="uid://btmtxndnlwgph" path="res://sprites/UI/kill_reticle.png" id="7_1nt7l"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="7_13v74"]
 [ext_resource type="Texture2D" uid="uid://brc8qbv8nqs5q" path="res://sprites/players/Knight_idle.png" id="9_13v74"]
 [ext_resource type="Texture2D" uid="uid://8rnoclg0s1ju" path="res://sprites/players/Knight_walk.png" id="10_4rx7k"]
+[ext_resource type="Texture2D" uid="uid://celbkc6iykedp" path="res://sprites/UI/reticle.png" id="10_vtlcd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4rx7k"]
 atlas = ExtResource("9_13v74")
@@ -91,6 +93,8 @@ script = ExtResource("1_yhfwu")
 bullet_scene = ExtResource("2_xghdm")
 sword_scene = ExtResource("3_xghdm")
 starter_weapons = Array[ExtResource("4_cfv6d")]([ExtResource("5_2tdcs")])
+normal_reticle_texture = ExtResource("10_vtlcd")
+kill_reticle_texture = ExtResource("7_1nt7l")
 damage_cooldown = 0.1
 meteor_scene = ExtResource("6_xiqk8")
 max_health = 6
@@ -118,3 +122,13 @@ position = Vector2(2, 2)
 [node name="WeaponHolder" type="Node2D" parent="WeaponPivot"]
 
 [node name="PlayerUI" parent="." instance=ExtResource("7_13v74")]
+
+[node name="AimReticle" type="Sprite2D" parent="."]
+z_index = 101
+position = Vector2(3, 6)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("10_vtlcd")
+
+[node name="KillConfirmTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true

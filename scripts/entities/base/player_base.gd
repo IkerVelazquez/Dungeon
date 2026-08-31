@@ -1,6 +1,12 @@
 extends "res://scripts/entities/base/entity_base.gd"
 class_name PlayerBase
 
+enum AimMode {
+	MOUSE,
+	CONTROLLER
+}
+
+
 @export var max_health_points := 8
 @export var current_health_points := 8
 
@@ -11,6 +17,9 @@ class_name PlayerBase
 @export var damage_cooldown := 1.5
 
 @export var meteor_scene: PackedScene
+
+var aim_mode: AimMode = AimMode.MOUSE
+var controller_aim_direction := Vector2.RIGHT
 
 var can_take_damage := true
 var is_rolling: bool = false
@@ -42,6 +51,13 @@ var character_modified_max_health := 8
 var aim_direction: Vector2 = Vector2.RIGHT
 var using_gamepad_aim := false
 
+var adrenaline_active := false
+var adrenaline_duration := 3.0
+var adrenaline_speed_bonus := 0.15
+var adrenaline_melee_damage_bonus := 0.10
+
+var adrenaline_activation_id := 0
+
 @export var aim_deadzone := 0.25
 
 signal player_stats_changed(
@@ -53,6 +69,7 @@ signal player_stats_changed(
 
 signal player_died()
 signal died_
+signal kill_confirmed
 
 
 func _ready() -> void:
@@ -95,7 +112,16 @@ func update_aim_direction() -> void:
 			aim_direction = mouse_direction.normalized()
 			
 func get_aim_direction() -> Vector2:
-	return aim_direction
+	if aim_mode == AimMode.CONTROLLER:
+		return controller_aim_direction
+
+	var mouse_position := get_global_mouse_position()
+	var direction := mouse_position - global_position
+
+	if direction.length() <= 0.01:
+		return Vector2.RIGHT
+
+	return direction.normalized()
 
 func take_damage(amount: int, damage_type: DamageType.Type = DamageType.Type.MELEE) -> void:
 	if amount <= 0:
@@ -128,6 +154,8 @@ func take_damage(amount: int, damage_type: DamageType.Type = DamageType.Type.MEL
 	if remaining_damage > 0:
 		current_health_points -= remaining_damage
 		current_health_points = maxi(current_health_points, 0)
+		
+	activate_adrenaline()
 
 	emit_stats_changed()
 
@@ -293,6 +321,8 @@ func on_enemy_killed() -> void:
 			if passive_kill_count >= 5:
 				passive_kill_count = 0
 				activate_blood_thirst()
+				
+	kill_confirmed.emit()
 
 func activate_blood_thirst() -> void:
 	if current_health_points < max_health_points:
@@ -437,3 +467,63 @@ func on_round_completed() -> void:
 		recover_shield(1)
 	elif current_health_points < max_health_points:
 		heal(1)
+
+func activate_adrenaline() -> void:
+	if active_passive == null:
+		return
+
+	if active_passive.type != PassiveData.PassiveType.ADRENALINE:
+		return
+
+	adrenaline_active = true
+	adrenaline_activation_id += 1
+
+	var current_activation: int = adrenaline_activation_id
+
+	update_adrenaline_speed()
+
+	await get_tree().create_timer(adrenaline_duration).timeout
+
+	if current_activation != adrenaline_activation_id:
+		return
+
+	adrenaline_active = false
+	update_adrenaline_speed()
+	
+func update_adrenaline_speed() -> void:
+	var multiplier := 1.0
+
+	multiplier -= passive_slow_percent / 100.0
+
+	if adrenaline_active:
+		multiplier += adrenaline_speed_bonus
+
+	speed = max(
+		10.0,
+		character_modified_speed * multiplier
+	)
+	
+func get_adrenaline_melee_multiplier() -> float:
+	if adrenaline_active:
+		return 1.0 + adrenaline_melee_damage_bonus
+
+	return 1.0
+
+func get_final_melee_damage(base_damage: int) -> int:
+	var final_damage := float(base_damage)
+
+	final_damage *= melee_damage_multiplier
+	final_damage *= get_total_damage_bonus()
+
+	if adrenaline_active:
+		final_damage *= 1.0 + adrenaline_melee_damage_bonus
+
+	return int(round(final_damage))
+
+func get_final_ranged_damage(base_damage: int) -> int:
+	var final_damage := float(base_damage)
+
+	final_damage *= ranged_damage_multiplier
+	final_damage *= get_total_damage_bonus()
+
+	return int(round(final_damage))

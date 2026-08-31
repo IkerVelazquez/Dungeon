@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://de3d5ydn13de6"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=18 format=3 uid="uid://de3d5ydn13de6"]
 
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_660ug"]
 [ext_resource type="Texture2D" uid="uid://ba2vm0wx3lhyy" path="res://sprites/players/necromancer_icon.png" id="1_g4qs0"]
@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://cd0errs86wbwl" path="res://resources/pasive/starry_night.tres" id="6_t31fk"]
 [ext_resource type="Resource" uid="uid://cyfv1mfrca2nb" path="res://resources/pasive/toxin.tres" id="7_gaeuq"]
 [ext_resource type="Resource" uid="uid://dlq26gp2cxk8k" path="res://resources/weapons/harvester.tres" id="7_t31fk"]
+[ext_resource type="Texture2D" uid="uid://c2hv5lq5qdmxl" path="res://sprites/presents/necromancer_present.png" id="12_gaeuq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6po6n"]
 atlas = ExtResource("4_6bdma")
@@ -54,13 +55,16 @@ character_id = "Nec"
 character_name = "Nigromante"
 character_type = 2
 rarity = 2
-description = ""
+description = "Un maestro de las artes prohibidas que transforma la muerte en una herramienta. Frágil por naturaleza, pero extremadamente peligroso cuando consigue controlar el ritmo de la batalla."
 icon = ExtResource("1_g4qs0")
 locked_icon = ExtResource("2_pbo5p")
 preview_frames = SubResource("SpriteFrames_72u20")
 preview_scale = Vector2(8, 8)
 player_scene = ExtResource("1_mcoyy")
 unlock_cost = 0
+unlock_art = ExtResource("12_gaeuq")
+unlock_art_scale = Vector2(1, 1)
+unlock_art_offset = Vector2(0, 0)
 possible_passives = Array[ExtResource("4_pbo5p")]([ExtResource("6_t31fk"), ExtResource("6_6po6n"), ExtResource("7_gaeuq")])
 starter_weapons = Array[ExtResource("2_mcoyy")]([ExtResource("7_t31fk")])
 starter_selected_weapon_index = 0

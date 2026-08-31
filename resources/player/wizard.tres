@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://duuu6ihmjxiek"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=18 format=3 uid="uid://duuu6ihmjxiek"]
 
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_kf00d"]
 [ext_resource type="Texture2D" uid="uid://bcabj064hsgrv" path="res://sprites/players/Wizard_icon.png" id="1_wq83g"]
@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://cyfv1mfrca2nb" path="res://resources/pasive/toxin.tres" id="6_fsjh0"]
 [ext_resource type="Resource" uid="uid://bcio83cyj5puh" path="res://resources/weapons/fire_wand.tres" id="7_47yxg"]
 [ext_resource type="Resource" uid="uid://djggnbb3qivbc" path="res://resources/pasive/pierce.tres" id="7_ojvii"]
+[ext_resource type="Texture2D" uid="uid://x405dqnjhl5y" path="res://sprites/presents/wizard_present.png" id="12_fsjh0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1eqlo"]
 atlas = ExtResource("4_sn1gn")
@@ -54,13 +55,16 @@ character_id = "Wiz"
 character_name = "Mago"
 character_type = 2
 rarity = 1
-description = ""
+description = "Un estudioso de las artes arcanas capaz de desatar un enorme poder mágico. Su potencial ofensivo es excepcional, aunque depender de la magia lo convierte en un combatiente más vulnerable."
 icon = ExtResource("1_wq83g")
 locked_icon = ExtResource("2_47yxg")
 preview_frames = SubResource("SpriteFrames_nud26")
 preview_scale = Vector2(8, 8)
 player_scene = ExtResource("3_whaft")
 unlock_cost = 0
+unlock_art = ExtResource("12_fsjh0")
+unlock_art_scale = Vector2(0.4, 0.4)
+unlock_art_offset = Vector2(0, -3)
 possible_passives = Array[ExtResource("4_whaft")]([ExtResource("6_ay6in"), ExtResource("6_fsjh0"), ExtResource("7_ojvii")])
 starter_weapons = Array[ExtResource("2_5h262")]([ExtResource("7_47yxg")])
 starter_selected_weapon_index = 0

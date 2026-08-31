@@ -5,6 +5,8 @@ extends Control
 @export var fly_duration := 0.55
 @export var coin_collect_sound: AudioStream
 
+@export var weapon_icon_size := Vector2(32, 32)
+
 @onready var coin_counter: Control = $CoinCounter
 @onready var coin_icon: TextureRect = $CoinCounter/CoinIcon
 @onready var coin_label: Label = $CoinCounter/CoinLabel
@@ -58,15 +60,21 @@ func _ready() -> void:
 		passive_icon.visible = false
 
 
-func _on_player_weapons_changed(weapons: Array[WeaponData], selected_index: int) -> void:
+func _on_player_weapons_changed(
+	weapons: Array[WeaponData],
+	selected_index: int
+) -> void:
+
 	icon_1.texture = null
 	icon_2.texture = null
 
 	if weapons.size() > 0 and weapons[0]:
 		icon_1.texture = weapons[0].icon
+		fit_weapon_icon(icon_1)
 
 	if weapons.size() > 1 and weapons[1]:
 		icon_2.texture = weapons[1].icon
+		fit_weapon_icon(icon_2)
 
 	slot_1.modulate = Color.WHITE
 	slot_2.modulate = Color.WHITE
@@ -185,3 +193,16 @@ func animate_loot_label(label: Label) -> void:
 
 	if is_instance_valid(label):
 		label.queue_free()
+
+func fit_weapon_icon(icon: Sprite2D) -> void:
+	if icon.texture == null:
+		return
+
+	var texture_size := icon.texture.get_size()
+
+	var scale_factor: float = min(
+		weapon_icon_size.x / texture_size.x,
+		weapon_icon_size.y / texture_size.y
+	)
+
+	icon.scale = Vector2.ONE * scale_factor

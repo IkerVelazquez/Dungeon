@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://df5gp5kf6tpwy"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=18 format=3 uid="uid://df5gp5kf6tpwy"]
 
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_44482"]
 [ext_resource type="Texture2D" uid="uid://lp2jdhneamgm" path="res://sprites/players/Valkyrie_icon.png" id="1_kehtp"]
@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://tk0tdwwf6eyp" path="res://resources/pasive/power_absorption.tres" id="6_qg2il"]
 [ext_resource type="Resource" uid="uid://buomu0kdmrhcm" path="res://resources/pasive/immune.tres" id="7_e4khm"]
 [ext_resource type="Resource" uid="uid://cyrvn6s2ncfo8" path="res://resources/weapons/axe.tres" id="7_xoro7"]
+[ext_resource type="Texture2D" uid="uid://3dhkwcymnvpf" path="res://sprites/presents/valkyrie_present.png" id="12_e4khm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dta4h"]
 atlas = ExtResource("4_lqdat")
@@ -54,15 +55,16 @@ character_id = "02"
 character_name = "Valquiria"
 character_type = 3
 rarity = 0
-description = "Una guerrera fuerte y audaz en combate. Estratega por
-naturaleza, el mejor refuerzo para crear destrozos.
-Siempre se puede ser mas fuerte con una valquiria en tu equipo"
+description = "Una guerrera veloz que se lanza al corazón de la batalla sin temor. Su movilidad y agresividad le permiten atacar con precisión y retirarse antes de ser alcanzada."
 icon = ExtResource("1_kehtp")
 locked_icon = ExtResource("2_lqdat")
 preview_frames = SubResource("SpriteFrames_wiwhb")
 preview_scale = Vector2(8, 8)
 player_scene = ExtResource("3_dta4h")
 unlock_cost = 0
+unlock_art = ExtResource("12_e4khm")
+unlock_art_scale = Vector2(1, 1)
+unlock_art_offset = Vector2(0, 0)
 possible_passives = Array[ExtResource("4_mp1j6")]([ExtResource("5_5hqcn"), ExtResource("6_qg2il"), ExtResource("7_e4khm")])
 starter_weapons = Array[ExtResource("6_dta4h")]([ExtResource("7_xoro7")])
 starter_selected_weapon_index = 0

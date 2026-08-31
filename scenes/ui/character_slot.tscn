@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bed6bay3ba3hv"]
+[gd_scene load_steps=11 format=3 uid="uid://bed6bay3ba3hv"]
 
 [ext_resource type="Script" uid="uid://cs7nu15qorlft" path="res://scripts/ui/character_slot.gd" id="1_ygse4"]
 [ext_resource type="Texture2D" uid="uid://cdyram0bvqlxs" path="res://sprites/UI/common_frame.png" id="2_aosma"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cgorrptitmksk" path="res://sprites/UI/epic_frame.png" id="4_al1cp"]
 [ext_resource type="Texture2D" uid="uid://cd5bdocpdt2y4" path="res://sprites/UI/legendary_frame.png" id="5_pypp7"]
 [ext_resource type="Texture2D" uid="uid://dcybstcbxel6o" path="res://sprites/UI/unique_frame.png" id="6_aek0f"]
+[ext_resource type="AudioStream" uid="uid://dfcnu37qk0fqi" path="res://Sounds/Effects/select.mp3" id="7_ai45t"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aosma"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -27,6 +28,7 @@ epic_frame = ExtResource("4_al1cp")
 legendary_frame = ExtResource("5_pypp7")
 unique_frame = ExtResource("6_aek0f")
 slot_size = Vector2(30, 30)
+select_sound = ExtResource("7_ai45t")
 
 [node name="VisualRoot" type="Control" parent="."]
 anchors_preset = 0
@@ -68,3 +70,11 @@ offset_top = 20.0
 offset_right = 54.0
 offset_bottom = 43.0
 label_settings = SubResource("LabelSettings_xnx3y")
+
+[node name="FocusBorder" type="Panel" parent="VisualRoot"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 59.0
+offset_bottom = 54.0
+mouse_filter = 2

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://cy38o83q33g6o"]
+[gd_scene load_steps=22 format=3 uid="uid://cy38o83q33g6o"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_p3gjy"]
 [ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_cvaay"]
@@ -6,9 +6,11 @@
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_165tr"]
 [ext_resource type="Resource" uid="uid://cyrvn6s2ncfo8" path="res://resources/weapons/axe.tres" id="5_eiav5"]
 [ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_p3gjy"]
+[ext_resource type="Texture2D" uid="uid://btmtxndnlwgph" path="res://sprites/UI/kill_reticle.png" id="7_svehq"]
 [ext_resource type="Texture2D" uid="uid://3dedtlfeloq6" path="res://sprites/players/Valkyrie_idle.png" id="8_eiav5"]
 [ext_resource type="Texture2D" uid="uid://knb1wtsx2pk6" path="res://sprites/players/Valkyrie_walk.png" id="8_p3gjy"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="9_e7d87"]
+[ext_resource type="Texture2D" uid="uid://celbkc6iykedp" path="res://sprites/UI/reticle.png" id="10_cvaay"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eiav5"]
 atlas = ExtResource("8_eiav5")
@@ -91,20 +93,18 @@ script = ExtResource("1_p3gjy")
 bullet_scene = ExtResource("2_cvaay")
 sword_scene = ExtResource("3_svehq")
 starter_weapons = Array[ExtResource("4_165tr")]([ExtResource("5_eiav5")])
+normal_reticle_texture = ExtResource("10_cvaay")
+kill_reticle_texture = ExtResource("7_svehq")
 meteor_scene = ExtResource("6_p3gjy")
 max_health = 6
 current_health = 6
 speed = 90.0
 metadata/_edit_group_ = true
 
-[node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(4, 4)
-
-[node name="PlayerUI" parent="Camera2D" instance=ExtResource("9_e7d87")]
-
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_1invj")
 animation = &"walk"
+frame_progress = 0.044805
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(1, 2)
@@ -115,3 +115,15 @@ shape = SubResource("RectangleShape2D_p3gjy")
 [node name="WeaponHolder" type="Node2D" parent="WeaponPivot"]
 
 [node name="Muzzle" type="Marker2D" parent="."]
+
+[node name="AimReticle" type="Sprite2D" parent="."]
+z_index = 101
+position = Vector2(3, 4)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("10_cvaay")
+
+[node name="KillConfirmTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[node name="PlayerUI" parent="." instance=ExtResource("9_e7d87")]

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=16 format=3 uid="uid://c3crodg7jy62j"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://c3crodg7jy62j"]
 
 [ext_resource type="Texture2D" uid="uid://c3qfeoe0vh6qs" path="res://sprites/players/Barbarian_icon.png" id="1_rmoj8"]
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="1_xye2e"]
@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://dqpewvbv8v1sl" path="res://resources/pasive/blood_thrist.tres" id="6_kd2uc"]
 [ext_resource type="Resource" uid="uid://b1k6scfrc3wm8" path="res://resources/pasive/blood_fury.tres" id="6_msy5a"]
 [ext_resource type="Resource" uid="uid://d0h4v5hdf5f8x" path="res://resources/pasive/blod_debt.tres" id="7_4k0vk"]
+[ext_resource type="Texture2D" uid="uid://bombc6rilh6bu" path="res://sprites/presents/barbarian_present.png" id="11_4k0vk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_msy5a"]
 atlas = ExtResource("4_s8skl")
@@ -53,15 +54,16 @@ character_id = "03"
 character_name = "Barbaro"
 character_type = 0
 rarity = 0
-description = "Este fornido compañero disfruta de pelear a puño
-limpio. Dale un arma y destrozará todo a su paso. Es
-resistente y furioso"
+description = "Un combatiente salvaje que prefiere la fuerza bruta antes que la defensa. Cuanto más feroz se vuelve el combate, más difícil resulta detener su ofensiva."
 icon = ExtResource("1_rmoj8")
 locked_icon = ExtResource("2_c44ou")
 preview_frames = SubResource("SpriteFrames_sjga1")
 preview_scale = Vector2(8, 8)
 player_scene = ExtResource("3_6gy68")
 unlock_cost = 0
+unlock_art = ExtResource("11_4k0vk")
+unlock_art_scale = Vector2(1, 1)
+unlock_art_offset = Vector2(0, 0)
 possible_passives = Array[ExtResource("4_msy5a")]([ExtResource("6_msy5a"), ExtResource("6_kd2uc"), ExtResource("7_4k0vk")])
 starter_weapons = Array[ExtResource("6_c44ou")]([])
 starter_selected_weapon_index = 0

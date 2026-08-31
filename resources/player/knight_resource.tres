@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3 uid="uid://t38kvj6ax2pr"]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=18 format=3 uid="uid://t38kvj6ax2pr"]
 
 [ext_resource type="Texture2D" uid="uid://b86jknnlrw88u" path="res://sprites/players/Knight_icon.png" id="1_xnyfk"]
 [ext_resource type="Texture2D" uid="uid://b78lgiuk8582l" path="res://sprites/players/Knight_locked.png" id="2_5wnu5"]
@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://l4b47dylyrj3" path="res://resources/pasive/blessed.tres" id="6_f5fv5"]
 [ext_resource type="Resource" uid="uid://ssulovcb0xki" path="res://resources/pasive/giver_of_life.tres" id="7_j70sc"]
 [ext_resource type="Resource" uid="uid://70hvh6pqmt5d" path="res://resources/weapons/knight_sword.tres" id="7_rnqvp"]
+[ext_resource type="Texture2D" uid="uid://dhse0k7xi7m34" path="res://sprites/presents/knight_present.png" id="12_f5fv5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iulyi"]
 atlas = ExtResource("4_rnqvp")
@@ -54,15 +55,16 @@ character_id = "01"
 character_name = "Caballero"
 character_type = 0
 rarity = 0
-description = "Este noble caballero capaz de derrotar a cualquier enemigo que se le atraviese 
-te acompañará en tu travesía. Es bueno en todo aunque con un poco de práctica
-podrá mejorar sus reflejos."
+description = "Un guerrero disciplinado y confiable, preparado para enfrentar cualquier amenaza. Su equilibrio entre resistencia y combate lo convierte en una elección versátil para cualquier mazmorra."
 icon = ExtResource("1_xnyfk")
 locked_icon = ExtResource("2_5wnu5")
 preview_frames = SubResource("SpriteFrames_lapyo")
 preview_scale = Vector2(8, 8)
 player_scene = ExtResource("3_50yrm")
 unlock_cost = 0
+unlock_art = ExtResource("12_f5fv5")
+unlock_art_scale = Vector2(1, 1)
+unlock_art_offset = Vector2(0, 0)
 possible_passives = Array[ExtResource("4_8ioj2")]([ExtResource("5_4h6o2"), ExtResource("6_f5fv5"), ExtResource("7_j70sc")])
 starter_weapons = Array[ExtResource("6_50yrm")]([ExtResource("7_rnqvp")])
 starter_selected_weapon_index = 0

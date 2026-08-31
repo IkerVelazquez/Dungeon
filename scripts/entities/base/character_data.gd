@@ -23,6 +23,11 @@ enum CharacterType {
 @export var player_scene: PackedScene
 @export var unlock_cost := 0
 
+@export_group("Presentation")
+@export var unlock_art: Texture2D
+@export var unlock_art_scale := Vector2.ONE
+@export var unlock_art_offset := Vector2.ZERO
+
 @export_group("Passives")
 @export var possible_passives: Array[PassiveData] = []
 

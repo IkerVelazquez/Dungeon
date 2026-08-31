@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://pkmvbcqg7l6x"]
+[gd_scene load_steps=11 format=3 uid="uid://pkmvbcqg7l6x"]
 
 [ext_resource type="Script" uid="uid://uo4ux5pyhbbv" path="res://scripts/systems/weapon_pickup.gd" id="1_5c7bl"]
 [ext_resource type="Texture2D" uid="uid://de0tor41sxl1c" path="res://sprites/effects/light.png" id="2_easvb"]
+[ext_resource type="Texture2D" uid="uid://dfkvce8wlfeqy" path="res://sprites/armament/Pirate_sword.png" id="2_gyspj"]
 [ext_resource type="FontFile" uid="uid://db35ttterqnpj" path="res://resources/pixel_art_font.ttf" id="3_114ew"]
 
 [sub_resource type="Animation" id="Animation_gyspj"]
@@ -62,6 +63,7 @@ collision_mask = 2
 script = ExtResource("1_5c7bl")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_gyspj")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
 root_node = NodePath("../..")
@@ -74,11 +76,12 @@ autoplay = "floating"
 position = Vector2(-0.333334, -3.33333)
 shape = SubResource("CircleShape2D_easvb")
 
-[node name="PointLight2D" type="PointLight2D" parent="."]
+[node name="Glow" type="PointLight2D" parent="."]
+light_mask = 2
 position = Vector2(0, -3.5785)
 energy = 0.5
 texture = ExtResource("2_easvb")
-texture_scale = 0.03
+texture_scale = 0.1
 
 [node name="PromptLabel" type="Label" parent="."]
 offset_left = -56.6667

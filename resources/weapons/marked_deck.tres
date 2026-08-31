@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=5 format=3 uid="uid://du5skng5fjlbu"]
+
+[ext_resource type="Texture2D" uid="uid://cnb5jllca5rv8" path="res://sprites/UI/JOKER.png" id="1_emhnd"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="1_trutx"]
+[ext_resource type="PackedScene" uid="uid://pkmvbcqg7l6x" path="res://scenes/entities/props/WeaponPickup.tscn" id="2_6eyj0"]
+[ext_resource type="PackedScene" uid="uid://dxp1vup5l6jwv" path="res://scenes/entities/armament/marked_deck.tscn" id="4_mau86"]
+
+[resource]
+script = ExtResource("1_trutx")
+weapon_name = "Mazo Marcado"
+kind = 0
+icon = ExtResource("1_emhnd")
+weapon_scene = ExtResource("4_mau86")
+pickup_scene = ExtResource("2_6eyj0")
+weapon_distance = 28.0
+weapon_rotation_offset = 0.0
+rarity = 3
+metadata/_custom_type_script = "uid://djhmcwvlwbh1a"

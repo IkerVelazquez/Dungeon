@@ -108,6 +108,7 @@ func die() -> void:
 
 	is_dead = true
 	velocity = Vector2.ZERO
+	$Animations.visible = false
 
 	died.emit()
 	GameManager.enemy_died()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://7dvh27n7ni2p"]
+[gd_scene load_steps=22 format=3 uid="uid://7dvh27n7ni2p"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_npgna"]
 [ext_resource type="PackedScene" uid="uid://bl6nm0fnv08ia" path="res://scenes/entities/armament/player_energy_ball.tscn" id="2_r1m6l"]
@@ -7,8 +7,10 @@
 [ext_resource type="Resource" uid="uid://dlq26gp2cxk8k" path="res://resources/weapons/harvester.tres" id="5_r1m6l"]
 [ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_1e5kd"]
 [ext_resource type="Texture2D" uid="uid://cqva8i3h2kewe" path="res://sprites/players/necromancer_idle.png" id="6_7m7pk"]
+[ext_resource type="Texture2D" uid="uid://btmtxndnlwgph" path="res://sprites/UI/kill_reticle.png" id="7_dpl3f"]
 [ext_resource type="Texture2D" uid="uid://ci8eljxjpbofe" path="res://sprites/players/necromancer_walk.png" id="7_r1m6l"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="7_r8oao"]
+[ext_resource type="Texture2D" uid="uid://celbkc6iykedp" path="res://sprites/UI/reticle.png" id="10_rs2ox"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ikdk5"]
 atlas = ExtResource("6_7m7pk")
@@ -91,6 +93,8 @@ script = ExtResource("1_npgna")
 bullet_scene = ExtResource("2_r1m6l")
 sword_scene = ExtResource("3_1e5kd")
 starter_weapons = Array[ExtResource("4_rs2ox")]([ExtResource("5_r1m6l")])
+normal_reticle_texture = ExtResource("10_rs2ox")
+kill_reticle_texture = ExtResource("7_dpl3f")
 damage_cooldown = 0.1
 meteor_scene = ExtResource("6_1e5kd")
 max_health = 8
@@ -119,3 +123,13 @@ position = Vector2(2, 2)
 [node name="WeaponHolder" type="Node2D" parent="WeaponPivot"]
 
 [node name="PlayerUI" parent="." instance=ExtResource("7_r8oao")]
+
+[node name="AimReticle" type="Sprite2D" parent="."]
+z_index = 101
+position = Vector2(2, 3)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("10_rs2ox")
+
+[node name="KillConfirmTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true

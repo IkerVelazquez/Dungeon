@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PassiveData" load_steps=3 format=3 uid="uid://cdf4nfg4adh0x"]
+
+[ext_resource type="Texture2D" uid="uid://2diqoinijauh" path="res://sprites/UI/icono_adrenalina.png" id="1_67knd"]
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="1_ig6ct"]
+
+[resource]
+script = ExtResource("1_ig6ct")
+passive_name = "Adrenalina"
+description = "Al recibir daño, obtienes +15% de velocidad y +10% de daño melee durante 3 segundos. Recibir otro golpe reinicia el efecto."
+icon = ExtResource("1_67knd")
+type = 12
+metadata/_custom_type_script = "uid://6nlik5qillwl"

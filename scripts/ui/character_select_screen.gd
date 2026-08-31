@@ -3,6 +3,8 @@ extends Control
 @export var characters: Array[CharacterData] = []
 @export var character_slot_scene: PackedScene
 
+@export var character_unlock_popup_scene: PackedScene
+
 @onready var character_grid: GridContainer = $CharacterGrid
 @onready var name_label: Label = $DetailsPanel/NameLabel
 @onready var type_label: Label = $DetailsPanel/TypeLabel
@@ -18,7 +20,6 @@ extends Control
 @onready var passive_container: HBoxContainer = $DetailsPanel/PassiveContainer
 
 
-
 var selected_character: CharacterData = null
 var focused_character: CharacterData = null
 
@@ -26,11 +27,16 @@ var character_slots: Array = []
 var selected_passive: PassiveData = null
 
 var passive_buttons: Dictionary = {}
+var hovered_passive: PassiveData = null
+
+var focused_passive: PassiveData = null
 
 func _ready() -> void:
 	bonuses_label.bbcode_enabled = true
 
 	build_grid()
+	configure_focus_navigation()
+	set_initial_focus()
 
 	unlock_button.pressed.connect(_on_unlock_pressed)
 	start_button.pressed.connect(_on_start_pressed)
@@ -61,6 +67,13 @@ func build_grid() -> void:
 		character_slots.append(slot)
 		
 	call_deferred("configure_focus_navigation")
+	
+func set_initial_focus() -> void:
+	if character_slots.is_empty():
+		return
+
+	var first_slot: Control = character_slots[0]
+	first_slot.call_deferred("grab_focus")
 	
 func get_passive_button_list() -> Array[TextureButton]:
 	var buttons: Array[TextureButton] = []
@@ -160,9 +173,6 @@ func confirm_character(character_data: CharacterData) -> void:
 		unlock_button.text = "Unlock " + str(character_data.unlock_cost)
 
 	show_passives(character_data)
-
-	if not character_data.possible_passives.is_empty():
-		select_passive(character_data.possible_passives[0])
 	
 func preview_character(character_data: CharacterData) -> void:
 	if character_data == null:
@@ -200,35 +210,35 @@ func preview_character(character_data: CharacterData) -> void:
 	#unlock_button.focus_neighbor_bottom = start_button.get_path()
 	#start_button.focus_neighbor_top = unlock_button.get_path()
 	
-func select_character(character_data: CharacterData) -> void:
-	selected_character = character_data
-
-	update_selected_slot(character_data)
-
-	name_label.text = character_data.character_name
-	type_label.text = get_character_type_name(character_data.character_type)
-	description_label.text = character_data.description
-	bonuses_label.parse_bbcode(get_bonus_text(character_data))
-
-	if character_data.preview_frames:
-		preview.sprite_frames = character_data.preview_frames
-		preview.scale = character_data.preview_scale
-		preview.play("default")
-
-	var unlocked := GameManager.is_character_unlocked(character_data)
-
-	unlock_button.visible = not unlocked
-	start_button.disabled = not unlocked
-	
-	show_passives(character_data)
-	if not character_data.possible_passives.is_empty():
-		selected_passive = character_data.possible_passives[0]
-		GameManager.select_passive(selected_passive)
-	
-	if not unlocked:
-		unlock_button.text = "Unlock " + str(character_data.unlock_cost)
-		
-	update_character_stats(character_data)
+#func select_character(character_data: CharacterData) -> void:
+	#selected_character = character_data
+#
+	#update_selected_slot(character_data)
+#
+	#name_label.text = character_data.character_name
+	#type_label.text = get_character_type_name(character_data.character_type)
+	#description_label.text = character_data.description
+	#bonuses_label.parse_bbcode(get_bonus_text(character_data))
+#
+	#if character_data.preview_frames:
+		#preview.sprite_frames = character_data.preview_frames
+		#preview.scale = character_data.preview_scale
+		#preview.play("default")
+#
+	#var unlocked := GameManager.is_character_unlocked(character_data)
+#
+	#unlock_button.visible = not unlocked
+	#start_button.disabled = not unlocked
+	#
+	#show_passives(character_data)
+	#if not character_data.possible_passives.is_empty():
+		#selected_passive = character_data.possible_passives[0]
+		#GameManager.select_passive(selected_passive)
+	#
+	#if not unlocked:
+		#unlock_button.text = "Unlock " + str(character_data.unlock_cost)
+		#
+	#update_character_stats(character_data)
 	
 func update_character_stats(data: CharacterData) -> void:
 	var health_multiplier: float = (
@@ -269,12 +279,42 @@ func _on_unlock_pressed() -> void:
 	if selected_character == null:
 		return
 
-	var unlocked := GameManager.unlock_character(selected_character)
+	var character_to_restore: CharacterData = selected_character
 
-	if unlocked:
-		build_grid()
-		preview_character(selected_character)
-		confirm_character(selected_character)
+	var unlocked := GameManager.unlock_character(character_to_restore)
+
+	if not unlocked:
+		return
+
+	show_character_unlock_popup(character_to_restore)
+	$UnlockSound.play()
+
+	build_grid()
+	preview_character(character_to_restore)
+	confirm_character(character_to_restore)
+
+	call_deferred(
+		"restore_character_focus",
+		character_to_restore
+	)
+	
+func show_character_unlock_popup(character: CharacterData) -> void:
+	if character_unlock_popup_scene == null:
+		return
+
+	var popup := character_unlock_popup_scene.instantiate()
+
+	add_child(popup)
+	popup.setup(character)
+	
+func restore_character_focus(character_data: CharacterData) -> void:
+	for slot in character_slots:
+		if slot.character_data == character_data:
+			slot.grab_focus()
+			return
+
+	if not character_slots.is_empty():
+		character_slots[0].grab_focus()
 
 
 func _on_start_pressed() -> void:
@@ -356,6 +396,7 @@ func format_percent(value: float) -> String:
 	return str(value)
 	
 func show_passives(character_data: CharacterData) -> void:
+	focused_passive = null
 	for child in passive_container.get_children():
 		child.queue_free()
 
@@ -385,6 +426,21 @@ func show_passives(character_data: CharacterData) -> void:
 		button.ignore_texture_size = true
 
 		frame_panel.add_child(button)
+		
+		button.focus_entered.connect(
+			func():
+				if InputManager.using_gamepad:
+					focused_passive = passive
+					update_passive_buttons()
+		)
+
+		button.focus_exited.connect(
+			func():
+				if focused_passive == passive:
+					focused_passive = null
+
+				update_passive_buttons()
+		)
 
 		# Nombre debajo
 		var name_label := Label.new()
@@ -406,13 +462,40 @@ func show_passives(character_data: CharacterData) -> void:
 			func():
 				select_passive(passive)
 		)
+		
+		button.mouse_entered.connect(
+			func():
+				_on_passive_hover(passive, true)
+		)
+
+		button.mouse_exited.connect(
+			func():
+				_on_passive_hover(passive, false)
+		)
+
+		button.focus_entered.connect(
+			func():
+				_on_passive_hover(passive, true)
+		)
+
+		button.focus_exited.connect(
+			func():
+				_on_passive_hover(passive, false)
+		)
 
 	if not character_data.possible_passives.is_empty():
 		select_passive(character_data.possible_passives[0])
 		
 	call_deferred("configure_focus_navigation")
 
-		
+func _on_passive_hover(passive: PassiveData, hovering: bool) -> void:
+	if hovering:
+		hovered_passive = passive
+	elif hovered_passive == passive:
+		hovered_passive = null
+
+	update_passive_buttons()
+	
 func select_passive(passive: PassiveData) -> void:
 	if passive == null:
 		return
@@ -438,6 +521,14 @@ func update_passive_buttons() -> void:
 				frame,
 				label
 			)
+
+		elif passive == focused_passive:
+			apply_focused_passive_style(
+				button,
+				frame,
+				label
+			)
+
 		else:
 			apply_normal_passive_style(
 				button,
@@ -445,6 +536,56 @@ func update_passive_buttons() -> void:
 				label
 			)
 			
+func apply_focused_passive_style(
+	button: TextureButton,
+	frame: PanelContainer,
+	label: Label
+) -> void:
+	var style := StyleBoxFlat.new()
+
+	style.bg_color = Color("#211916")
+	style.border_color = Color.WHITE
+	style.set_border_width_all(2)
+
+	style.corner_radius_top_left = 4
+	style.corner_radius_top_right = 4
+	style.corner_radius_bottom_left = 4
+	style.corner_radius_bottom_right = 4
+
+	frame.add_theme_stylebox_override(
+		"panel",
+		style
+	)
+
+	button.modulate = Color(1.08, 1.08, 1.08)
+	label.modulate = Color.WHITE
+			
+func apply_hover_passive_style(
+	button: TextureButton,
+	frame: PanelContainer,
+	label: Label
+) -> void:
+	var style := StyleBoxFlat.new()
+
+	style.bg_color = Color("#261D19")
+	style.border_color = Color("#F3E4C5")
+
+	style.set_border_width_all(2)
+
+	style.corner_radius_top_left = 4
+	style.corner_radius_top_right = 4
+	style.corner_radius_bottom_left = 4
+	style.corner_radius_bottom_right = 4
+
+	frame.add_theme_stylebox_override(
+		"panel",
+		style
+	)
+
+	button.modulate = Color(1.08, 1.08, 1.08)
+	label.modulate = Color("#F3E4C5")
+	
+	
 func apply_selected_passive_style(
 	button: TextureButton,
 	frame: PanelContainer,
@@ -494,3 +635,5 @@ func apply_normal_passive_style(
 
 	button.modulate = Color.WHITE
 	label.modulate = Color("#D8C8B7")
+
+	

@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://4xpyvgutmdt3"]
+[gd_scene load_steps=28 format=3 uid="uid://4xpyvgutmdt3"]
 
 [ext_resource type="Script" uid="uid://bkuvgl854lmab" path="res://scripts/ui/character_select_screen.gd" id="1_3tfko"]
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="2_1mob5"]
@@ -19,6 +19,9 @@
 [ext_resource type="Texture2D" uid="uid://bduv0evw5ah3y" path="res://sprites/UI/dragon_margin.png" id="14_hwxaa"]
 [ext_resource type="Resource" uid="uid://3krgyrqj54x6" path="res://resources/player/berserker.tres" id="15_1rln5"]
 [ext_resource type="Texture2D" uid="uid://bm8u0de165mdk" path="res://sprites/UI/transparent_dragon_panel.png" id="16_v4nnl"]
+[ext_resource type="Resource" uid="uid://d1kdgfbw48or2" path="res://resources/player/gambler.tres" id="16_wp2tt"]
+[ext_resource type="PackedScene" uid="uid://b4qulpc8vr4wl" path="res://scenes/ui/character_unlock_popup_2d.tscn" id="17_3wq2v"]
+[ext_resource type="AudioStream" uid="uid://cf444qk8qpudt" path="res://Sounds/Effects/unlock.mp3" id="21_0y8v4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_v4nnl"]
 font = ExtResource("14_36isr")
@@ -55,8 +58,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3tfko")
-characters = Array[ExtResource("2_1mob5")]([ExtResource("3_hwxaa"), ExtResource("4_36isr"), ExtResource("5_v4nnl"), ExtResource("6_7tsxr"), ExtResource("7_avkpe"), ExtResource("8_1rln5"), ExtResource("9_3wq2v"), ExtResource("10_0y8v4"), ExtResource("11_wp2tt"), ExtResource("12_7tsxr"), ExtResource("12_aa7pc"), ExtResource("14_avkpe"), ExtResource("15_1rln5")])
+characters = Array[ExtResource("2_1mob5")]([ExtResource("3_hwxaa"), ExtResource("4_36isr"), ExtResource("5_v4nnl"), ExtResource("6_7tsxr"), ExtResource("7_avkpe"), ExtResource("8_1rln5"), ExtResource("9_3wq2v"), ExtResource("10_0y8v4"), ExtResource("11_wp2tt"), ExtResource("12_7tsxr"), ExtResource("12_aa7pc"), ExtResource("14_avkpe"), ExtResource("15_1rln5"), ExtResource("16_wp2tt")])
 character_slot_scene = ExtResource("13_dkydb")
+character_unlock_popup_scene = ExtResource("17_3wq2v")
 
 [node name="CharacterGrid" type="GridContainer" parent="."]
 layout_mode = 0
@@ -210,3 +214,7 @@ offset_bottom = 1050.0
 mouse_filter = 2
 theme = SubResource("Theme_3wq2v")
 color = Color(0.172549, 0.12549, 0.109804, 1)
+
+[node name="UnlockSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("21_0y8v4")
+volume_db = -2.0

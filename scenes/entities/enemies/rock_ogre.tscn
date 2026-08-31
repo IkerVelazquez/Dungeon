@@ -1,7 +1,7 @@
 [gd_scene load_steps=56 format=3 uid="uid://3ho7d36r6ew8"]
 
 [ext_resource type="Script" uid="uid://d4mp41rn3bkx8" path="res://scripts/entities/enemies/distance_enemy.gd" id="1_s0bp4"]
-[ext_resource type="PackedScene" uid="uid://o3yf8xp2sxoo" path="res://scenes/entities/armament/enemy_bow.tscn" id="2_mt16v"]
+[ext_resource type="PackedScene" uid="uid://bp3oexf5ee5ug" path="res://scenes/entities/armament/enemy_bow.tscn" id="2_mt16v"]
 [ext_resource type="PackedScene" uid="uid://degx8ljne1ftd" path="res://scenes/entities/armament/enemy_rock_hand.tscn" id="2_y2523"]
 [ext_resource type="PackedScene" uid="uid://jyxl0gy5j0hc" path="res://scenes/entities/props/health_potion.tscn" id="3_y2523"]
 [ext_resource type="PackedScene" uid="uid://c3u48nrq4oggo" path="res://scenes/entities/props/shield_potion.tscn" id="4_dujcf"]
@@ -339,6 +339,8 @@ max_health = 20
 current_health = 20
 speed = 40.0
 damage = 1
+drop_health_potion_chance = 0.2
+drop_shield_potion_chance = 0.1
 health_potion_scene = ExtResource("3_y2523")
 shield_potion_scene = ExtResource("4_dujcf")
 hit_sound = ExtResource("5_6gbgn")

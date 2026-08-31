@@ -1,0 +1,132 @@
+[gd_scene load_steps=7 format=3 uid="uid://b4qulpc8vr4wl"]
+
+[ext_resource type="Script" uid="uid://deqvekfj1yu7u" path="res://scripts/systems/character_unlock_popup_2d.gd" id="1_botrd"]
+[ext_resource type="FontFile" uid="uid://db35ttterqnpj" path="res://resources/pixel_art_font.ttf" id="2_sis5p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sis5p"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.565019, 0.447296, 0.0035533, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_nqufy"]
+font = ExtResource("2_sis5p")
+font_size = 60
+
+[sub_resource type="LabelSettings" id="LabelSettings_sis5p"]
+font = ExtResource("2_sis5p")
+
+[sub_resource type="LabelSettings" id="LabelSettings_b8sg4"]
+font = ExtResource("2_sis5p")
+
+[node name="CharacterUnlockPopup" type="Control"]
+z_index = 1000
+layout_mode = 3
+anchors_preset = 0
+offset_left = 215.0
+offset_top = 178.0
+offset_right = 215.0
+offset_bottom = 178.0
+script = ExtResource("1_botrd")
+
+[node name="DimBackground" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Sweep" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 35.0
+offset_top = -77.0
+offset_right = 80.0
+offset_bottom = -52.0
+scale = Vector2(30, 30)
+mouse_filter = 2
+color = Color(0, 0, 0, 0.72549)
+
+[node name="SweepFrame" type="Panel" parent="Sweep"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 46.0
+offset_bottom = 26.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sis5p")
+
+[node name="CharacterArt" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="InfoContainer" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 408.0
+offset_top = 7.0
+offset_right = 448.0
+offset_bottom = 47.0
+
+[node name="UnlockLabel" type="Label" parent="InfoContainer"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="NameLabel" type="Label" parent="InfoContainer"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_nqufy")
+
+[node name="RarityLabel" type="Label" parent="InfoContainer"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 75.0
+offset_right = 46.0
+offset_bottom = 98.0
+label_settings = SubResource("LabelSettings_sis5p")
+
+[node name="DescriptionLabel" type="Label" parent="InfoContainer"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 151.0
+offset_right = 636.0
+offset_bottom = 433.0
+label_settings = SubResource("LabelSettings_b8sg4")
+autowrap_mode = 3
+
+[node name="StatsContainer" type="Control" parent="InfoContainer"]
+anchors_preset = 0
+offset_left = 106.0
+offset_top = 75.0
+offset_right = 146.0
+offset_bottom = 115.0
+
+[node name="HealthLabel" type="Label" parent="InfoContainer/StatsContainer"]
+layout_mode = 0
+offset_left = -25.0
+offset_top = -3.0
+offset_right = 15.0
+offset_bottom = 20.0
+
+[node name="ShieldLabel" type="Label" parent="InfoContainer/StatsContainer"]
+layout_mode = 0
+offset_left = 43.0
+offset_top = -3.0
+offset_right = 83.0
+offset_bottom = 20.0
+
+[node name="TypeLabel" type="Label" parent="InfoContainer/StatsContainer"]
+layout_mode = 0
+offset_left = 104.0
+offset_right = 144.0
+offset_bottom = 23.0
+
+[node name="ContinueLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1232.0
+offset_top = 605.0
+offset_right = 1327.0
+offset_bottom = 628.0
+text = "CONTINUAR"

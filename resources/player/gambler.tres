@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=15 format=3 uid="uid://d1kdgfbw48or2"]
+
+[ext_resource type="Script" uid="uid://6nlik5qillwl" path="res://scripts/core/pasive_data.gd" id="1_bc7xg"]
+[ext_resource type="Texture2D" uid="uid://bnwc8s7667tpq" path="res://sprites/players/gambler_icon.png" id="1_g3iqw"]
+[ext_resource type="Texture2D" uid="uid://es7w7sbmm4ae" path="res://sprites/players/gambler_locked.png" id="2_7u482"]
+[ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="2_y1qdy"]
+[ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="3_eqlih"]
+[ext_resource type="PackedScene" uid="uid://d1fwtsxspt7u2" path="res://scenes/entities/players/gambler.tscn" id="3_wqlal"]
+[ext_resource type="Texture2D" uid="uid://bergp5hshvwd2" path="res://sprites/players/gambler_idle.png" id="5_betpx"]
+[ext_resource type="Resource" uid="uid://ssulovcb0xki" path="res://resources/pasive/giver_of_life.tres" id="5_wqlal"]
+[ext_resource type="Resource" uid="uid://du5skng5fjlbu" path="res://resources/weapons/marked_deck.tres" id="9_betpx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vapmt"]
+atlas = ExtResource("5_betpx")
+region = Rect2(0, 0, 21, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gwxkj"]
+atlas = ExtResource("5_betpx")
+region = Rect2(21, 0, 21, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hp7xc"]
+atlas = ExtResource("5_betpx")
+region = Rect2(0, 24, 21, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jaykh"]
+atlas = ExtResource("5_betpx")
+region = Rect2(21, 24, 21, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xpjst"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vapmt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gwxkj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hp7xc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jaykh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[resource]
+script = ExtResource("2_y1qdy")
+character_id = "Gam"
+character_name = "Apostador"
+character_type = 1
+rarity = 4
+description = "Un tahúr que convirtió la suerte en un arma. Cada carta puede cambiar el curso de la partida... para bien o para mal."
+icon = ExtResource("1_g3iqw")
+locked_icon = ExtResource("2_7u482")
+preview_frames = SubResource("SpriteFrames_xpjst")
+preview_scale = Vector2(8.5, 8.5)
+player_scene = ExtResource("3_wqlal")
+unlock_cost = 0
+unlock_art_scale = Vector2(1, 1)
+unlock_art_offset = Vector2(0, 0)
+possible_passives = Array[ExtResource("1_bc7xg")]([ExtResource("5_wqlal")])
+starter_weapons = Array[ExtResource("3_eqlih")]([ExtResource("9_betpx")])
+starter_selected_weapon_index = 0
+base_health = 6
+base_shield = 3
+base_speed = 90.0
+health_bonus_percent = 0.0
+shield_bonus_percent = 0.0
+speed_bonus_percent = 0.0
+melee_damage_bonus_percent = 0.0
+ranged_damage_bonus_percent = 0.0
+magic_damage_bonus_percent = 0.0
+health_penalty_percent = 0.0
+shield_penalty_percent = 0.0
+speed_penalty_percent = 0.0
+melee_damage_penalty_percent = 0.0
+ranged_damage_penalty_percent = 0.0
+magic_damage_penalty_percent = 0.0
+melee_resistance_penalty_percent = 0.0
+projectile_resistance_penalty_percent = 0.0
+magic_resistance_penalty_percent = 0.0
+melee_resistance_percent = 0.0
+projectile_resistance_percent = 0.0
+magic_resistance_percent = 0.0
+metadata/_custom_type_script = "uid://blqqk4gbm5y0c"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://budmc0b160gyt"]
+[gd_scene load_steps=22 format=3 uid="uid://budmc0b160gyt"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_dj2bl"]
 [ext_resource type="PackedScene" uid="uid://gm6jhb64ks4b" path="res://scenes/entities/armament/player_laser.tscn" id="2_dj2bl"]
@@ -8,7 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://bk4xa3ggo5kye" path="res://sprites/players/cyborg_idle.png" id="6_1771u"]
 [ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_syrtl"]
 [ext_resource type="Texture2D" uid="uid://bgoriexg7an4x" path="res://sprites/players/cyborg_walk.png" id="7_2di5t"]
+[ext_resource type="Texture2D" uid="uid://btmtxndnlwgph" path="res://sprites/UI/kill_reticle.png" id="7_chtg3"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="8_rneny"]
+[ext_resource type="Texture2D" uid="uid://celbkc6iykedp" path="res://sprites/UI/reticle.png" id="10_n0esl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5ovn2"]
 atlas = ExtResource("6_1771u")
@@ -91,6 +93,8 @@ script = ExtResource("1_dj2bl")
 bullet_scene = ExtResource("2_dj2bl")
 sword_scene = ExtResource("3_nhdek")
 starter_weapons = Array[ExtResource("4_chtg3")]([ExtResource("5_syrtl")])
+normal_reticle_texture = ExtResource("10_n0esl")
+kill_reticle_texture = ExtResource("7_chtg3")
 damage_cooldown = 0.1
 meteor_scene = ExtResource("6_syrtl")
 max_health = 6
@@ -119,3 +123,13 @@ position = Vector2(2, 2)
 [node name="WeaponHolder" type="Node2D" parent="WeaponPivot"]
 
 [node name="PlayerUI" parent="." instance=ExtResource("8_rneny")]
+
+[node name="AimReticle" type="Sprite2D" parent="."]
+z_index = 101
+position = Vector2(3, 3)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("10_n0esl")
+
+[node name="KillConfirmTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true

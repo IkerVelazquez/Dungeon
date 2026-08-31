@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://de6ubv4r0mttd"]
+[gd_scene load_steps=22 format=3 uid="uid://de6ubv4r0mttd"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_tnfsg"]
 [ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_fcgs7"]
@@ -6,9 +6,11 @@
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_bch6v"]
 [ext_resource type="Resource" uid="uid://0l4b1tduhipa" path="res://resources/weapons/maze.tres" id="5_tnfsg"]
 [ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_fcgs7"]
+[ext_resource type="Texture2D" uid="uid://btmtxndnlwgph" path="res://sprites/UI/kill_reticle.png" id="7_bch6v"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="7_gdxu4"]
 [ext_resource type="Texture2D" uid="uid://cmbtq2c4amb5o" path="res://sprites/players/Barbarian_walk.png" id="8_fcgs7"]
 [ext_resource type="Texture2D" uid="uid://bham0qbcu6fwr" path="res://sprites/players/Barbarian_idle.png" id="8_xxpa7"]
+[ext_resource type="Texture2D" uid="uid://celbkc6iykedp" path="res://sprites/UI/reticle.png" id="10_g4mn1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r87l3"]
 atlas = ExtResource("8_xxpa7")
@@ -91,6 +93,8 @@ script = ExtResource("1_tnfsg")
 bullet_scene = ExtResource("2_fcgs7")
 sword_scene = ExtResource("3_g4mn1")
 starter_weapons = Array[ExtResource("4_bch6v")]([ExtResource("5_tnfsg")])
+normal_reticle_texture = ExtResource("10_g4mn1")
+kill_reticle_texture = ExtResource("7_bch6v")
 meteor_scene = ExtResource("6_fcgs7")
 max_health = 6
 current_health = 6
@@ -106,11 +110,6 @@ animation = &"idle"
 modulate = Color(0, 0, 0, 1)
 position = Vector2(2, 2)
 
-[node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(4, 4)
-
-[node name="PlayerUI" parent="Camera2D" instance=ExtResource("7_gdxu4")]
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(2, 2.5)
 shape = SubResource("RectangleShape2D_rjw7n")
@@ -119,3 +118,15 @@ shape = SubResource("RectangleShape2D_rjw7n")
 position = Vector2(2, 2)
 
 [node name="WeaponHolder" type="Node2D" parent="WeaponPivot"]
+
+[node name="AimReticle" type="Sprite2D" parent="."]
+z_index = 101
+position = Vector2(3, 3)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("10_g4mn1")
+
+[node name="KillConfirmTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[node name="PlayerUI" parent="." instance=ExtResource("7_gdxu4")]

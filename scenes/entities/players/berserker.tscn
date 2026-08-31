@@ -1,10 +1,12 @@
-[gd_scene load_steps=17 format=3 uid="uid://dklh1e0j3vt1c"]
+[gd_scene load_steps=19 format=3 uid="uid://dklh1e0j3vt1c"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_iksd2"]
 [ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_16ooe"]
+[ext_resource type="Texture2D" uid="uid://btmtxndnlwgph" path="res://sprites/UI/kill_reticle.png" id="4_iksd2"]
 [ext_resource type="Texture2D" uid="uid://cnxx02v544l1f" path="res://sprites/players/berserker_walk.png" id="5_r6lqd"]
 [ext_resource type="PackedScene" uid="uid://c8yd5frx0ks8i" path="res://scenes/entities/props/meteor.tscn" id="6_ynqy8"]
 [ext_resource type="Texture2D" uid="uid://b83qy3fm8scll" path="res://sprites/players/berserker_idle.png" id="7_sxp6g"]
+[ext_resource type="Texture2D" uid="uid://celbkc6iykedp" path="res://sprites/UI/reticle.png" id="7_xb8v6"]
 [ext_resource type="PackedScene" uid="uid://vasyafhghbj2" path="res://scenes/entities/props/player_ui.tscn" id="8_gf6j4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c34aq"]
@@ -86,6 +88,8 @@ collision_layer = 2
 collision_mask = 49
 script = ExtResource("1_iksd2")
 bullet_scene = ExtResource("2_16ooe")
+normal_reticle_texture = ExtResource("7_xb8v6")
+kill_reticle_texture = ExtResource("4_iksd2")
 meteor_scene = ExtResource("6_ynqy8")
 max_health = 6
 current_health = 6
@@ -103,11 +107,6 @@ autoplay = "idle"
 modulate = Color(0, 0, 0, 1)
 position = Vector2(2, 2)
 
-[node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(4, 4)
-
-[node name="PlayerUI" parent="Camera2D" instance=ExtResource("8_gf6j4")]
-
 [node name="WeaponPivot" type="Node2D" parent="."]
 position = Vector2(2, 2)
 
@@ -116,3 +115,15 @@ position = Vector2(2, 2)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(2, 2.5)
 shape = SubResource("RectangleShape2D_rjw7n")
+
+[node name="AimReticle" type="Sprite2D" parent="."]
+z_index = 101
+position = Vector2(3, 3)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("7_xb8v6")
+
+[node name="KillConfirmTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[node name="PlayerUI" parent="." instance=ExtResource("8_gf6j4")]

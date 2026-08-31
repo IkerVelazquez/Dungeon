@@ -1,0 +1,93 @@
+[gd_scene load_steps=14 format=3 uid="uid://c4t4t3aurjcv3"]
+
+[ext_resource type="Script" uid="uid://1kexmw0spyfp" path="res://scripts/entities/armament/card.gd" id="1_u648u"]
+[ext_resource type="Texture2D" uid="uid://4uiueaq3t2gb" path="res://sprites/UI/Ace_clubs.png" id="2_pxig8"]
+[ext_resource type="Texture2D" uid="uid://qm1illoaomfs" path="res://sprites/UI/Ace_diamonds.png" id="3_m20cw"]
+[ext_resource type="Texture2D" uid="uid://dt4qb0y3q4ed8" path="res://sprites/UI/Ace_hearts.png" id="4_5gpof"]
+[ext_resource type="Texture2D" uid="uid://cnb5jllca5rv8" path="res://sprites/UI/JOKER.png" id="5_8tkpc"]
+[ext_resource type="Texture2D" uid="uid://dbikfdevkfyxm" path="res://sprites/UI/Ace_spades.png" id="6_3i2at"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4cdv"]
+atlas = ExtResource("2_pxig8")
+region = Rect2(0, 0, 190, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nl2tu"]
+atlas = ExtResource("3_m20cw")
+region = Rect2(0, 0, 190, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otctq"]
+atlas = ExtResource("4_5gpof")
+region = Rect2(0, 0, 190, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51f2t"]
+atlas = ExtResource("5_8tkpc")
+region = Rect2(0, 0, 190, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iy2j2"]
+atlas = ExtResource("6_3i2at")
+region = Rect2(0, 0, 190, 270)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a56qv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x4cdv")
+}],
+"loop": true,
+"name": &"club",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nl2tu")
+}],
+"loop": true,
+"name": &"diaomnd",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_otctq")
+}],
+"loop": true,
+"name": &"heart",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51f2t")
+}],
+"loop": true,
+"name": &"joker",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iy2j2")
+}],
+"loop": true,
+"name": &"spade",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8n3p3"]
+size = Vector2(6, 8)
+
+[node name="CardProjectile" type="Node2D"]
+z_index = 100
+script = ExtResource("1_u648u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.04, 0.04)
+sprite_frames = SubResource("SpriteFrames_a56qv")
+animation = &"joker"
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_8n3p3")
+debug_color = Color(0, 1, 0, 0.419608)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]

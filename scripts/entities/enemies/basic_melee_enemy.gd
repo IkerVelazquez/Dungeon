@@ -9,11 +9,9 @@ enum EnemyTactic {
 }
 
 @export var tactic: EnemyTactic = EnemyTactic.CHASE
-@export var flank_distance := 80.0
-@export var cutoff_distance := 96.0
 @export var keep_distance := 120.0
 @export var wait_distance := 60.0
-@export var attack_distance := 32.0
+@export var attack_distance := 60.0
 @export var move_interval: float = 1.0
 @export var detection_range: float = 1000.0  # Aumentado
 @export var vision_angle: float = 180.0  # Ángulo completo (puedes reducirlo después)
@@ -25,9 +23,34 @@ enum EnemyTactic {
 @export var armament_final_pos: Vector2
 @export var aggro_memory_time := 4.0
 @export var repath_time := 0.25
+
+@export_group("Team Tactics")
+@export var flank_distance: float = 90.0
+@export var cutoff_distance: float = 110.0
+
+@export_group("Melee Attack")
+@export var attack_windup := 0.35
+@export var attack_duration := 0.18
+@export var attack_recovery := 0.45
+
+@export var idle_armament_animation := "idle"
+@export var warning_armament_animation := "warning"
+@export var attack_armament_animation := "swing"
 "res://Sounds/Effects/enemy_hit.mp3"
 
+@export_group("Tactical Coordination")
+@export var coordination_radius := 350.0
+@export var tactical_spacing := 85.0
+@export var role_refresh_time := 0.75
+@export var max_tactical_enemies := 5
+
+@export_group("Drops")
+@export_range(0.0, 1.0, 0.01)
+var weapon_drop_chance := 0.08
+
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
+@onready var attack_collision: CollisionShape2D = \
+	$Armament/Armament_animations/Armament_area/Armament_colision
 
 var player_ref: PlayerBase
 var move_direction: Vector2 = Vector2.ZERO
@@ -38,6 +61,11 @@ var last_known_player_position := Vector2.ZERO
 var repath_timer := 0.0
 var target_position := Vector2.ZERO
 
+var is_attacking := false
+var attack_on_cooldown := false
+
+var tactical_role: EnemyTactic = EnemyTactic.CHASE
+var role_refresh_timer := 0.0
 
 func _ready():
 	nav_agent.path_desired_distance = 8.0
@@ -46,6 +74,7 @@ func _ready():
 	$MoveTimer.timeout.connect(_on_move_timer_timeout)
 	$MoveTimer.start()
 	$DeathEffect.visible = false
+	attack_collision.disabled = true
 	
 	player_ref = GameManager.current_player
 	
@@ -55,8 +84,14 @@ func _ready():
 	
 	$Armament.visible = false
 	$Armament.position = armament_initial_pos
+	
+	EnemyTacticalManager.register_enemy(
+		self,
+		EnemyTacticalManager.CombatType.MELEE
+	)
 
 func _physics_process(delta):
+	
 	update_player_ref()
 	if player_ref == null:
 		velocity = Vector2.ZERO
@@ -77,10 +112,30 @@ func _physics_process(delta):
 	update_player_awareness(delta)
 
 	if is_aggro:
-		update_ai_target(delta)
-		follow_navigation_path()
 		$Armament.visible = true
-		play_armament_animation()
+
+		var distance_to_player: float = global_position.distance_to(
+			player_ref.global_position
+		)
+
+		if distance_to_player <= attack_distance:
+			velocity = Vector2.ZERO
+			face_player()
+
+			if not is_attacking and not attack_on_cooldown:
+				var attack_allowed: bool = (
+					EnemyTacticalManager.request_melee_attack(self)
+				)
+
+				if attack_allowed:
+					start_melee_attack()
+
+		else:
+			if not is_attacking:
+				update_ai_target(delta)
+				follow_navigation_path()
+				play_idle_armament_animation()
+
 	else:
 		idle_movement(delta)
 		$Armament.visible = false
@@ -89,6 +144,108 @@ func _physics_process(delta):
 	flip_sprite()
 	update_movement_animation()
 
+func _exit_tree() -> void:
+	EnemyTacticalManager.release_melee_attack(self)
+	EnemyTacticalManager.unregister_enemy(self)
+			
+func start_melee_attack() -> void:
+	if is_attacking:
+		return
+
+	if player_ref == null:
+		return
+
+
+	is_attacking = true
+	attack_on_cooldown = true
+	velocity = Vector2.ZERO
+
+	face_player()
+
+	play_warning_animation()
+
+	await get_tree().create_timer(attack_windup).timeout
+
+	if is_dead:
+		is_attacking = false
+		attack_on_cooldown = false
+
+		EnemyTacticalManager.release_melee_attack(self)
+
+		return
+
+	play_attack_animation()
+
+	await get_tree().create_timer(attack_duration).timeout
+
+	is_attacking = false
+
+	EnemyTacticalManager.release_melee_attack(self)
+
+	await get_tree().create_timer(
+		attack_recovery
+	).timeout
+
+	attack_on_cooldown = false
+
+	
+func play_idle_armament_animation() -> void:
+	var anim_player: AnimationPlayer = \
+		$Armament/Armament_animations/Armament_animation
+
+	if anim_player.current_animation != idle_armament_animation:
+		anim_player.play(idle_armament_animation)
+
+
+func play_warning_animation() -> void:
+	var anim_player: AnimationPlayer = \
+		$Armament/Armament_animations/Armament_animation
+
+	print("Animaciones disponibles: ", anim_player.get_animation_list())
+	print("Buscando warning: ", warning_armament_animation)
+
+	if anim_player.has_animation(warning_armament_animation):
+		anim_player.play(warning_armament_animation)
+	else:
+		print("❌ NO EXISTE LA ANIMACIÓN: ", warning_armament_animation)
+
+
+func play_attack_animation() -> void:
+	var anim_player: AnimationPlayer = \
+		$Armament/Armament_animations/Armament_animation
+
+	print("Buscando swing: ", attack_armament_animation)
+
+	if anim_player.has_animation(attack_armament_animation):
+		anim_player.play(attack_armament_animation)
+	else:
+		print("❌ NO EXISTE LA ANIMACIÓN: ", attack_armament_animation)
+
+
+	anim_player.play(attack_armament_animation)
+	
+func finish_melee_attack() -> void:
+	is_attacking = false
+
+	await get_tree().create_timer(attack_recovery).timeout
+
+	attack_on_cooldown = false
+	
+func face_player() -> void:
+	if player_ref == null:
+		return
+
+	var direction_to_player := (
+		player_ref.global_position - global_position
+	)
+
+	if direction_to_player.x < 0:
+		move_direction.x = -1
+	elif direction_to_player.x > 0:
+		move_direction.x = 1
+
+	flip_sprite()
+	
 func check_line_of_sight() -> bool:
 	if not player_ref:
 		return false
@@ -133,8 +290,9 @@ func update_ai_target(delta: float) -> void:
 
 	repath_timer = repath_time
 
-	var target := get_tactical_target_position()
-	nav_agent.target_position = target
+	var tactical_target: Vector2 = get_tactical_target_position()
+
+	nav_agent.target_position = tactical_target
 
 
 func follow_navigation_path() -> void:
@@ -171,18 +329,24 @@ func _on_move_timer_timeout():
 
 func flip_sprite():
 	if move_direction.x < -0.05:
+		# Personaje mirando a la izquierda
 		$Animations.flip_h = true
-		$Armament.position = armament_final_pos
-		if flip_v_armament:
-			$Armament/Armament_animations.flip_v = flip_v_armament
-		if flip_h_armament:
-			$Armament/Armament_animations.flip_h = flip_h_armament
+
+		#$Armament.position = armament_final_pos
+
+		# Espejar TODO el arma
+		$Armament.scale.x = -1.0
+		$Armament.scale.y = 1.0
 
 	elif move_direction.x > 0.05:
+		# Personaje mirando a la derecha
 		$Animations.flip_h = false
-		$Armament.position = armament_initial_pos
-		$Armament/Armament_animations.flip_v = false
-		$Armament/Armament_animations.flip_h = false
+
+		#$Armament.position = armament_initial_pos
+
+		# Orientación original
+		$Armament.scale.x = 1.0
+		$Armament.scale.y = 1.0
 
 func play_armament_animation():
 	var anim_player: AnimationPlayer = $Armament/Armament_animations/Armament_animation
@@ -190,23 +354,57 @@ func play_armament_animation():
 		anim_player.play(armament_animation)
 		
 func drop_items() -> void:
-	# Lista de posibles drops con sus probabilidades
-	var drops = []
-	
+	# Primero comprobar arma por separado
 	if dropped_weapon != null and dropped_weapon.pickup_scene != null:
-		drops.append({"type": "weapon", "chance": 1.0, "scene": dropped_weapon.pickup_scene})
-	
+		if randf() <= weapon_drop_chance:
+			drop_weapon_item()
+			return
+
+	# Si no cayó arma, comprobar consumibles
+	var drops := []
+
 	if health_potion_scene != null:
-		drops.append({"type": "health_potion", "chance": drop_health_potion_chance, "scene": health_potion_scene})
-	
+		drops.append({
+			"type": "health_potion",
+			"chance": drop_health_potion_chance,
+			"scene": health_potion_scene
+		})
+
 	if shield_potion_scene != null:
-		drops.append({"type": "shield_potion", "chance": drop_shield_potion_chance, "scene": shield_potion_scene})
-	
-	# Seleccionar un drop basado en probabilidades
+		drops.append({
+			"type": "shield_potion",
+			"chance": drop_shield_potion_chance,
+			"scene": shield_potion_scene
+		})
+
+	if drops.is_empty():
+		return
+
+	# Posibilidad de que no caiga absolutamente nada
+	var drop_roll := randf()
+
+	var total_drop_chance := (
+		drop_health_potion_chance
+		+ drop_shield_potion_chance
+	)
+
+	if drop_roll > min(total_drop_chance, 1.0):
+		return
+
 	var selected_drop = _select_drop_by_chance(drops)
-	
-	if selected_drop != null:  # ✅ Verificar que no sea null
+
+	if selected_drop != null:
 		_instantiate_drop(selected_drop)
+		
+func drop_weapon_item() -> void:
+	var instance = dropped_weapon.pickup_scene.instantiate()
+
+	get_parent().add_child(instance)
+
+	instance.global_position = global_position
+
+	if instance.has_method("set_weapon_data"):
+		instance.set_weapon_data(dropped_weapon)
 		
 func _select_drop_by_chance(drops: Array):
 	if drops.is_empty():
@@ -240,42 +438,24 @@ func _instantiate_drop(drop_data: Dictionary) -> void:
 		instance.set_weapon_data(dropped_weapon)
 
 func get_tactical_target_position() -> Vector2:
-	var player_pos := player_ref.global_position
+	if player_ref == null:
+		return global_position
 
-	var player_velocity := Vector2.ZERO
-	if "velocity" in player_ref:
-		player_velocity = player_ref.velocity
+	var distance_to_player: float = global_position.distance_to(
+		player_ref.global_position
+	)
 
-	var player_forward := player_velocity.normalized()
+	# Cuando ya estamos cerca, dejamos de perseguir el slot.
+	# Vamos directamente hacia el jugador.
+	if distance_to_player <= 80.0:
+		return player_ref.global_position
 
-	if player_forward == Vector2.ZERO:
-		player_forward = global_position.direction_to(player_pos)
+	# Lejos del jugador sí usamos el slot para rodearlo.
+	if EnemyTacticalManager.has_slot(self):
+		return EnemyTacticalManager.get_slot_position(self)
 
-	var side_left := player_forward.rotated(-PI / 2.0)
-	var side_right := player_forward.rotated(PI / 2.0)
-
-	match tactic:
-		EnemyTactic.CHASE:
-			return player_pos
-
-		EnemyTactic.FLANK_LEFT:
-			return player_pos + side_left * flank_distance
-
-		EnemyTactic.FLANK_RIGHT:
-			return player_pos + side_right * flank_distance
-
-		EnemyTactic.CUT_OFF:
-			return player_pos + player_forward * cutoff_distance
-
-		EnemyTactic.WAIT_CLOSE:
-			var distance := global_position.distance_to(player_pos)
-
-			if distance > wait_distance:
-				return player_pos
-
-			return global_position
-
-	return player_pos
+	return player_ref.global_position
+	
 
 func chase_player_with_memory(delta: float) -> void:
 	repath_timer -= delta
@@ -336,3 +516,10 @@ func on_death() -> void:
 func _on_armament_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") and body.has_method("take_damage"):
 		body.take_damage(damage, DamageType.Type.MELEE)
+
+func enable_attack_hitbox() -> void:
+	attack_collision.set_deferred("disabled", false)
+
+
+func disable_attack_hitbox() -> void:
+	attack_collision.set_deferred("disabled", true)

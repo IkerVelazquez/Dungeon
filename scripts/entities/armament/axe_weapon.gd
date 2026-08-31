@@ -85,6 +85,7 @@ func get_final_damage() -> int:
 			damage
 			* owner_player.melee_damage_multiplier
 			* owner_player.get_total_damage_bonus()
+			* owner_player.get_adrenaline_melee_multiplier()
 		))
 
 	return damage

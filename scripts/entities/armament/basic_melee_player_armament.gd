@@ -84,11 +84,7 @@ func get_final_damage() -> int:
 	var owner_player := get_owner_player()
 
 	if owner_player:
-		return int(round(
-			damage
-			* owner_player.melee_damage_multiplier
-			* owner_player.get_total_damage_bonus()
-		))
+		return owner_player.get_final_melee_damage(damage)
 
 	return damage
 	

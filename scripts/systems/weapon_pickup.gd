@@ -4,9 +4,12 @@ extends Area2D
 @export var pickup_delay := 0.0
 @export var prompt_text := "Presiona E para recoger"
 
+@export var pickup_icon_size := Vector2(32, 32)
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var prompt_label: Label = $PromptLabel
 @onready var glow: Node = get_node_or_null("Glow")
+
 
 var player_in_range: Node2D = null
 var is_picked_up := false
@@ -44,7 +47,9 @@ func _process(_delta: float) -> void:
 
 func set_weapon_data(data: WeaponData) -> void:
 	weapon_data = data
-	update_visual()
+
+	if is_node_ready():
+		update_visual()
 
 
 func set_pickup_delay(time: float) -> void:
@@ -71,6 +76,7 @@ func update_visual() -> void:
 
 	if sprite and weapon_data.icon:
 		sprite.texture = weapon_data.icon
+		fit_pickup_icon()
 
 	apply_rarity_glow(weapon_data.rarity)
 
@@ -147,3 +153,19 @@ func _on_body_exited(body: Node2D) -> void:
 
 		if prompt_label:
 			prompt_label.visible = false
+
+func fit_pickup_icon() -> void:
+	if sprite == null or sprite.texture == null:
+		return
+
+	var texture_size := sprite.texture.get_size()
+
+	if texture_size.x <= 0 or texture_size.y <= 0:
+		return
+
+	var scale_factor: float = min(
+		pickup_icon_size.x / texture_size.x,
+		pickup_icon_size.y / texture_size.y
+	)
+
+	sprite.scale = Vector2.ONE * scale_factor
