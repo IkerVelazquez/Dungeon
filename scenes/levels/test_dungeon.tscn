@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://u155jiscnl00"]
+[gd_scene load_steps=16 format=3 uid="uid://u155jiscnl00"]
 
 [ext_resource type="Script" uid="uid://d0qd514sttxhi" path="res://scripts/core/dungeon_generator.gd" id="4_8dbsj"]
 [ext_resource type="PackedScene" uid="uid://cip2o80hnoh3p" path="res://scenes/levels/rooms/room_1.tscn" id="6_4whrg"]
@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://bn8h73glo6ipy" path="res://resources/portals/purple_portal.tres" id="11_7my18"]
 [ext_resource type="Resource" uid="uid://cdxnphwwhfp7" path="res://resources/portals/red_portal.tres" id="12_5p1vy"]
 [ext_resource type="AudioStream" uid="uid://b0pqoosmijhpc" path="res://Sounds/Music/music1.mp3" id="14_5ucme"]
+[ext_resource type="PackedScene" uid="uid://4spnta7s3pm3" path="res://scenes/ui/minimap.tscn" id="15_7my18"]
 
 [node name="TestLevel" type="Node2D"]
 
@@ -42,3 +43,7 @@ offset_right = 5001.0
 offset_bottom = 3655.0
 mouse_filter = 2
 color = Color(0.0807833, 0.0807833, 0.0807833, 1)
+
+[node name="CanvasLayer" parent="." instance=ExtResource("15_7my18")]
+scale = Vector2(1.2, 1.2)
+transform = Transform2D(1.2, 0, 0, 1.2, 0, 0)

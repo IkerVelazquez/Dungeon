@@ -60,6 +60,16 @@ func open_existing_doors():
 			
 			
 func _on_room_entered():
+	if has_meta("dungeon_grid_position"):
+		var grid_position: Vector2i = get_meta(
+			"dungeon_grid_position"
+		)
+
+		if GameManager.current_minimap:
+			GameManager.current_minimap.set_current_room(
+				grid_position
+			)
+
 	await get_tree().create_timer(0.2).timeout
 	close_doors()
 
@@ -72,6 +82,16 @@ func _on_room_cleared():
 		return
 
 	room_already_completed = true
+
+	if has_meta("dungeon_grid_position"):
+		var grid_position: Vector2i = get_meta(
+			"dungeon_grid_position"
+		)
+
+		if GameManager.current_minimap:
+			GameManager.current_minimap.set_room_cleared(
+				grid_position
+			)
 
 	open_doors()
 

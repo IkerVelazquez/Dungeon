@@ -396,47 +396,6 @@ tracks/2/keys = {
 "values": [Vector2(11, -1), Vector2(11, -3)]
 }
 
-[sub_resource type="Animation" id="Animation_mfyrh"]
-resource_name = "warning"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.785398, -2.35619, -5.49779]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(11, 1), Vector2(11, -5), Vector2(11, 1)]
-}
-tracks/2/type = "method"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../..")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"disable_attack_hitbox"
-}]
-}
-
 [sub_resource type="Animation" id="Animation_rwbew"]
 resource_name = "swing"
 length = 1.5
@@ -477,6 +436,47 @@ tracks/2/keys = {
 "args": [],
 "method": &"enable_attack_hitbox"
 }, {
+"args": [],
+"method": &"disable_attack_hitbox"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_mfyrh"]
+resource_name = "warning"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.785398, -2.35619, -5.49779]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(11, 1), Vector2(11, -5), Vector2(11, 1)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
 "args": [],
 "method": &"disable_attack_hitbox"
 }]
@@ -572,7 +572,6 @@ collision_mask = 2
 
 [node name="Armament_colision" type="CollisionShape2D" parent="Armament/Armament_animations/Armament_area"]
 position = Vector2(-0.35274, 0.0230227)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_gt0u0")
 debug_color = Color(0.912884, 0.29306, 0, 0.42)
 

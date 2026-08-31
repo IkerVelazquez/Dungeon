@@ -19,6 +19,8 @@ var extra_speed_bonus := 0.0
 
 var selected_passive: PassiveData = null
 
+var current_minimap: Control = null
+
 var unlocked_characters: Dictionary = {
 	"default": true
 }

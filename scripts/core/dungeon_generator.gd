@@ -78,13 +78,18 @@ var room_nodes: Dictionary = {}
 var corridor_container: Node2D
 var used_corridor_tiles: Dictionary = {}
 
+const START_ROOM_MAP_POSITION := Vector2i(-1, 0)
 
 func _ready() -> void:
 	randomize()
-	
+
 	if dungeon_music:
-		AudioManager.play_music(dungeon_music, 0.7, 1.2)
-		
+		AudioManager.play_music(
+			dungeon_music,
+			0.7,
+			1.2
+		)
+
 	if room_scenes.is_empty():
 		push_error("Falta asignar room_scenes.")
 		return
@@ -92,12 +97,27 @@ func _ready() -> void:
 	if corridor_tile_texture == null:
 		create_temp_texture()
 
+	# Esperar a que HUD/Minimap terminen su _ready().
+	await get_tree().process_frame
+
+	if GameManager.current_minimap:
+		GameManager.current_minimap.clear_map()
+
 	generate_dungeon()
 	spawn_rooms()
 	spawn_start_room()
 	spawn_corridors()
 	spawn_start_corridor()
 	spawn_initial_player()
+
+	if GameManager.current_minimap:
+		GameManager.current_minimap.set_current_room(
+			START_ROOM_MAP_POSITION
+		)
+
+		GameManager.current_minimap.set_room_cleared(
+			START_ROOM_MAP_POSITION
+		)
 	
 
 # ==============================
@@ -172,6 +192,22 @@ func spawn_start_room():
 	var offset := desired_start_right_door_pos - start_right_door
 
 	start_room_node.global_position += offset
+	
+	start_room_node.set_meta(
+	"dungeon_grid_position",
+	START_ROOM_MAP_POSITION
+	)
+
+	if GameManager.current_minimap:
+		GameManager.current_minimap.register_room(
+			START_ROOM_MAP_POSITION,
+			start_room_node
+		)
+
+		GameManager.current_minimap.register_connection(
+			START_ROOM_MAP_POSITION,
+			Vector2i.ZERO
+		)
 		
 # ==============================
 # SPAWN ROOMS
@@ -197,7 +233,18 @@ func spawn_rooms():
 		)
 
 		room_nodes[pos] = room
-
+		
+		room.set_meta(
+			"dungeon_grid_position",
+			pos
+		)
+		
+		if GameManager.current_minimap:
+			GameManager.current_minimap.register_room(
+				pos,
+				room
+			)
+		
 		var up = grid.has(pos + DIRS[N])
 		var down = grid.has(pos + DIRS[S])
 		var right = grid.has(pos + DIRS[E])
@@ -213,7 +260,22 @@ func _on_room_completed(room: Node2D) -> void:
 	last_completed_room = room
 	completed_rooms += 1
 
-	print("Salas completadas: ", completed_rooms, "/", room_positions.size())
+	if room.has_meta("dungeon_grid_position"):
+		var grid_position: Vector2i = room.get_meta(
+			"dungeon_grid_position"
+		)
+
+		if GameManager.current_minimap:
+			GameManager.current_minimap.set_room_cleared(
+				grid_position
+			)
+
+	print(
+		"Salas completadas: ",
+		completed_rooms,
+		"/",
+		room_positions.size()
+	)
 
 	if completed_rooms >= room_positions.size():
 		spawn_end_portals()
@@ -293,7 +355,17 @@ func spawn_corridors() -> void:
 				continue
 
 			connected[key] = true
-			create_corridor_between(pos, neighbor, dir)
+			create_corridor_between(
+				pos,
+				neighbor,
+				dir
+			)
+
+			if GameManager.current_minimap:
+				GameManager.current_minimap.register_connection(
+					pos,
+					neighbor
+				)
 
 
 func get_connection_key(a: Vector2i, b: Vector2i) -> String:
@@ -625,3 +697,16 @@ func get_default_spawn_position() -> Vector2:
 		return start_room_node.global_position
 
 	return global_position
+
+func update_minimap_current_room() -> void:
+	if not has_meta("dungeon_grid_position"):
+		return
+
+	var grid_position: Vector2i = get_meta(
+		"dungeon_grid_position"
+	)
+
+	if GameManager.current_minimap:
+		GameManager.current_minimap.set_current_room(
+			grid_position
+		)

@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://4spnta7s3pm3"]
+
+[ext_resource type="Script" uid="uid://dob16mowfclma" path="res://scripts/ui/minimap.gd" id="1_4bivy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4bivy"]
+bg_color = Color(0, 0, 0, 0)
+
+[node name="CanvasLayer" type="CanvasLayer"]
+
+[node name="MinimapPanel" type="Panel" parent="."]
+z_index = 100
+custom_minimum_size = Vector2(250, 200)
+offset_left = 388.0
+offset_top = 4.0
+offset_right = 688.0
+offset_bottom = 204.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_4bivy")
+
+[node name="Minimap" type="Control" parent="MinimapPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4bivy")
