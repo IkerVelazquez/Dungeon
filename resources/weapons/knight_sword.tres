@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("3_h2ile")
-weapon_name = "Knight_sword"
+weapon_name = "Espada Medieval"
 kind = 1
 icon = ExtResource("1_s2hvf")
 weapon_scene = ExtResource("4_hkdr5")

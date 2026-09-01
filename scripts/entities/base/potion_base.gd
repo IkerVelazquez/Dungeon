@@ -1,10 +1,10 @@
 extends Area2D
-class_name PotionPickup
+class_name PotionBase
 
 @export var potion_data: PotionData
-@export var pick_up_sound: AudioStreamPlayer
 
 @onready var sprite: Sprite2D = get_node_or_null("Sprite2D")
+@onready var name_label: Label = get_node_or_null("Label")
 
 var is_picked_up := false
 
@@ -29,6 +29,9 @@ func update_visuals() -> void:
 	if sprite and potion_data.icon:
 		sprite.texture = potion_data.icon
 
+	if name_label:
+		name_label.text = potion_data.potion_name
+
 
 func _on_body_entered(body: Node) -> void:
 	if is_picked_up:
@@ -36,6 +39,7 @@ func _on_body_entered(body: Node) -> void:
 
 	if body is PlayerBase:
 		_try_apply_effect(body)
+		
 
 
 func _try_apply_effect(player: PlayerBase) -> void:
@@ -60,15 +64,11 @@ func _try_apply_effect(player: PlayerBase) -> void:
 
 func _pick_up() -> void:
 	is_picked_up = true
+	$Sprite2D.visible = false
 
-	if potion_data:
-		GameManager.notify_loot_collected(
-			potion_data.potion_name,
-			potion_data.rarity
+	if potion_data and potion_data.pickup_sound:
+		AudioManager.play_sfx(
+			potion_data.pickup_sound
 		)
-
-	if pick_up_sound:
-		pick_up_sound.play()
-		await pick_up_sound.finished
 
 	queue_free()

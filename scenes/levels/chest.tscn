@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://b4wbghcjuo8xj"]
+[gd_scene load_steps=18 format=3 uid="uid://b4wbghcjuo8xj"]
 
 [ext_resource type="Script" uid="uid://bwljdnsw6xg8k" path="res://scripts/entities/base/chest.gd" id="1_noo67"]
 [ext_resource type="Resource" uid="uid://8utqebvk6d2g" path="res://scripts/resources/potions/shield_potion.tres" id="2_2x2jg"]
@@ -6,7 +6,10 @@
 [ext_resource type="Script" uid="uid://djhmcwvlwbh1a" path="res://scripts/resources/WeaponData.gd" id="4_wpjvk"]
 [ext_resource type="Resource" uid="uid://70hvh6pqmt5d" path="res://resources/weapons/knight_sword.tres" id="5_p7xuq"]
 [ext_resource type="Resource" uid="uid://bwvmxya4ckoc5" path="res://resources/weapons/pirate_sword.tres" id="6_lf86u"]
+[ext_resource type="Resource" uid="uid://cyrvn6s2ncfo8" path="res://resources/weapons/axe.tres" id="7_lf86u"]
 [ext_resource type="Texture2D" uid="uid://bo0vfhcqul7c2" path="res://sprites/chest.png" id="7_yqpx4"]
+[ext_resource type="Resource" uid="uid://bcio83cyj5puh" path="res://resources/weapons/fire_wand.tres" id="8_v0ary"]
+[ext_resource type="Resource" uid="uid://di2qbs8fxobsu" path="res://resources/weapons/revolver.tres" id="9_np3ur"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wpjvk"]
 atlas = ExtResource("7_yqpx4")
@@ -72,7 +75,7 @@ size = Vector2(20, 16)
 z_index = 100
 script = ExtResource("1_noo67")
 common_loot = Array[Resource]([ExtResource("2_2x2jg"), ExtResource("3_yqpx4")])
-weapon_loot = Array[ExtResource("4_wpjvk")]([ExtResource("5_p7xuq"), ExtResource("6_lf86u")])
+weapon_loot = Array[ExtResource("4_wpjvk")]([ExtResource("5_p7xuq"), ExtResource("6_lf86u"), ExtResource("7_lf86u"), ExtResource("8_v0ary"), ExtResource("9_np3ur")])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_p7xuq")

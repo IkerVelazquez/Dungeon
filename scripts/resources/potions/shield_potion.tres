@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="PotionData" load_steps=4 format=3 uid="uid://8utqebvk6d2g"]
+[gd_resource type="Resource" script_class="PotionData" load_steps=5 format=3 uid="uid://8utqebvk6d2g"]
 
 [ext_resource type="Texture2D" uid="uid://b0urw88e73obi" path="res://sprites/armament/shield_potion.png" id="1_0qjfx"]
 [ext_resource type="Script" uid="uid://b4gxv17a1mkr5" path="res://scripts/resources/potion_data.gd" id="1_wcvpq"]
 [ext_resource type="PackedScene" uid="uid://cdpriu8y870ec" path="res://scenes/entities/props/potion_pickup.tscn" id="2_fmiax"]
+[ext_resource type="AudioStream" uid="uid://cb0cr2g2628ib" path="res://Sounds/Effects/shield_potion.wav" id="3_fmiax"]
 
 [resource]
 script = ExtResource("1_wcvpq")
@@ -11,4 +12,6 @@ potion_type = 1
 amount = 1
 icon = ExtResource("1_0qjfx")
 pickup_scene = ExtResource("2_fmiax")
+rarity = 0
+pickup_sound = ExtResource("3_fmiax")
 metadata/_custom_type_script = "uid://b4gxv17a1mkr5"

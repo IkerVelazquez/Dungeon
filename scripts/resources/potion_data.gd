@@ -12,3 +12,6 @@ enum PotionType {
 @export var icon: Texture2D
 @export var pickup_scene: PackedScene
 @export var rarity: ItemRarity.Rarity = ItemRarity.Rarity.COMMON
+
+@export_group("Audio")
+@export var pickup_sound: AudioStream

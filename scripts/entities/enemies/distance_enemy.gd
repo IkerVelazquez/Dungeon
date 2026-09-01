@@ -61,8 +61,8 @@ var weapon_drop_chance := 0.05
 @onready var animation: AnimatedSprite2D = $Animations
 @onready var nav_agent: NavigationAgent2D = get_node_or_null("NavigationAgent2D")
 
-@onready var weapon_pivot: Node2D = $Weapon_pivot
-@onready var weapon_holder: Node2D = $Weapon_pivot/Weapon_holder
+@onready var weapon_pivot: Node2D = $Armament
+@onready var weapon_holder: Node2D = $Armament/Weapon_holder
 
 @onready var shoot_timer: Timer = $Shoot_timer
 

@@ -7,11 +7,12 @@
 
 [resource]
 script = ExtResource("1_sasn0")
-weapon_name = "pirate_sword"
+weapon_name = "Espada Pirata"
 kind = 1
 icon = ExtResource("1_rd2hq")
 weapon_scene = ExtResource("4_hrjbt")
 pickup_scene = ExtResource("2_320dm")
 weapon_distance = 23.0
 weapon_rotation_offset = 0.0
+rarity = 0
 metadata/_custom_type_script = "uid://djhmcwvlwbh1a"

@@ -384,8 +384,8 @@ animation = &"death"
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 
-[node name="Weapon_pivot" type="Node2D" parent="."]
+[node name="Armament" type="Node2D" parent="."]
 
-[node name="Weapon_holder" type="Node2D" parent="Weapon_pivot"]
+[node name="Weapon_holder" type="Node2D" parent="Armament"]
 
-[node name="Enemy_wand" parent="Weapon_pivot/Weapon_holder" instance=ExtResource("10_0rmpp")]
+[node name="Enemy_wand" parent="Armament/Weapon_holder" instance=ExtResource("10_0rmpp")]

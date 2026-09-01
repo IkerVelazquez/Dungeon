@@ -385,9 +385,9 @@ animation = &"death"
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 
-[node name="Weapon_pivot" type="Node2D" parent="."]
+[node name="Armament" type="Node2D" parent="."]
 visible = false
 
-[node name="Weapon_holder" type="Node2D" parent="Weapon_pivot"]
+[node name="Weapon_holder" type="Node2D" parent="Armament"]
 
-[node name="Ranged_weapon" parent="Weapon_pivot/Weapon_holder" instance=ExtResource("2_mt16v")]
+[node name="Ranged_weapon" parent="Armament/Weapon_holder" instance=ExtResource("2_mt16v")]
