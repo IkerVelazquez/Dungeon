@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=4 uid="uid://b4rl70fmxo3tv"]
+[gd_scene load_steps=23 format=4 uid="uid://b4rl70fmxo3tv"]
 
 [ext_resource type="Script" uid="uid://bhwv4uvlnr6hd" path="res://scripts/resources/potions/room.gd" id="1_c2wt7"]
 [ext_resource type="PackedScene" uid="uid://b4wbghcjuo8xj" path="res://scenes/levels/chest.tscn" id="2_bqeok"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://wc64q0180so1" path="res://scripts/resources/enemy_spawn_data.gd" id="9_qsyq0"]
 [ext_resource type="Resource" uid="uid://bftnnj6w03fok" path="res://resources/enemies/skeleton_resource.tres" id="11_cruqb"]
 [ext_resource type="Resource" uid="uid://bkmrlkhts8vg8" path="res://resources/enemies/rock_ogre_resource.tres" id="12_r180f"]
+[ext_resource type="Resource" uid="uid://c7msqmuwlsf8" path="res://resources/enemies/enemy_necromancer_resource.tres" id="13_bqeok"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_c2wt7"]
 vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
@@ -366,6 +367,7 @@ texture = ExtResource("2_r180f")
 [sub_resource type="TileSet" id="TileSet_5q301"]
 physics_layer_0/collision_layer = 16
 physics_layer_0/collision_mask = 14
+navigation_layer_0/layers = 2
 sources/0 = SubResource("TileSetAtlasSource_id11y")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_his11"]
@@ -392,26 +394,27 @@ navigation_enabled = false
 position = Vector2(223, -9)
 open_texture = ExtResource("4_4g5ew")
 closed_texture = ExtResource("5_8kv4w")
-horizontal_collision_size = Vector2(112, 112)
 
 [node name="Down" parent="Doors" instance=ExtResource("3_bqeok")]
 position = Vector2(224, 359)
 open_texture = ExtResource("4_4g5ew")
 closed_texture = ExtResource("5_8kv4w")
-horizontal_collision_size = Vector2(112, 112)
 
 [node name="Left" parent="Doors" instance=ExtResource("3_bqeok")]
 position = Vector2(-12, 175)
 open_texture = ExtResource("6_5qtmx")
 closed_texture = ExtResource("7_tca4c")
 orientation = 1
+rotate_sprite_with_orientation = false
 
 [node name="Right" parent="Doors" instance=ExtResource("3_bqeok")]
 position = Vector2(443, 175)
 open_texture = ExtResource("6_5qtmx")
 closed_texture = ExtResource("7_tca4c")
 orientation = 1
+horizontal_collision_size = Vector2(20, 16)
 vertical_collision_size = Vector2(112, 64)
+rotate_sprite_with_orientation = false
 
 [node name="spawn" type="Node2D" parent="." node_paths=PackedStringArray("spawn_points")]
 position = Vector2(204, 170)
@@ -419,7 +422,7 @@ script = ExtResource("8_t0qre")
 spawn_radius = 1.0
 spawn_points = [NodePath("Marker2D"), NodePath("Marker2D2"), NodePath("Marker2D3"), NodePath("Marker2D4")]
 min_one_enemy_per_spawn_point = true
-enemies = Array[ExtResource("9_qsyq0")]([ExtResource("11_cruqb"), ExtResource("12_r180f")])
+enemies = Array[ExtResource("9_qsyq0")]([ExtResource("11_cruqb"), ExtResource("12_r180f"), ExtResource("13_bqeok")])
 
 [node name="Marker2D" type="Marker2D" parent="spawn"]
 position = Vector2(-113, -125)

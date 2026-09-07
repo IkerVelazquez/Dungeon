@@ -1,0 +1,113 @@
+[gd_scene load_steps=19 format=3 uid="uid://kppydb75g0e2"]
+
+[ext_resource type="Texture2D" uid="uid://dxsf3pufvk0qk" path="res://sprites/dungeon_illusioner_idle.png" id="1_rom4q"]
+[ext_resource type="Script" uid="uid://bsqwpmx2qth34" path="res://scripts/entities/enemies/illusionist_enemy.gd" id="1_ssiae"]
+[ext_resource type="PackedScene" uid="uid://cpqancirb8wcn" path="res://scenes/entities/enemies/illusion_clone.tscn" id="2_62jvl"]
+[ext_resource type="Texture2D" uid="uid://bu6w0cd1yfj0f" path="res://sprites/dungeon_illusioner_walking.png" id="2_ssiae"]
+[ext_resource type="PackedScene" uid="uid://tw7mq2q0wn5j" path="res://scenes/entities/enemies/skeleton.tscn" id="3_i5ewr"]
+[ext_resource type="PackedScene" uid="uid://bj3xsqbok7r7n" path="res://scenes/entities/enemies/wizard_skeleton.tscn" id="4_i6jbi"]
+[ext_resource type="PackedScene" uid="uid://3ho7d36r6ew8" path="res://scenes/entities/enemies/rock_ogre.tscn" id="5_arnke"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62jvl"]
+atlas = ExtResource("1_rom4q")
+region = Rect2(0, 0, 57, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5ewr"]
+atlas = ExtResource("1_rom4q")
+region = Rect2(57, 0, 57, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i6jbi"]
+atlas = ExtResource("1_rom4q")
+region = Rect2(114, 0, 57, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arnke"]
+atlas = ExtResource("1_rom4q")
+region = Rect2(0, 96, 57, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4adei"]
+atlas = ExtResource("2_ssiae")
+region = Rect2(0, 0, 57, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fpg0t"]
+atlas = ExtResource("2_ssiae")
+region = Rect2(57, 0, 57, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u75g1"]
+atlas = ExtResource("2_ssiae")
+region = Rect2(114, 0, 57, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iiblm"]
+atlas = ExtResource("2_ssiae")
+region = Rect2(0, 96, 57, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vinrs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_62jvl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5ewr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i6jbi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_arnke")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4adei")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fpg0t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u75g1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iiblm")
+}],
+"loop": true,
+"name": &"walking",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arnke"]
+size = Vector2(36.6667, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4adei"]
+size = Vector2(36.6667, 80)
+
+[node name="IllusionistEnemy" type="CharacterBody2D"]
+scale = Vector2(0.3, 0.3)
+collision_layer = 4
+collision_mask = 57
+script = ExtResource("1_ssiae")
+clone_scene = ExtResource("2_62jvl")
+possible_transformations = Array[PackedScene]([ExtResource("3_i5ewr"), ExtResource("4_i6jbi"), ExtResource("5_arnke")])
+
+[node name="Animations" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_vinrs")
+animation = &"walking"
+autoplay = "idle"
+frame_progress = 0.734199
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.66667, 3.33333)
+shape = SubResource("RectangleShape2D_arnke")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(1.66667, 3.33333)
+shape = SubResource("RectangleShape2D_4adei")
+debug_color = Color(0.999403, 0, 0.11423, 0.42)
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]

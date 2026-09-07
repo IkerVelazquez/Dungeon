@@ -38,11 +38,25 @@ func register_dungeon(dungeon: Node2D) -> void:
 func enemy_spawned() -> void:
 	enemies_in_current_room += 1
 
-func enemy_died() -> void:
+func enemy_died(
+	counts_for_rewards: bool = true
+) -> void:
+
 	enemies_in_current_room -= 1
 
-	if current_player and current_player.has_method("on_enemy_killed"):
-		current_player.on_enemy_killed()
+	enemies_in_current_room = max(
+		enemies_in_current_room,
+		0
+	)
+
+	if counts_for_rewards:
+		if (
+			current_player
+			and current_player.has_method(
+				"on_enemy_killed"
+			)
+		):
+			current_player.on_enemy_killed()
 
 	if enemies_in_current_room <= 0:
 		on_room_cleared()

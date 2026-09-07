@@ -150,7 +150,7 @@ animations = [{
 [node name="EternalGrudge" type="Node2D"]
 scale = Vector2(0.6, 0.6)
 script = ExtResource("1_btkd3")
-damage = 40
+damage = 30
 attack_cooldown = 0.1
 sound_effect = ExtResource("2_btkd3")
 time_to_activate_collision = 0.01

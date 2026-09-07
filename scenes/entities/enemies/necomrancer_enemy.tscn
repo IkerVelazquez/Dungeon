@@ -1,0 +1,198 @@
+[gd_scene load_steps=29 format=3 uid="uid://bmvth3yc7n6t7"]
+
+[ext_resource type="Texture2D" uid="uid://xwba3713gmev" path="res://sprites/dungeon_necromancer_idle.png" id="1_1n0al"]
+[ext_resource type="Script" uid="uid://cjt4wy6mkeaso" path="res://scripts/entities/enemies/necomrancer_enemy.gd" id="1_gslyl"]
+[ext_resource type="PackedScene" uid="uid://br1d2dqc4euvm" path="res://scenes/entities/armament/soul_projectile.tscn" id="2_tkh31"]
+[ext_resource type="Texture2D" uid="uid://rvfrr6urlrsb" path="res://sprites/dungeon_necromancer_revive.png" id="3_eqhbp"]
+[ext_resource type="PackedScene" uid="uid://jyxl0gy5j0hc" path="res://scenes/entities/props/health_potion.tscn" id="3_ev8ft"]
+[ext_resource type="PackedScene" uid="uid://c3u48nrq4oggo" path="res://scenes/entities/props/shield_potion.tscn" id="4_4r5uo"]
+[ext_resource type="Texture2D" uid="uid://dm3jmbyhvlo8h" path="res://sprites/dungeon_necromancer_soul_burst.png" id="4_cg3ak"]
+[ext_resource type="Texture2D" uid="uid://cy7n3b4td1pr3" path="res://sprites/dungeon_necromancer_walking.png" id="5_tkh31"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ilnd"]
+atlas = ExtResource("1_1n0al")
+region = Rect2(0, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nx5a5"]
+atlas = ExtResource("1_1n0al")
+region = Rect2(48, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apad5"]
+atlas = ExtResource("1_1n0al")
+region = Rect2(0, 72, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gslyl"]
+atlas = ExtResource("1_1n0al")
+region = Rect2(48, 72, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ev8ft"]
+atlas = ExtResource("3_eqhbp")
+region = Rect2(0, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r5uo"]
+atlas = ExtResource("3_eqhbp")
+region = Rect2(48, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ade0g"]
+atlas = ExtResource("3_eqhbp")
+region = Rect2(0, 72, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_duox4"]
+atlas = ExtResource("3_eqhbp")
+region = Rect2(48, 72, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b46gn"]
+atlas = ExtResource("4_cg3ak")
+region = Rect2(0, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kbyy"]
+atlas = ExtResource("4_cg3ak")
+region = Rect2(48, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_salbd"]
+atlas = ExtResource("4_cg3ak")
+region = Rect2(0, 72, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hty3d"]
+atlas = ExtResource("4_cg3ak")
+region = Rect2(48, 72, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2cutd"]
+atlas = ExtResource("5_tkh31")
+region = Rect2(0, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23bjm"]
+atlas = ExtResource("5_tkh31")
+region = Rect2(48, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cq5d"]
+atlas = ExtResource("5_tkh31")
+region = Rect2(0, 72, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_464jr"]
+atlas = ExtResource("5_tkh31")
+region = Rect2(48, 72, 48, 72)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eqhbp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ilnd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nx5a5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apad5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gslyl")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ev8ft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4r5uo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ade0g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_duox4")
+}],
+"loop": true,
+"name": &"revive",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b46gn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6kbyy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_salbd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hty3d")
+}],
+"loop": false,
+"name": &"soul_burst",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2cutd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23bjm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cq5d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_464jr")
+}],
+"loop": true,
+"name": &"walking",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eqhbp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gslyl"]
+size = Vector2(40, 63.3333)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tkh31"]
+radius = 83.9312
+
+[node name="NecomrancerEnemy" type="CharacterBody2D"]
+scale = Vector2(0.3, 0.3)
+collision_layer = 4
+collision_mask = 57
+script = ExtResource("1_gslyl")
+soul_projectile_scene = ExtResource("2_tkh31")
+health_potion_scene = ExtResource("3_ev8ft")
+shield_potion_scene = ExtResource("4_4r5uo")
+can_be_resurrected = false
+
+[node name="Animations" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_eqhbp")
+animation = &"revive"
+frame_progress = 0.688528
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_eqhbp")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, 1.66667)
+shape = SubResource("RectangleShape2D_gslyl")
+debug_color = Color(0.98215, 0, 0.364768, 0.42)
+
+[node name="SoulBurstArea" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SoulBurstArea"]
+shape = SubResource("CircleShape2D_tkh31")
+debug_color = Color(0.699745, 0.27651, 1, 0.42)
+
+[node name="SoulSpawnPoint" type="Marker2D" parent="."]
+
+[node name="Effect" type="AnimatedSprite2D" parent="."]
+
+[node name="Armament" type="Node2D" parent="."]
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+avoidance_layers = 2
+avoidance_mask = 2

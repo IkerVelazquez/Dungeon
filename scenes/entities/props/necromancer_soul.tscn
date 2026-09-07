@@ -1,0 +1,75 @@
+[gd_scene load_steps=12 format=3 uid="uid://b04bilgh1xgjw"]
+
+[ext_resource type="Script" uid="uid://duqs0j1qrbmmy" path="res://scripts/entities/enemies/necromancer_soul.gd" id="1_kru3k"]
+[ext_resource type="Texture2D" uid="uid://b670b42r7b70d" path="res://sprites/skull.png" id="2_n5cny"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jwfpd"]
+atlas = ExtResource("2_n5cny")
+region = Rect2(0, 0, 408, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y27h7"]
+atlas = ExtResource("2_n5cny")
+region = Rect2(408, 0, 408, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0h88"]
+atlas = ExtResource("2_n5cny")
+region = Rect2(0, 480, 408, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w734h"]
+atlas = ExtResource("2_n5cny")
+region = Rect2(408, 480, 408, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wam0u"]
+atlas = ExtResource("2_n5cny")
+region = Rect2(0, 960, 408, 480)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dxs4g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jwfpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y27h7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0h88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w734h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wam0u")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[sub_resource type="Animation" id="Animation_n5cny"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_kru3k"]
+resource_name = "bounce"
+loop_mode = 2
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jwfpd"]
+_data = {
+&"RESET": SubResource("Animation_n5cny"),
+&"bounce": SubResource("Animation_kru3k")
+}
+
+[node name="NecromancerSoul" type="Node2D"]
+z_index = 50
+script = ExtResource("1_kru3k")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.03, 0.03)
+sprite_frames = SubResource("SpriteFrames_dxs4g")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_jwfpd")
+}

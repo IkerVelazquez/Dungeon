@@ -25,6 +25,8 @@ var is_spawning := false
 var has_spawned := false
 var room_is_cleared := false
 
+var current_wave_id: String = ""
+
 signal room_cleared
 signal room_entered
 
@@ -71,7 +73,22 @@ func start_next_round() -> void:
 		on_room_cleared()
 		return
 
-	print("🌊 Iniciando ronda ", current_round, " / ", total_rounds)
+	current_wave_id = (
+		str(get_instance_id())
+		+ "_"
+		+ str(current_round)
+		+ "_"
+		+ str(Time.get_ticks_msec())
+	)
+
+	print(
+		"🌊 Iniciando ronda ",
+		current_round,
+		" / ",
+		total_rounds,
+		" | wave_id: ",
+		current_wave_id
+	)
 
 	generate_enemy_list_for_round(current_round)
 	await spawn_round_enemies()
@@ -176,22 +193,59 @@ func spawn_round_enemies() -> void:
 		start_next_round()
 
 
-func spawn_enemy(enemy_scene: PackedScene):
+func spawn_enemy(enemy_scene: PackedScene) -> void:
 	if enemy_scene == null:
 		return
 
-	var spawn_pos := get_spawn_position()
-	var enemy = enemy_scene.instantiate()
+	var spawn_pos: Vector2 = get_spawn_position()
+
+	var enemy: Node = (
+		enemy_scene.instantiate()
+	)
+
+
+	# IMPORTANTE:
+	# Metadata antes de _ready()
+	enemy.set_meta(
+		"source_spawner",
+		self
+	)
+
+	enemy.set_meta(
+		"wave_id",
+		current_wave_id
+	)
+
 
 	get_parent().add_child(enemy)
-	enemy.global_position = spawn_pos
+
+
+	if enemy is Node2D:
+		var enemy_2d := enemy as Node2D
+		enemy_2d.global_position = spawn_pos
+
+
+	register_enemy(enemy)
+
+func register_enemy(enemy: Node) -> void:
+	if enemy == null:
+		return
 
 	current_enemies += 1
 	GameManager.enemy_spawned()
 
 	if enemy.has_signal("died"):
-		enemy.died.connect(_on_enemy_died)
+		if not enemy.died.is_connected(
+			_on_enemy_died
+		):
+			enemy.died.connect(
+				_on_enemy_died
+			)
 
+	print(
+		"👾 Enemigo registrado. Total: ",
+		current_enemies
+	)
 
 func get_spawn_position() -> Vector2:
 	match spawn_mode:
@@ -265,3 +319,28 @@ func _on_active_spawner_body_entered(body: Node2D) -> void:
 
 	if disable_trigger_after_enter and has_node("Active_spawner/spawner_area"):
 		$Active_spawner/spawner_area.queue_free()
+
+func register_replacement_enemy(
+	enemy: Node
+) -> void:
+	if enemy == null:
+		return
+
+	# NO aumentamos current_enemies.
+	# NO llamamos GameManager.enemy_spawned().
+	#
+	# Este enemigo está ocupando el lugar
+	# del Ilusionista.
+
+	if enemy.has_signal("died"):
+		if not enemy.died.is_connected(
+			_on_enemy_died
+		):
+			enemy.died.connect(
+				_on_enemy_died
+			)
+
+	print(
+		"🎭 Enemigo reemplazado | Total sigue: ",
+		current_enemies
+	)

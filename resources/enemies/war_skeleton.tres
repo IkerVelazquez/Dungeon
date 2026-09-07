@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemySpawnData" load_steps=3 format=3 uid="uid://cfsw6dd7aus7i"]
+
+[ext_resource type="Script" uid="uid://wc64q0180so1" path="res://scripts/resources/enemy_spawn_data.gd" id="1_emaif"]
+[ext_resource type="PackedScene" uid="uid://ccpbsdcqjlu4t" path="res://scenes/entities/enemies/chaos_enemy.tscn" id="1_qe08h"]
+
+[resource]
+script = ExtResource("1_emaif")
+enemy_name = "Esqueleto de Guerra"
+enemy_scene = ExtResource("1_qe08h")
+min_count = 2
+max_count = 3
+spawn_chance = 20.0
+chance_increase_per_round = 10.0
+max_spawn_chance = 60.0
+metadata/_custom_type_script = "uid://wc64q0180so1"

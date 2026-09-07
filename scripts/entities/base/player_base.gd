@@ -18,6 +18,8 @@ enum AimMode {
 
 @export var meteor_scene: PackedScene
 
+@export var external_knockback_friction: float = 900.0
+
 var aim_mode: AimMode = AimMode.MOUSE
 var controller_aim_direction := Vector2.RIGHT
 
@@ -57,6 +59,21 @@ var adrenaline_speed_bonus := 0.15
 var adrenaline_melee_damage_bonus := 0.10
 
 var adrenaline_activation_id := 0
+
+var external_knockback_velocity: Vector2 = Vector2.ZERO
+
+# =====================================================
+# ILUSIONIST CURSES
+# =====================================================
+
+var illusion_slow_multiplier: float = 1.0
+var illusion_slow_id: int = 0
+
+var illusion_ice_active: bool = false
+var illusion_ice_id: int = 0
+
+@export var illusion_ice_acceleration: float = 220.0
+@export var illusion_ice_friction: float = 35.0
 
 @export var aim_deadzone := 0.25
 
@@ -252,14 +269,104 @@ func get_taken_damage_multiplier(resistance_percent: float, penalty_percent: flo
 	return max(0.1, multiplier)
 	
 func die() -> void:
+	clear_illusion_effects()
+	clear_camera_status_effects()
+
 	player_died.emit()
 	died_.emit()
+
 	queue_free()
+	
+func clear_illusion_effects() -> void:
+	illusion_slow_id += 1
+	illusion_ice_id += 1
+
+	illusion_slow_multiplier = 1.0
+	illusion_ice_active = false
+	
+func clear_camera_status_effects() -> void:
+	var camera: Camera2D = (
+		GameManager.current_camera
+		as Camera2D
+	)
+
+	if camera == null:
+		return
+
+	if camera.has_method(
+		"clear_temporary_effects"
+	):
+		camera.clear_temporary_effects()
 
 
 func handle_movement(delta: float) -> void:
-	move_direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = move_direction * speed
+	move_direction = Input.get_vector(
+		"move_left",
+		"move_right",
+		"move_up",
+		"move_down"
+	)
+
+
+	# =====================================================
+	# KNOCKBACK EXTERNO
+	# =====================================================
+
+	if external_knockback_velocity.length() > 0.1:
+		velocity = external_knockback_velocity
+
+		external_knockback_velocity = (
+			external_knockback_velocity.move_toward(
+				Vector2.ZERO,
+				external_knockback_friction * delta
+			)
+		)
+
+		move_and_slide()
+		return
+
+
+	var movement_speed: float = (
+		get_current_movement_speed()
+	)
+
+
+	# =====================================================
+	# HIELO
+	# =====================================================
+
+	if illusion_ice_active:
+		var desired_velocity: Vector2 = (
+			move_direction
+			* movement_speed
+		)
+
+		if move_direction != Vector2.ZERO:
+			# Tarda en adquirir la nueva dirección.
+			velocity = velocity.move_toward(
+				desired_velocity,
+				illusion_ice_acceleration * delta
+			)
+		else:
+			# Continúa deslizándose.
+			velocity = velocity.move_toward(
+				Vector2.ZERO,
+				illusion_ice_friction * delta
+			)
+
+		move_and_slide()
+		return
+
+
+	# =====================================================
+	# MOVIMIENTO NORMAL
+	# =====================================================
+
+	velocity = (
+		move_direction
+		* movement_speed
+	)
+
 	move_and_slide()
 
 func should_passive_ignore_damage() -> bool:
@@ -527,3 +634,156 @@ func get_final_ranged_damage(base_damage: int) -> int:
 	final_damage *= get_total_damage_bonus()
 
 	return int(round(final_damage))
+
+func apply_external_knockback(
+	direction: Vector2,
+	force: float
+) -> void:
+	if direction == Vector2.ZERO:
+		return
+
+	external_knockback_velocity = (
+		direction.normalized()
+		* force
+	)
+
+func apply_illusion_slow(
+	slow_percent: float,
+	duration: float
+) -> void:
+	illusion_slow_id += 1
+
+	var current_id: int = illusion_slow_id
+
+	var clamped_slow: float = clampf(
+		slow_percent,
+		0.0,
+		0.9
+	)
+
+	illusion_slow_multiplier = (
+		1.0
+		- clamped_slow
+	)
+
+	print(
+		"🐌 Lentitud: ",
+		clamped_slow * 100.0,
+		"% durante ",
+		duration,
+		"s"
+	)
+
+
+	# =====================================================
+	# ZOOM
+	# =====================================================
+
+	var camera: Camera2D = (
+		GameManager.current_camera
+		as Camera2D
+	)
+
+	if camera != null:
+		if camera.has_method(
+			"start_slow_effect"
+		):
+			camera.start_slow_effect()
+
+
+	# =====================================================
+	# DURACIÓN
+	# =====================================================
+
+	await get_tree().create_timer(
+		duration
+	).timeout
+
+	if current_id != illusion_slow_id:
+		return
+
+	illusion_slow_multiplier = 1.0
+
+
+	# =====================================================
+	# RESTAURAR CÁMARA
+	# =====================================================
+
+	if camera != null:
+		if camera.has_method(
+			"stop_slow_effect"
+		):
+			camera.stop_slow_effect()
+
+	print(
+		"🐌 Slow terminado"
+	)
+
+
+func apply_illusion_ice(
+	duration: float
+) -> void:
+	illusion_ice_id += 1
+
+	var current_id: int = illusion_ice_id
+
+	illusion_ice_active = true
+
+	print(
+		"🧊 Movimiento de hielo durante ",
+		duration,
+		"s"
+	)
+
+
+	# =====================================================
+	# EFECTO VISUAL
+	# =====================================================
+
+	var camera: Camera2D = (
+		GameManager.current_camera
+		as Camera2D
+	)
+
+	if camera != null:
+		if camera.has_method(
+			"start_ice_effect"
+		):
+			camera.start_ice_effect()
+
+	GameManager.shake_camera(
+		2.5
+	)
+
+
+	# =====================================================
+	# DURACIÓN
+	# =====================================================
+
+	await get_tree().create_timer(
+		duration
+	).timeout
+
+	if current_id != illusion_ice_id:
+		return
+
+	illusion_ice_active = false
+
+
+	# =====================================================
+	# QUITAR EFECTO
+	# =====================================================
+
+	if camera != null:
+		if camera.has_method(
+			"stop_ice_effect"
+		):
+			camera.stop_ice_effect()
+
+	print(
+		"🧊 Hielo terminado"
+	)
+
+func get_current_movement_speed() -> float:
+	return speed * illusion_slow_multiplier
+	

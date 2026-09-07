@@ -23,6 +23,10 @@ class_name EnemyBase
 @export_range(0.0, 1.0) var coin_drop_chance := 0.25
 @export var coin_reward_amount := 1
 
+@export_group("Necromancer")
+@export var necromancer_soul_scene: PackedScene
+@export var can_be_resurrected: bool = true
+
 @onready var animations: AnimatedSprite2D = get_node_or_null("Animations")
 @onready var death_effect: AnimatedSprite2D = get_node_or_null("DeathEffect")
 
@@ -108,17 +112,57 @@ func die() -> void:
 
 	is_dead = true
 	velocity = Vector2.ZERO
+
 	$Animations.visible = false
 	$Armament.visible = false
 
-	died.emit()
-	GameManager.enemy_died()
 
-	try_drop_coin_reward()
+	var was_revived: bool = get_meta(
+		"necromancer_revived",
+		false
+	)
+
+
+	# =====================================================
+	# MUERTE
+	# =====================================================
+
+	died.emit()
+
+	GameManager.enemy_died(
+		not was_revived
+	)
+
+
+	# =====================================================
+	# RECOMPENSAS
+	# =====================================================
+
+	if not was_revived:
+		try_drop_coin_reward()
+
+
+	# =====================================================
+	# CALAVERA
+	# =====================================================
+
+	if not was_revived:
+		try_spawn_necromancer_soul()
+
+
 	on_death()
 
-	set_deferred("collision_layer", 0)
-	set_deferred("collision_mask", 0)
+
+	set_deferred(
+		"collision_layer",
+		0
+	)
+
+	set_deferred(
+		"collision_mask",
+		0
+	)
+
 
 	await play_death_effect()
 
@@ -195,3 +239,138 @@ func apply_poison(total_damage: int, seconds: float) -> void:
 		animations.modulate = Color.WHITE
 
 	is_poisoned = false
+
+func try_spawn_necromancer_soul() -> void:
+	
+	if not can_be_resurrected:
+		return
+	
+	# Un enemigo revivido no deja otra calavera.
+	if get_meta("necromancer_revived", false):
+		return
+
+	var my_wave_id: String = get_meta(
+		"wave_id",
+		""
+	)
+
+	if my_wave_id.is_empty():
+		print("⚠️ Enemy sin wave_id: ", name)
+		return
+
+
+	# =====================================================
+	# BUSCAR NIGROMANTE DE LA MISMA OLEADA
+	# =====================================================
+
+	var has_necromancer_in_wave: bool = false
+
+	var necromancers: Array[Node] = (
+		get_tree().get_nodes_in_group(
+			"necromancers"
+		)
+	)
+
+	for necromancer: Node in necromancers:
+		if not is_instance_valid(necromancer):
+			continue
+
+		if necromancer.is_dead:
+			continue
+
+		var necromancer_wave_id: String = (
+			necromancer.get_meta(
+				"wave_id",
+				""
+			)
+		)
+
+		if necromancer_wave_id == my_wave_id:
+			has_necromancer_in_wave = true
+			break
+
+
+	if not has_necromancer_in_wave:
+		return
+
+
+	# =====================================================
+	# ESCENA DE LA CALAVERA
+	# =====================================================
+
+	if necromancer_soul_scene == null:
+		print(
+			"⚠️ Falta necromancer_soul_scene en ",
+			name
+		)
+		return
+
+
+	# =====================================================
+	# OBTENER AUTOMÁTICAMENTE MI PROPIA ESCENA
+	# =====================================================
+
+	if scene_file_path.is_empty():
+		print(
+			"⚠️ No se pudo obtener scene_file_path de ",
+			name
+		)
+		return
+
+	var source_scene: PackedScene = (
+		load(scene_file_path) as PackedScene
+	)
+
+	if source_scene == null:
+		print(
+			"⚠️ No se pudo cargar escena original: ",
+			scene_file_path
+		)
+		return
+
+
+	# =====================================================
+	# CREAR SOUL
+	# =====================================================
+
+	var soul: Node = necromancer_soul_scene.instantiate()
+
+	if soul == null:
+		return
+
+
+	var death_position: Vector2 = global_position
+
+	var target_parent: Node = get_parent()
+
+	if target_parent == null:
+		target_parent = get_tree().current_scene
+
+
+	target_parent.add_child(soul)
+
+
+	var source_spawner: Node = null
+
+	if has_meta("source_spawner"):
+		source_spawner = get_meta(
+			"source_spawner"
+		) as Node
+
+
+	if soul.has_method("setup"):
+		soul.setup(
+			source_scene,
+			max_health,
+			source_spawner,
+			my_wave_id,
+			death_position
+		)
+
+
+	print(
+		"💀 SOUL CREADA: ",
+		name,
+		" | enemigo murió en: ",
+		death_position
+	)

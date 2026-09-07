@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://u155jiscnl00"]
+[gd_scene load_steps=18 format=3 uid="uid://u155jiscnl00"]
 
 [ext_resource type="Script" uid="uid://d0qd514sttxhi" path="res://scripts/core/dungeon_generator.gd" id="4_8dbsj"]
 [ext_resource type="PackedScene" uid="uid://cip2o80hnoh3p" path="res://scenes/levels/rooms/room_1.tscn" id="6_4whrg"]
@@ -15,6 +15,8 @@
 [ext_resource type="Resource" uid="uid://cdxnphwwhfp7" path="res://resources/portals/red_portal.tres" id="12_5p1vy"]
 [ext_resource type="AudioStream" uid="uid://b0pqoosmijhpc" path="res://Sounds/Music/music1.mp3" id="14_5ucme"]
 [ext_resource type="PackedScene" uid="uid://4spnta7s3pm3" path="res://scenes/ui/minimap.tscn" id="15_7my18"]
+[ext_resource type="Texture2D" uid="uid://dvw8pll0tfbhj" path="res://sprites/UI/ice_frame.png" id="15_35lpc"]
+[ext_resource type="PackedScene" uid="uid://bi746o86i3wsl" path="res://scenes/entities/props/darkness_effect.tscn" id="16_5p1vy"]
 
 [node name="TestLevel" type="Node2D"]
 
@@ -32,18 +34,38 @@ possible_portals = Array[ExtResource("9_b3bk6")]([ExtResource("10_5ucme"), ExtRe
 dungeon_music = ExtResource("14_5ucme")
 
 [node name="Camera2D" type="Camera2D" parent="." groups=["camera"]]
+z_index = 90
 zoom = Vector2(4, 4)
 script = ExtResource("8_8dbsj")
 
+[node name="IceEffectLayer" type="CanvasLayer" parent="Camera2D"]
+
+[node name="IceFlash" type="ColorRect" parent="Camera2D/IceEffectLayer"]
+offset_left = 74.0
+offset_top = 76.0
+offset_right = 1834.0
+offset_bottom = 922.0
+mouse_filter = 2
+
+[node name="IceBorder" type="TextureRect" parent="Camera2D/IceEffectLayer"]
+offset_left = -32.0
+offset_top = -64.0
+offset_right = 3970.0
+offset_bottom = 2138.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("15_35lpc")
+
 [node name="ColorRect" type="ColorRect" parent="."]
 z_index = -1
-offset_left = -3506.0
-offset_top = -2424.0
-offset_right = 5001.0
-offset_bottom = 3655.0
+offset_left = -3399.0
+offset_top = -2334.0
+offset_right = 5108.0
+offset_bottom = 3745.0
 mouse_filter = 2
 color = Color(0.0807833, 0.0807833, 0.0807833, 1)
 
 [node name="CanvasLayer" parent="." instance=ExtResource("15_7my18")]
 scale = Vector2(1.2, 1.2)
 transform = Transform2D(1.2, 0, 0, 1.2, 0, 0)
+
+[node name="DarknessEffect" parent="." instance=ExtResource("16_5p1vy")]

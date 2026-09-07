@@ -1,0 +1,141 @@
+[gd_scene load_steps=21 format=3 uid="uid://xynslml6peb7"]
+
+[ext_resource type="Script" uid="uid://dpkhbf6g3xf1y" path="res://scripts/systems/dash_hazard.gd" id="1_jrqc3"]
+[ext_resource type="Texture2D" uid="uid://c6ba3gobyega2" path="res://sprites/effects/smoke/red_smoke_1.png" id="1_syyx0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jrqc3"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(0, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sb2v7"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(64, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhovq"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(128, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwuss"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(192, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rppra"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(256, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_diu4w"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(320, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k8e8i"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(384, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_04tc4"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(448, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obsnh"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(512, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkj7b"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(576, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sj3kh"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(640, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_edqt3"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(704, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6d2ot"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(768, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86vha"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(832, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulqa4"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(896, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ws8p0"]
+atlas = ExtResource("1_syyx0")
+region = Rect2(960, 384, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6tky0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jrqc3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sb2v7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lhovq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwuss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rppra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_diu4w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k8e8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_04tc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obsnh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bkj7b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sj3kh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_edqt3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6d2ot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86vha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulqa4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ws8p0")
+}],
+"loop": false,
+"name": &"active",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kv5vd"]
+
+[node name="DashHazard" type="Node2D"]
+z_index = 10
+script = ExtResource("1_jrqc3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_6tky0")
+animation = &"active"
+
+[node name="DamageArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea"]
+shape = SubResource("RectangleShape2D_kv5vd")
+debug_color = Color(0.99413, 0, 0.226983, 0.42)

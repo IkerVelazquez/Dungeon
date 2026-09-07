@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3 uid="uid://3ho7d36r6ew8"]
+[gd_scene load_steps=57 format=3 uid="uid://3ho7d36r6ew8"]
 
 [ext_resource type="Script" uid="uid://d4mp41rn3bkx8" path="res://scripts/entities/enemies/distance_enemy.gd" id="1_s0bp4"]
 [ext_resource type="PackedScene" uid="uid://bp3oexf5ee5ug" path="res://scenes/entities/armament/enemy_bow.tscn" id="2_mt16v"]
@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://v7ubt4gynoyf" path="res://Sounds/Effects/enemy_hit.mp3" id="5_6gbgn"]
 [ext_resource type="AudioStream" uid="uid://bs1m80f2u12wp" path="res://Sounds/Effects/enemy_death.mp3" id="6_rh71v"]
 [ext_resource type="Texture2D" uid="uid://ba4huknf1mac0" path="res://sprites/dungeon_rock_ogre_idle.png" id="7_s0bp4"]
+[ext_resource type="PackedScene" uid="uid://b04bilgh1xgjw" path="res://scenes/entities/props/necromancer_soul.tscn" id="7_y2523"]
 [ext_resource type="Texture2D" uid="uid://clygmmhapbedk" path="res://sprites/dungeon_rock_ogre_walking.png" id="8_s0bp4"]
 [ext_resource type="Texture2D" uid="uid://c6ba3gobyega2" path="res://sprites/effects/smoke/red_smoke_1.png" id="9_f2g6t"]
 
@@ -345,6 +346,7 @@ health_potion_scene = ExtResource("3_y2523")
 shield_potion_scene = ExtResource("4_dujcf")
 hit_sound = ExtResource("5_6gbgn")
 death_sound = ExtResource("6_rh71v")
+necromancer_soul_scene = ExtResource("7_y2523")
 
 [node name="Animations" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_ws80b")

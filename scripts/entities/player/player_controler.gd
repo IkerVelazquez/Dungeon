@@ -74,7 +74,7 @@ func _ready() -> void:
 
 	kill_confirmed.connect(_on_kill_confirmed)
 	kill_confirm_timer.timeout.connect(_on_kill_confirm_timer_timeout)
-	
+
 func _physics_process(delta: float) -> void:
 	handle_movement(delta)
 	handle_aim_input()
@@ -84,18 +84,10 @@ func _physics_process(delta: float) -> void:
 	update_animation()
 	handle_walk_effect()
 
+
 func handle_movement(delta: float) -> void:
-	move_direction = Input.get_vector(
-		"move_left",
-		"move_right",
-		"move_up",
-		"move_down"
-	)
+	super.handle_movement(delta)
 
-	velocity = move_direction * speed
-	move_and_slide()
-
-	handle_walk_effect()
 	
 func handle_walk_effect() -> void:
 	if walk_animation == null:

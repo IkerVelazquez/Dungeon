@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3 uid="uid://doyrwrojea3ay"]
+
+[ext_resource type="Script" uid="uid://bkgucy18ngprp" path="res://scripts/entities/armament/ranged_weapon.gd" id="1_oye7q"]
+[ext_resource type="PackedScene" uid="uid://nncw3mbmyy0t" path="res://scenes/entities/armament/enemy_energy.tscn" id="2_oye7q"]
+[ext_resource type="Texture2D" uid="uid://c60h4nrttypik" path="res://sprites/armament/Animated_wand.png" id="3_db775"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0v1j"]
+atlas = ExtResource("3_db775")
+region = Rect2(0, 0, 16, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmjyb"]
+atlas = ExtResource("3_db775")
+region = Rect2(16, 0, 16, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60odl"]
+atlas = ExtResource("3_db775")
+region = Rect2(32, 0, 16, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jt67l"]
+atlas = ExtResource("3_db775")
+region = Rect2(0, 34, 16, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tedpo"]
+atlas = ExtResource("3_db775")
+region = Rect2(0, 0, 16, 34)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b8ufn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0v1j")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xmjyb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60odl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jt67l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tedpo")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 8.0
+}]
+
+[node name="EnergyEnemyWeapon" type="Node2D"]
+script = ExtResource("1_oye7q")
+projectile_scene = ExtResource("2_oye7q")
+projectile_speed = 190.0
+
+[node name="Fire_point" type="Marker2D" parent="."]
+position = Vector2(0, -12)
+
+[node name="Weapon_animations" type="AnimatedSprite2D" parent="."]
+visible = false
+sprite_frames = SubResource("SpriteFrames_b8ufn")
+animation = &"shoot"
+autoplay = "default"

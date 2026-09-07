@@ -13,6 +13,8 @@ enum DoorOrientation {
 @export var horizontal_collision_size := Vector2(116, 16)
 @export var vertical_collision_size := Vector2(24, 81)
 
+@export var rotate_sprite_with_orientation: bool = true
+
 @export var close_effect_position := Vector2.ZERO
 @export var close_effect_animation := "default"
 
@@ -31,15 +33,18 @@ var is_open := true
 func _ready() -> void:
 	trigger_area.body_entered.connect(_on_body_entered)
 
-	setup_shape(trigger_collider)
-	setup_shape(blocker_collider)
+	configure_orientation()
 
 	if close_effect:
 		close_effect.visible = false
 		close_effect.position = close_effect_position
 
-		if not close_effect.animation_finished.is_connected(_on_close_effect_finished):
-			close_effect.animation_finished.connect(_on_close_effect_finished)
+		if not close_effect.animation_finished.is_connected(
+			_on_close_effect_finished
+		):
+			close_effect.animation_finished.connect(
+				_on_close_effect_finished
+			)
 
 	if is_open:
 		open()
@@ -47,15 +52,39 @@ func _ready() -> void:
 		close()
 
 
+func configure_orientation() -> void:
+	setup_shape(trigger_collider)
+	setup_shape(blocker_collider)
+
+	if not rotate_sprite_with_orientation:
+		return
+
+	match orientation:
+		DoorOrientation.HORIZONTAL:
+			sprite_node.rotation = 0.0
+
+		DoorOrientation.VERTICAL:
+			sprite_node.rotation = deg_to_rad(90.0)
+
+
 func setup_shape(collider: CollisionShape2D) -> void:
+	if collider == null:
+		return
+
 	if collider.shape == null:
 		collider.shape = RectangleShape2D.new()
 
 	if not collider.shape is RectangleShape2D:
-		push_warning("La puerta necesita RectangleShape2D.")
+		push_warning(
+			"La puerta necesita RectangleShape2D."
+		)
 		return
 
-	var rect := collider.shape.duplicate() as RectangleShape2D
+	# Hace único el recurso para esta instancia.
+	var rect: RectangleShape2D = (
+		collider.shape.duplicate() as RectangleShape2D
+	)
+
 	collider.shape = rect
 
 	match orientation:
@@ -72,7 +101,10 @@ func open() -> void:
 	if open_texture:
 		sprite_node.texture = open_texture
 
-	blocker_collider.set_deferred("disabled", true)
+	blocker_collider.set_deferred(
+		"disabled",
+		true
+	)
 
 
 func close() -> void:
@@ -81,7 +113,10 @@ func close() -> void:
 	if closed_texture:
 		sprite_node.texture = closed_texture
 
-	blocker_collider.set_deferred("disabled", false)
+	blocker_collider.set_deferred(
+		"disabled",
+		false
+	)
 
 	play_close_effect()
 
@@ -91,7 +126,10 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 
 	if body.is_in_group("player"):
-		print("Entrando por puerta:", direction)
+		print(
+			"Entrando por puerta: ",
+			direction
+		)
 
 
 func play_close_effect() -> void:
@@ -101,7 +139,9 @@ func play_close_effect() -> void:
 	close_effect.position = close_effect_position
 	close_effect.visible = true
 	close_effect.frame = 0
-	close_effect.play(close_effect_animation)
+	close_effect.play(
+		close_effect_animation
+	)
 
 
 func _on_close_effect_finished() -> void:

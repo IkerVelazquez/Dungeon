@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemySpawnData" load_steps=3 format=3 uid="uid://bjy8n3eu3irdc"]
+
+[ext_resource type="Script" uid="uid://wc64q0180so1" path="res://scripts/resources/enemy_spawn_data.gd" id="1_8haao"]
+[ext_resource type="PackedScene" uid="uid://kppydb75g0e2" path="res://scenes/entities/enemies/illusionist_enemy.tscn" id="1_s0c48"]
+
+[resource]
+script = ExtResource("1_8haao")
+enemy_name = "Ilusionista"
+enemy_scene = ExtResource("1_s0c48")
+min_count = 1
+max_count = 2
+spawn_chance = 25.0
+chance_increase_per_round = 0.0
+max_spawn_chance = 50.0
+metadata/_custom_type_script = "uid://wc64q0180so1"
