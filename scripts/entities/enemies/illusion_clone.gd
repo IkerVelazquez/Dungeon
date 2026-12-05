@@ -7,7 +7,7 @@ enum CurseType {
 	ICE
 }
 
-
+@export var spawn_sound:AudioStream
 @export_group("Curse")
 
 @export var slow_percent: float = 0.40
@@ -15,6 +15,8 @@ enum CurseType {
 
 @export var ice_duration: float = 5.0
 
+@export var cold_sound: AudioStream
+@export var slow_sound: AudioStream
 
 @export_group("Visual")
 
@@ -56,6 +58,7 @@ func _ready() -> void:
 
 	nav_agent.path_desired_distance = 8.0
 	nav_agent.target_desired_distance = 12.0
+	AudioManager.play_sfx_pooled(spawn_sound,4.0)
 
 func _physics_process(delta: float) -> void:
 	if clone_destroyed:
@@ -125,8 +128,10 @@ func apply_random_curse(
 
 	if randi() % 2 == 0:
 		curse = CurseType.SLOW
+		AudioManager.play_sfx(slow_sound,7.0)
 	else:
 		curse = CurseType.ICE
+		AudioManager.play_sfx(cold_sound,6.0)
 
 	match curse:
 		CurseType.SLOW:
@@ -139,7 +144,7 @@ func apply_random_curse(
 			):
 				player.apply_illusion_slow(
 					slow_percent,
-					slow_duration
+					slow_duration,
 				)
 
 		CurseType.ICE:

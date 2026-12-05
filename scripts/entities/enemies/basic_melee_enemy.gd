@@ -8,6 +8,7 @@ enum EnemyTactic {
 	WAIT_CLOSE
 }
 
+@export var spawn_sound: AudioStream
 @export var tactic: EnemyTactic = EnemyTactic.CHASE
 @export var keep_distance := 120.0
 @export var wait_distance := 60.0
@@ -89,6 +90,7 @@ func _ready():
 		self,
 		EnemyTacticalManager.CombatType.MELEE
 	)
+	AudioManager.play_sfx_pooled(spawn_sound,4.0)
 
 func _physics_process(delta):
 	

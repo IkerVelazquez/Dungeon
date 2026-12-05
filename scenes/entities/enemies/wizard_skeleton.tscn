@@ -1,6 +1,7 @@
-[gd_scene load_steps=56 format=3 uid="uid://bj3xsqbok7r7n"]
+[gd_scene load_steps=57 format=3 uid="uid://bj3xsqbok7r7n"]
 
 [ext_resource type="Script" uid="uid://d4mp41rn3bkx8" path="res://scripts/entities/enemies/distance_enemy.gd" id="1_0wmw7"]
+[ext_resource type="AudioStream" uid="uid://2sb3y17if7m1" path="res://Sounds/Effects/spawn.wav" id="2_ite2w"]
 [ext_resource type="PackedScene" uid="uid://jyxl0gy5j0hc" path="res://scenes/entities/props/health_potion.tscn" id="3_ite2w"]
 [ext_resource type="PackedScene" uid="uid://c3u48nrq4oggo" path="res://scenes/entities/props/shield_potion.tscn" id="4_n6vn6"]
 [ext_resource type="AudioStream" uid="uid://v7ubt4gynoyf" path="res://Sounds/Effects/enemy_hit.mp3" id="5_nvpuh"]
@@ -330,6 +331,7 @@ animations = [{
 collision_layer = 4
 collision_mask = 57
 script = ExtResource("1_0wmw7")
+spawn_sound = ExtResource("2_ite2w")
 detection_range = 190.0
 weapon_scene = ExtResource("10_0rmpp")
 weapon_distance = 12.0

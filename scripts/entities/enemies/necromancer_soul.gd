@@ -84,13 +84,13 @@ func setup(
 	)
 
 
-func _draw() -> void:
-	# Punto rojo de diagnóstico.
-	draw_circle(
-		Vector2.ZERO,
-		8.0,
-		Color.RED
-	)
+#func _draw() -> void:
+	## Punto rojo de diagnóstico.
+	#draw_circle(
+		#Vector2.ZERO,
+		#8.0,
+		#Color.RED
+	#)
 
 
 func can_be_revived() -> bool:

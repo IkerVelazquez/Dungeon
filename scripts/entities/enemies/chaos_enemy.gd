@@ -13,6 +13,7 @@ enum AttackType {
 # MOVIMIENTO
 # =========================================================
 
+@export var spawn_sound: AudioStream
 @export_group("Movement")
 
 @export var preferred_distance: float = 130.0
@@ -42,6 +43,7 @@ enum AttackType {
 
 @export var projectile_count: int = 5
 @export var projectile_spread_degrees: float = 65.0
+@export var energy_sound: AudioStream
 
 
 
@@ -135,6 +137,7 @@ func _ready() -> void:
 	player = GameManager.current_player
 
 	equip_weapon()
+	AudioManager.play_sfx_pooled(spawn_sound,4.0)
 
 
 # =========================================================
@@ -411,6 +414,7 @@ func projectile_fan_attack() -> void:
 	is_attacking = true
 	can_attack = false
 	velocity = Vector2.ZERO
+	AudioManager.play_sfx(energy_sound,4.0)
 
 	play_animation_if_exists(
 		"attack_range"

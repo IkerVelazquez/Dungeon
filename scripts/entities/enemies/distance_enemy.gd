@@ -9,7 +9,7 @@ enum RangedMovementStyle {
 	KITE			# Retrocede constantemente si el jugador intenta acercarse
 }
 
-
+@export var spawn_sound: AudioStream
 @export_group("Detection")
 @export var detection_range := 600.0
 
@@ -97,6 +97,7 @@ func _ready() -> void:
 		shoot_timer.timeout.connect(
 			_on_shoot_timer_timeout
 		)
+	AudioManager.play_sfx(spawn_sound,4.0)
 
 func _physics_process(delta: float) -> void:
 	update_player_ref()

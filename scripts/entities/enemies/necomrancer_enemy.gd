@@ -1,7 +1,7 @@
 extends EnemyBase
 class_name NecromancerEnemy
 
-
+@export var spawn_sound:AudioStream
 # =========================================================
 # MOVIMIENTO
 # =========================================================
@@ -104,6 +104,7 @@ func _ready() -> void:
 	)
 
 	start_dark_ritual_timer()
+	AudioManager.play_sfx_pooled(spawn_sound,4.0)
 	
 func _physics_process(delta: float) -> void:
 	if is_dead:

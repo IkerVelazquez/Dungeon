@@ -2,6 +2,7 @@ extends EnemyBase
 class_name IllusionistEnemy
 
 
+@export var spawn_sound:AudioStream
 @export_group("Clones")
 
 @export var clone_scene: PackedScene
@@ -63,6 +64,7 @@ func _ready() -> void:
 	nav_agent.target_desired_distance = 12.0
 
 	call_deferred("_start_illusion")
+	AudioManager.play_sfx_pooled(spawn_sound,4.0)
 
 
 func _start_illusion() -> void:

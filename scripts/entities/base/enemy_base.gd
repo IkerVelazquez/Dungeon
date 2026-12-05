@@ -51,7 +51,7 @@ func take_damage(amount: int, from_position: Vector2 = global_position) -> void:
 
 	can_take_damage = false
 
-	AudioManager.play_sfx(hit_sound,-4.0)
+	AudioManager.play_sfx(hit_sound,1.0)
 
 	current_health -= amount
 	health_changed.emit(current_health, max_health)

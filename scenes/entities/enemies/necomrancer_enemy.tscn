@@ -1,13 +1,16 @@
-[gd_scene load_steps=29 format=3 uid="uid://bmvth3yc7n6t7"]
+[gd_scene load_steps=49 format=3 uid="uid://bmvth3yc7n6t7"]
 
 [ext_resource type="Texture2D" uid="uid://xwba3713gmev" path="res://sprites/dungeon_necromancer_idle.png" id="1_1n0al"]
 [ext_resource type="Script" uid="uid://cjt4wy6mkeaso" path="res://scripts/entities/enemies/necomrancer_enemy.gd" id="1_gslyl"]
+[ext_resource type="AudioStream" uid="uid://2sb3y17if7m1" path="res://Sounds/Effects/spawn.wav" id="2_ade0g"]
 [ext_resource type="PackedScene" uid="uid://br1d2dqc4euvm" path="res://scenes/entities/armament/soul_projectile.tscn" id="2_tkh31"]
 [ext_resource type="Texture2D" uid="uid://rvfrr6urlrsb" path="res://sprites/dungeon_necromancer_revive.png" id="3_eqhbp"]
 [ext_resource type="PackedScene" uid="uid://jyxl0gy5j0hc" path="res://scenes/entities/props/health_potion.tscn" id="3_ev8ft"]
 [ext_resource type="PackedScene" uid="uid://c3u48nrq4oggo" path="res://scenes/entities/props/shield_potion.tscn" id="4_4r5uo"]
 [ext_resource type="Texture2D" uid="uid://dm3jmbyhvlo8h" path="res://sprites/dungeon_necromancer_soul_burst.png" id="4_cg3ak"]
+[ext_resource type="AudioStream" uid="uid://v7ubt4gynoyf" path="res://Sounds/Effects/enemy_hit.mp3" id="5_ev8ft"]
 [ext_resource type="Texture2D" uid="uid://cy7n3b4td1pr3" path="res://sprites/dungeon_necromancer_walking.png" id="5_tkh31"]
+[ext_resource type="Texture2D" uid="uid://c6ba3gobyega2" path="res://sprites/effects/smoke/red_smoke_1.png" id="10_4r5uo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7ilnd"]
 atlas = ExtResource("1_1n0al")
@@ -152,14 +155,136 @@ size = Vector2(40, 63.3333)
 [sub_resource type="CircleShape2D" id="CircleShape2D_tkh31"]
 radius = 83.9312
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfyrh"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(0, 768, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rwbew"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(64, 768, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywdfk"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(128, 768, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6n8kn"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(192, 768, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g05ko"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(256, 768, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7mqq"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(320, 768, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aiotb"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(384, 768, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sw6h3"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(448, 768, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2w8n"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(512, 768, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avci2"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(576, 768, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2ukc"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(640, 768, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtxmd"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(704, 768, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1608"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(768, 768, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crft7"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(832, 768, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dlj1"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(896, 768, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_csasv"]
+atlas = ExtResource("10_4r5uo")
+region = Rect2(960, 768, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ade0g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mfyrh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rwbew")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywdfk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6n8kn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g05ko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7mqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aiotb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sw6h3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2w8n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avci2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2ukc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jtxmd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1608")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crft7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5dlj1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_csasv")
+}],
+"loop": false,
+"name": &"death",
+"speed": 32.0
+}]
+
 [node name="NecomrancerEnemy" type="CharacterBody2D"]
 scale = Vector2(0.3, 0.3)
 collision_layer = 4
 collision_mask = 57
 script = ExtResource("1_gslyl")
+spawn_sound = ExtResource("2_ade0g")
 soul_projectile_scene = ExtResource("2_tkh31")
 health_potion_scene = ExtResource("3_ev8ft")
 shield_potion_scene = ExtResource("4_4r5uo")
+hit_sound = ExtResource("5_ev8ft")
 can_be_resurrected = false
 
 [node name="Animations" type="AnimatedSprite2D" parent="."]
@@ -196,3 +321,7 @@ debug_color = Color(0.699745, 0.27651, 1, 0.42)
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 avoidance_layers = 2
 avoidance_mask = 2
+
+[node name="DeathEffect" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ade0g")
+animation = &"death"

@@ -1,8 +1,9 @@
-[gd_scene load_steps=60 format=3 uid="uid://oayuvn2gmvth"]
+[gd_scene load_steps=61 format=3 uid="uid://oayuvn2gmvth"]
 
 [ext_resource type="Script" uid="uid://cgj78ovug7p17" path="res://scripts/entities/enemies/basic_melee_enemy.gd" id="1_7bgk4"]
 [ext_resource type="Texture2D" uid="uid://dquef3t3jbvay" path="res://sprites/dungeon_ogre_idle.png" id="2_7bgk4"]
 [ext_resource type="Texture2D" uid="uid://deehng8kcdhcl" path="res://sprites/dungeon_ogre_walking.png" id="2_hrl7c"]
+[ext_resource type="AudioStream" uid="uid://2sb3y17if7m1" path="res://Sounds/Effects/spawn.wav" id="2_sxvkt"]
 [ext_resource type="PackedScene" uid="uid://jyxl0gy5j0hc" path="res://scenes/entities/props/health_potion.tscn" id="3_mcdel"]
 [ext_resource type="Texture2D" uid="uid://bxkxcq0lcvb5w" path="res://sprites/armament/Hammer.png" id="4_oww1i"]
 [ext_resource type="PackedScene" uid="uid://c3u48nrq4oggo" path="res://scenes/entities/props/shield_potion.tscn" id="4_teu3e"]
@@ -387,6 +388,7 @@ size = Vector2(26.6667, 21.6667)
 collision_layer = 4
 collision_mask = 57
 script = ExtResource("1_7bgk4")
+spawn_sound = ExtResource("2_sxvkt")
 tactic = 2
 attack_distance = 1.0
 move_interval = 0.0
