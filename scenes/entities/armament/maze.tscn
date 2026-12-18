@@ -62,10 +62,6 @@ _data = {
 
 [node name="Maze" type="Node2D"]
 script = ExtResource("1_4w4xb")
-damage = 16
-attack_animation = "spin"
-attack_cooldown = 1.7
-time_to_activate_collision = 0.001
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_m8d8f")

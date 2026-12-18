@@ -6,20 +6,19 @@ extends Node2D
 @onready var door_right = $Doors/Right
 
 @onready var enemy_spawner = $spawn
-@onready var wall_layer: TileMapLayer = $Map
+@onready var wall_layer: TileMapLayer = $TileMapLayer
 
 @onready var chest_spawn: Marker2D = get_node_or_null("ChestSpawn")
-
 @onready var portal_spawn: Marker2D = get_node_or_null("PortalSpawn")
 
 @export var wall_source_id := 0
-@export var wall_up_atlas_coords := Vector2i(4, 14)
-@export var wall_down_atlas_coords := Vector2i(3, 1)
-@export var wall_left_atlas_coords := Vector2i(1, 3)
-@export var wall_right_atlas_coords := Vector2i(6, 3)
+@export var wall_up_atlas_coords := Vector2i(3, 2)
+@export var wall_down_atlas_coords := Vector2i(2, 1)
+@export var wall_left_atlas_coords := Vector2i(1, 2)
+@export var wall_right_atlas_coords := Vector2i(6, 1)
 @export var wall_alternative_tile := 0
 
-@export var door_gap_tiles := 4
+@export var door_gap_tiles := 6
 
 @export var up_door_cell := Vector2i(14, -1)
 @export var down_door_cell := Vector2i(14, 22)
@@ -32,6 +31,7 @@ signal room_completed(room: Node2D)
 
 var chest_spawned := false
 var room_already_completed := false
+
 
 func _ready():
 	if enemy_spawner:
@@ -49,7 +49,7 @@ func set_doors(up: bool, down: bool, left: bool, right: bool):
 	set_door_wall_gap(down_door_cell, true, not down, wall_down_atlas_coords)
 	set_door_wall_gap(left_door_cell, false, not left, wall_left_atlas_coords)
 	set_door_wall_gap(right_door_cell, false, not right, wall_right_atlas_coords)
-	
+
 	open_existing_doors()
 
 
@@ -57,20 +57,15 @@ func open_existing_doors():
 	for door in [door_up, door_down, door_left, door_right]:
 		if door.visible and door.has_method("open"):
 			door.open()
-			
-			
+
+
 func _on_room_entered():
 	if has_meta("dungeon_grid_position"):
-		var grid_position: Vector2i = get_meta(
-			"dungeon_grid_position"
-		)
+		var grid_position: Vector2i = get_meta("dungeon_grid_position")
 
 		if GameManager.current_minimap:
-			GameManager.current_minimap.set_current_room(
-				grid_position
-			)
+			GameManager.current_minimap.set_current_room(grid_position)
 
-	await get_tree().create_timer(0.2).timeout
 	close_doors()
 
 	if has_node("Checkpoint"):
@@ -84,14 +79,10 @@ func _on_room_cleared():
 	room_already_completed = true
 
 	if has_meta("dungeon_grid_position"):
-		var grid_position: Vector2i = get_meta(
-			"dungeon_grid_position"
-		)
+		var grid_position: Vector2i = get_meta("dungeon_grid_position")
 
 		if GameManager.current_minimap:
-			GameManager.current_minimap.set_room_cleared(
-				grid_position
-			)
+			GameManager.current_minimap.set_room_cleared(grid_position)
 
 	open_doors()
 
@@ -111,6 +102,7 @@ func open_doors():
 	for door in [door_up, door_down, door_left, door_right]:
 		if door.visible and door.has_method("open"):
 			door.open()
+
 
 func set_door_wall_gap(
 	center_cell: Vector2i,
@@ -138,6 +130,7 @@ func set_door_wall_gap(
 			wall_alternative_tile
 		)
 
+
 func spawn_chest() -> void:
 	if chest_spawned:
 		return
@@ -154,6 +147,7 @@ func spawn_chest() -> void:
 		chest.global_position = chest_spawn.global_position
 	else:
 		chest.global_position = global_position
+
 
 func get_portal_spawn_position() -> Vector2:
 	if portal_spawn:

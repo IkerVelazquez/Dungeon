@@ -42,7 +42,7 @@ const START_ROOM_DIR := W
 @export var room_scenes: Array[PackedScene] = []
 @export var corridor_tile_texture: Texture2D
 @export var corridor_tile_size := 64
-@export var corridor_width := 3
+@export var corridor_width := 5
 
 @export var corridor_wall_scene: PackedScene
 @export var corridor_wall_tile_size := 16
@@ -76,8 +76,17 @@ var room_positions: Array[Vector2i] = []
 var room_nodes: Dictionary = {}
 
 var corridor_container: Node2D
-var used_corridor_tiles: Dictionary = {}
 
+# Control de pisos y paredes
+var used_corridor_tiles: Dictionary = {}
+var used_corridor_walls: Dictionary = {}
+
+var corridor_floor_positions: Array[Vector2] = []
+var corridor_wall_nodes: Dictionary = {}
+
+# Desplazamiento horizontal de pasillos verticales
+@export var horizontal_corridor_offset := -8.0
+@export var vertical_corridor_offset := 0.0
 const START_ROOM_MAP_POSITION := Vector2i(-1, 0)
 
 func _ready() -> void:
@@ -331,6 +340,7 @@ func grid_to_world(pos: Vector2i) -> Vector2:
 # SPAWN CORRIDORS
 # ==============================
 func spawn_corridors() -> void:
+
 	if corridor_container != null:
 		corridor_container.queue_free()
 
@@ -339,11 +349,16 @@ func spawn_corridors() -> void:
 	add_child(corridor_container)
 
 	used_corridor_tiles.clear()
+	used_corridor_walls.clear()
+
+	corridor_floor_positions.clear()
+	corridor_wall_nodes.clear()
 
 	var connected: Dictionary = {}
 
 	for pos in room_positions:
 		for dir in DIRS.keys():
+
 			var neighbor: Vector2i = pos + DIRS[dir]
 
 			if not grid.has(neighbor):
@@ -355,11 +370,8 @@ func spawn_corridors() -> void:
 				continue
 
 			connected[key] = true
-			create_corridor_between(
-				pos,
-				neighbor,
-				dir
-			)
+
+			create_corridor_between(pos, neighbor, dir)
 
 			if GameManager.current_minimap:
 				GameManager.current_minimap.register_connection(
@@ -450,47 +462,67 @@ func get_door_world_position(room: Node2D, door_name: String) -> Vector2:
 # ==============================
 # CREAR PASILLO
 # ==============================
+
 func create_corridor_path(start: Vector2, end: Vector2, dir_from_a: int) -> void:
+
 	start = snap_to_tile(start)
 	end = snap_to_tile(end)
 
-	var tolerance: float = float(corridor_tile_size) * 0.5
+	# Los pasillos horizontales siempre conservan la Y inicial.
+	# Los verticales siempre conservan la X inicial.
 
 	if is_horizontal(dir_from_a):
-		if abs(start.y - end.y) <= tolerance:
-			create_corridor_segment(start, end)
-			return
-
-		var middle := Vector2(end.x, start.y)
-		create_corridor_segment(start, middle)
-		create_corridor_segment(middle, end)
+		end.y = start.y
 	else:
-		if abs(start.x - end.x) <= tolerance:
-			create_corridor_segment(start, end)
-			return
+		end.x = start.x
 
-		var middle := Vector2(start.x, end.y)
-		create_corridor_segment(start, middle)
-		create_corridor_segment(middle, end)
+	print(
+		"PASILLO ALINEADO: ",
+		"Start: ", start,
+		" | End: ", end,
+		" | Dirección: ", dir_from_a
+	)
+
+	create_corridor_segment(start, end)
+
+
 
 func create_corridor_segment(start: Vector2, end: Vector2) -> void:
-	var diff := end - start
 
-	if diff.length() < corridor_tile_size * 0.5:
+	start = snap_to_tile(start)
+	end = snap_to_tile(end)
+
+	var diff := end - start
+	var distance := diff.length()
+
+	if distance == 0:
+		spawn_corridor_stamp(start, Vector2.RIGHT)
 		return
 
 	var direction := diff.normalized()
-	var distance := diff.length()
 
-	var step_size: float = float(min(corridor_tile_size, corridor_wall_tile_size))
-	var steps: int = int(ceil(distance / step_size))
+	var steps: int = int(round(distance / float(corridor_tile_size)))
 
 	for i in range(steps + 1):
-		var t := float(i) / float(max(steps, 1))
-		var center := start.lerp(end, t)
-		center = snap_to_tile(center)
+
+		var center := start + direction * corridor_tile_size * i
 
 		spawn_corridor_stamp(center, direction)
+
+	# =================================
+	# EXTENSIÓN DEL EXTREMO DERECHO
+	# =================================
+
+	if abs(direction.x) > abs(direction.y):
+
+		# Agregar un sello adicional hacia la derecha.
+		if direction.x > 0:
+
+			var extra_center := end + Vector2.RIGHT * corridor_tile_size
+
+			spawn_corridor_stamp(extra_center, direction)
+
+
 
 func spawn_start_corridor():
 	if start_room_node == null:
@@ -507,41 +539,70 @@ func spawn_start_corridor():
 	create_corridor_path(start_door_pos, first_room_door_pos, E)
 
 	
-func spawn_corridor_stamp(center: Vector2, direction: Vector2) -> void:
-	var perp := Vector2(-direction.y, direction.x)
 
-	if abs(direction.x) > abs(direction.y):
+func spawn_corridor_stamp(center: Vector2, direction: Vector2) -> void:
+
+	# Detectar orientación correctamente
+	var is_horizontal: bool = abs(direction.x) > abs(direction.y)
+
+	# =================================
+	# DESPLAZAMIENTO DE HORIZONTALES
+	# =================================
+
+	if is_horizontal:
+		center.x += horizontal_corridor_offset
+	else:
+		center.y += vertical_corridor_offset
+
+	# =================================
+	# DIRECCIÓN PERPENDICULAR
+	# =================================
+
+	var perp: Vector2
+
+	if is_horizontal:
 		perp = Vector2.UP
 	else:
 		perp = Vector2.RIGHT
 
-	var radius := int(floor(corridor_width / 2.0))
+	# =================================
+	# ANCHO DEL PASILLO
+	# =================================
 
-	# Piso del pasillo
+	var radius: int = int(floor(corridor_width / 2.0))
+
+	# =================================
+	# GENERAR PISO
+	# =================================
+
 	for offset_index in range(-radius, radius + 1):
+
 		var tile_pos := center + perp * corridor_tile_size * offset_index
+
 		spawn_corridor_tile(tile_pos)
 
-	# Muros laterales del pasillo
-	var is_vertical: bool = abs(direction.y) > abs(direction.x)
-	var wall_rotation: float = 0.0
+	# =================================
+	# GENERAR MUROS
+	# =================================
 
-	if is_vertical:
+	var wall_rotation := 0.0
+
+	if not is_horizontal:
 		wall_rotation = corridor_wall_rotation_vertical
 
 	var wall_pos_a := center + perp * corridor_tile_size * float(radius + 1)
-	var wall_pos_b := center + perp * corridor_tile_size * float(-(radius + 1))
+	var wall_pos_b := center - perp * corridor_tile_size * float(radius + 1)
 
 	spawn_corridor_wall_tile(wall_pos_a, wall_rotation)
 	spawn_corridor_wall_tile(wall_pos_b, wall_rotation)
 
 
 func spawn_corridor_tile(pos: Vector2) -> void:
-	pos = snap_to_tile(pos)
 
+	# Identificador basado en una cuadrícula de 16 píxeles
 	var tile_key := Vector2i(
-		int(round(pos.x / corridor_tile_size)),
-		int(round(pos.y / corridor_tile_size))
+		int(round(pos.x / 16.0)),
+		int(round(pos.y / 16.0))
 	)
 
 	if used_corridor_tiles.has(tile_key):
@@ -549,7 +610,52 @@ func spawn_corridor_tile(pos: Vector2) -> void:
 
 	used_corridor_tiles[tile_key] = true
 
+	# =================================
+	# CREAR RECTÁNGULO DEL PISO
+	# =================================
+
+	var floor_rect := Rect2(
+		pos - Vector2.ONE * corridor_tile_size / 2.0,
+		Vector2.ONE * corridor_tile_size
+	)
+
+	# =================================
+	# ELIMINAR MUROS QUE INTERFIERAN
+	# =================================
+
+	for wall_key in corridor_wall_nodes.keys().duplicate():
+
+		var wall: Node2D = corridor_wall_nodes[wall_key]
+
+		if not is_instance_valid(wall):
+			corridor_wall_nodes.erase(wall_key)
+			continue
+
+		var wall_rect := Rect2(
+			wall.global_position - Vector2.ONE * corridor_wall_tile_size / 2.0,
+			Vector2.ONE * corridor_wall_tile_size
+		)
+
+		if floor_rect.intersects(wall_rect):
+
+			used_corridor_walls.erase(wall_key)
+
+			wall.queue_free()
+
+			corridor_wall_nodes.erase(wall_key)
+
+	# =================================
+	# REGISTRAR POSICIÓN DEL PISO
+	# =================================
+
+	corridor_floor_positions.append(pos)
+
+	# =================================
+	# CREAR SPRITE
+	# =================================
+
 	var sprite := Sprite2D.new()
+
 	sprite.texture = corridor_tile_texture
 	sprite.centered = true
 	sprite.position = pos
@@ -557,10 +663,13 @@ func spawn_corridor_tile(pos: Vector2) -> void:
 	corridor_container.add_child(sprite)
 
 
+
 func snap_to_tile(pos: Vector2) -> Vector2:
+	var tile_size := 16.0
+
 	return Vector2(
-		round(pos.x / corridor_tile_size) * corridor_tile_size,
-		round(pos.y / corridor_tile_size) * corridor_tile_size
+		round(pos.x / tile_size) * tile_size,
+		round(pos.y / tile_size) * tile_size
 	)
 
 
@@ -568,23 +677,50 @@ func is_horizontal(dir: int) -> bool:
 	return dir == E or dir == W
 
 func spawn_corridor_wall_tile(pos: Vector2, rot: float) -> void:
+
 	if corridor_wall_scene == null:
-		print("No hay corridor_wall_scene asignada")
 		return
 
+	var wall_key := Vector2i(
+		int(round(pos.x / 16.0)),
+		int(round(pos.y / 16.0))
+	)
+
+	# Evitar paredes duplicadas
+	if used_corridor_walls.has(wall_key):
+		return
+
+	# Evitar paredes que obstruyan las entradas de las habitaciones
+	if is_near_room_door(pos):
+		return
+
+	# Comprobar intersección con el piso
+	var wall_rect := Rect2(
+		pos - Vector2.ONE * corridor_wall_tile_size / 2.0,
+		Vector2.ONE * corridor_wall_tile_size
+	)
+
+	for floor_pos in corridor_floor_positions:
+
+		var floor_rect := Rect2(
+			floor_pos - Vector2.ONE * corridor_tile_size / 2.0,
+			Vector2.ONE * corridor_tile_size
+		)
+
+		if wall_rect.intersects(floor_rect):
+			return
+
+	# Crear pared
 	var wall := corridor_wall_scene.instantiate() as Node2D
 
-	if corridor_container:
-		corridor_container.add_child(wall)
-	else:
-		add_child(wall)
+	corridor_container.add_child(wall)
 
 	wall.global_position = pos
 	wall.rotation = rot
+
+	used_corridor_walls[wall_key] = true
+	corridor_wall_nodes[wall_key] = wall
 	
-# ==============================
-# TEXTURA DEBUG
-# ==============================
 func create_temp_texture() -> void:
 	var img := Image.create(corridor_tile_size, corridor_tile_size, false, Image.FORMAT_RGBA8)
 	img.fill(Color.YELLOW)
@@ -710,3 +846,21 @@ func update_minimap_current_room() -> void:
 		GameManager.current_minimap.set_current_room(
 			grid_position
 		)
+
+func is_near_room_door(pos: Vector2) -> bool:
+
+	for room in room_nodes.values():
+
+		if not is_instance_valid(room):
+			continue
+
+		for door_name in ["Up", "Down", "Left", "Right"]:
+
+			var door_pos := get_door_world_position(room, door_name)
+
+			var distance := pos.distance_to(door_pos)
+
+			if distance <= corridor_tile_size:
+				return true
+
+	return false

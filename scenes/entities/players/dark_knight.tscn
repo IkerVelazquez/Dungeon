@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3 uid="uid://bc3kgt8y6e3ix"]
+[gd_scene load_steps=41 format=3 uid="uid://bc3kgt8y6e3ix"]
 
 [ext_resource type="Script" uid="uid://wt8o357g415r" path="res://scripts/entities/player/player_controler.gd" id="1_4jtcy"]
 [ext_resource type="PackedScene" uid="uid://cy85ee13ta2tr" path="res://scenes/entities/bullet.tscn" id="2_ljv7o"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://depxjw7tkrq34" path="res://sprites/players/dark_knight_walk.png" id="8_5jb8r"]
 [ext_resource type="Texture2D" uid="uid://c4vx03mx0e6bx" path="res://sprites/effects/smoke/purple_smoke_1.png" id="8_ljv7o"]
 [ext_resource type="Texture2D" uid="uid://celbkc6iykedp" path="res://sprites/UI/reticle.png" id="11_r1rrr"]
+[ext_resource type="Texture2D" uid="uid://cyyx8ubswx0l6" path="res://sprites/effects/shadow.png" id="13_j18is"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ewxnb"]
 atlas = ExtResource("6_bnaca")
@@ -301,7 +302,7 @@ metadata/_edit_group_ = true
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 position = Vector2(3, 1)
 sprite_frames = SubResource("SpriteFrames_bs68e")
-animation = &"walk"
+animation = &"idle"
 autoplay = "idle"
 
 [node name="Muzzle" type="Marker2D" parent="."]
@@ -337,3 +338,8 @@ texture = ExtResource("11_r1rrr")
 [node name="KillConfirmTimer" type="Timer" parent="."]
 wait_time = 0.15
 one_shot = true
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(3, 13)
+texture = ExtResource("13_j18is")

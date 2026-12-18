@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemySpawnData" load_steps=3 format=3 uid="uid://bld80ivqntd56"]
+
+[ext_resource type="Script" uid="uid://wc64q0180so1" path="res://scripts/resources/enemy_spawn_data.gd" id="1_agsqr"]
+[ext_resource type="PackedScene" uid="uid://cesti5v3ap0x4" path="res://scenes/entities/enemies/slime.tscn" id="1_t0gh8"]
+
+[resource]
+script = ExtResource("1_agsqr")
+enemy_name = "Slime"
+enemy_scene = ExtResource("1_t0gh8")
+min_count = 3
+max_count = 4
+spawn_chance = 30.0
+chance_increase_per_round = 50.0
+max_spawn_chance = 50.0
+metadata/_custom_type_script = "uid://wc64q0180so1"

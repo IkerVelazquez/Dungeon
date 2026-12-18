@@ -98,7 +98,7 @@ var weapon_instance: Node2D = null
 @onready var dash_hitbox: Area2D = $DashHitbox
 
 @onready var dash_collision: CollisionShape2D = (
-	$DashHitbox/CollisionShape2D
+	$DashHitbox/CollisionShape2D2
 )
 
 

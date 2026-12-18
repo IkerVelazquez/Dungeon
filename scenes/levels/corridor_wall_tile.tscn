@@ -1,9 +1,9 @@
 [gd_scene load_steps=3 format=3 uid="uid://xhm7ev83suow"]
 
-[ext_resource type="Texture2D" uid="uid://du4bk3psi1ofi" path="res://sprites/wall_tile.png" id="1_52x7b"]
+[ext_resource type="Texture2D" uid="uid://dcanuh1q506f8" path="res://sprites/wall_tile.png" id="1_52x7b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sk277"]
-size = Vector2(32, 18)
+size = Vector2(16, 16)
 
 [node name="CorridorWallTile" type="Sprite2D"]
 texture = ExtResource("1_52x7b")

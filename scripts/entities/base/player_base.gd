@@ -20,6 +20,8 @@ enum AimMode {
 
 @export var external_knockback_friction: float = 900.0
 
+
+
 var aim_mode: AimMode = AimMode.MOUSE
 var controller_aim_direction := Vector2.RIGHT
 

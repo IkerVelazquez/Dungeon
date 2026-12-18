@@ -5,6 +5,7 @@ extends Node2D
 @export var lifetime := 4.0
 @export var rotation_offset := PI / 2.0
 @export var turn_speed := 5.0  # Qué tan rápido gira hacia el jugador
+@export var knockback_distance := 200.0
 
 var direction := Vector2.UP
 var target: Node2D = null
@@ -18,7 +19,8 @@ func _ready() -> void:
 	update_rotation()
 
 	await get_tree().create_timer(lifetime).timeout
-	queue_free()
+	if is_instance_valid(self):
+		queue_free()
 
 
 func _physics_process(delta: float) -> void:
@@ -43,7 +45,23 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 	if hit_targets.has(body):
 		return
 
-	if body.is_in_group("player") and body.has_method("take_damage"):
+	if body.is_in_group("player"):
 		hit_targets.append(body)
-		body.take_damage(damage, DamageType.Type.MAGIC)
+
+		# 1. Aplicar knockback primero
+		apply_knockback(body)
+
+		# 2. Aplicar daño después
+		if body.has_method("take_damage"):
+			body.take_damage(damage, DamageType.Type.MAGIC)
+
+		# 3. Destruir el proyectil al instante
 		queue_free()
+
+
+func apply_knockback(player_body: Node2D) -> void:
+	if not player_body.has_method("apply_external_knockback"):
+		return
+
+	var knockback_dir: Vector2 = global_position.direction_to(player_body.global_position)
+	player_body.apply_external_knockback(knockback_dir, knockback_distance)

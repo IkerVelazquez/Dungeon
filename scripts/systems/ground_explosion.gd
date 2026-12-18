@@ -177,7 +177,7 @@ func explode() -> void:
 
 
 func _on_damage_area_body_entered(
-	body: Node2D
+	body: CharacterBody2D
 ) -> void:
 
 	if not explosion_active:

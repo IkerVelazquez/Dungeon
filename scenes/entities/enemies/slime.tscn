@@ -1,0 +1,101 @@
+[gd_scene load_steps=14 format=3 uid="uid://cesti5v3ap0x4"]
+
+[ext_resource type="Script" uid="uid://co1qdydxmoeh4" path="res://scripts/entities/enemies/slime.gd" id="1_r2na8"]
+[ext_resource type="Texture2D" uid="uid://d0bfkt7jhm1bq" path="res://sprites/slime_death.png" id="2_jw1jb"]
+[ext_resource type="Texture2D" uid="uid://b077ulm3v5me4" path="res://sprites/slime_walk.png" id="2_ljkv1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glkij"]
+atlas = ExtResource("2_jw1jb")
+region = Rect2(0, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rw4dm"]
+atlas = ExtResource("2_jw1jb")
+region = Rect2(32, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qb1uk"]
+atlas = ExtResource("2_jw1jb")
+region = Rect2(64, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qesak"]
+atlas = ExtResource("2_jw1jb")
+region = Rect2(96, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhyqx"]
+atlas = ExtResource("2_jw1jb")
+region = Rect2(0, 24, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jw1jb"]
+atlas = ExtResource("2_ljkv1")
+region = Rect2(0, 0, 32, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iy50v"]
+atlas = ExtResource("2_ljkv1")
+region = Rect2(32, 0, 32, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_glkij"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_glkij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rw4dm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qb1uk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qesak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yhyqx")
+}],
+"loop": false,
+"name": &"death",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jw1jb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iy50v")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jw1jb"]
+radius = 11.0454
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iy50v"]
+radius = 8.0
+
+[node name="Slime" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 57
+script = ExtResource("1_r2na8")
+max_health = 5
+current_health = 5
+speed = 15.0
+damage = 1
+knockback_force = 100.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_glkij")
+animation = &"walk"
+autoplay = "walk"
+frame_progress = 0.52629
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_jw1jb")
+debug_color = Color(0.691878, 0.285875, 1, 0.42)
+
+[node name="AttackRange" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackRange"]
+shape = SubResource("CircleShape2D_iy50v")
+debug_color = Color(0.730363, 0.473113, 3.85046e-07, 0.42)

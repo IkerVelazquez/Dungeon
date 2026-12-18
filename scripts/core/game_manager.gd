@@ -1,5 +1,14 @@
 extends Node
 
+signal input_mode_changed(new_mode: InputMode)
+
+enum InputMode {
+	TOUCH,
+	XBOX
+}
+
+var current_mode: InputMode = InputMode.TOUCH
+var active_joypad_id: int = -1
 var current_player: PlayerBase = null
 var current_camera: Camera2D = null
 var selected_character: CharacterData = null
@@ -31,6 +40,58 @@ signal coins_changed(new_amount: int)
 signal loot_collected(item_name: String, rarity: ItemRarity.Rarity)
 
 
+func _ready() -> void:
+	# Conectar señal de conexión/desconexión en tiempo real (Bluetooth / USB).
+	Input.joy_connection_changed.connect(_on_joy_connection_changed)
+
+	# Revisar si el control de Xbox ya estaba conectado antes de abrir el juego.
+	_check_initial_joypads()
+	
+func _check_initial_joypads() -> void:
+	var connected_pads := Input.get_connected_joypads()
+
+	for device_id in connected_pads:
+		if is_xbox_controller(device_id):
+			active_joypad_id = device_id
+			_set_mode(InputMode.XBOX)
+			return
+
+	_set_mode(InputMode.TOUCH)
+
+
+func _on_joy_connection_changed(device: int, connected: bool) -> void:
+	if connected:
+		if is_xbox_controller(device):
+			active_joypad_id = device
+			_set_mode(InputMode.XBOX)
+	else:
+		# Si se desconectó el mando activo, buscar si queda otro o volver a táctil.
+		if device == active_joypad_id:
+			active_joypad_id = -1
+			_check_initial_joypads()
+
+
+func is_xbox_controller(device: int) -> bool:
+	var joy_name := Input.get_joy_name(device).to_lower()
+	var joy_guid := Input.get_joy_guid(device).to_lower()
+
+	# En Android/iOS/PC los mandos de Xbox reportan "Xbox Wireless Controller", "XInput", etc.
+	# El ID de fabricante de Microsoft en el GUID es 045e (o 5e04 en little-endian).
+	return (
+		"xbox" in joy_name
+		or "xinput" in joy_name
+		or "045e" in joy_guid
+		or "5e04" in joy_guid
+	)
+
+
+func _set_mode(new_mode: InputMode) -> void:
+	if current_mode == new_mode:
+		return
+
+	current_mode = new_mode
+	input_mode_changed.emit(current_mode)
+	
 func register_dungeon(dungeon: Node2D) -> void:
 	current_dungeon = dungeon
 	print("✅ Dungeon registrado")

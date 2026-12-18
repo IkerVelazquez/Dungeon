@@ -25,6 +25,9 @@ extends Control
 
 @onready var passive_icon: TextureRect = $PassiveIcon
 
+@onready var touch_controls: Control = $TouchControls
+@onready var xbox_prompts: Control = $XboxPrompts
+
 var player: PlayerBase
 
 
@@ -58,8 +61,18 @@ func _ready() -> void:
 		passive_icon.texture = GameManager.selected_passive.icon
 	else:
 		passive_icon.visible = false
+		
+	GameManager.input_mode_changed.connect(_on_input_mode_changed)
+	# Aplicar el estado inicial apenas cargue la escena.
+	_on_input_mode_changed(GameManager.current_mode)
 
+func _on_input_mode_changed(mode: GameManager.InputMode) -> void:
+	var using_xbox := (mode == GameManager.InputMode.XBOX)
 
+	# Si hay mando de Xbox, oculta los botones táctiles y muestra los iconos de Xbox.
+	#touch_controls.visible = not using_xbox
+	xbox_prompts.visible = using_xbox
+	
 func _on_player_weapons_changed(
 	weapons: Array[WeaponData],
 	selected_index: int

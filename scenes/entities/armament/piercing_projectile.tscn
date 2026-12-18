@@ -1,0 +1,112 @@
+[gd_scene load_steps=16 format=3 uid="uid://bq2pj6t1p4x0r"]
+
+[ext_resource type="Script" uid="uid://1yd3t00qhmv7" path="res://scripts/entities/armament/piercing_projectile.gd" id="1_rwucf"]
+[ext_resource type="Texture2D" uid="uid://co24udi0qc4o2" path="res://sprites/effects/purple_swing.png" id="2_ek0ep"]
+[ext_resource type="Texture2D" uid="uid://de0tor41sxl1c" path="res://sprites/effects/light.png" id="3_s7k2h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7k2h"]
+atlas = ExtResource("2_ek0ep")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7m6qp"]
+atlas = ExtResource("2_ek0ep")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8ldk"]
+atlas = ExtResource("2_ek0ep")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egsqa"]
+atlas = ExtResource("2_ek0ep")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sidab"]
+atlas = ExtResource("2_ek0ep")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bnb1"]
+atlas = ExtResource("2_ek0ep")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4psy5"]
+atlas = ExtResource("2_ek0ep")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_782lc"]
+atlas = ExtResource("2_ek0ep")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_de3io"]
+atlas = ExtResource("2_ek0ep")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7wcge"]
+atlas = ExtResource("2_ek0ep")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1ukke"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7k2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7m6qp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s8ldk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_egsqa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sidab")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1bnb1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4psy5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_782lc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_de3io")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7wcge")
+}],
+"loop": true,
+"name": &"default",
+"speed": 64.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ek0ep"]
+radius = 17.0
+
+[node name="PiercingProjectile" type="Node2D"]
+z_index = 100
+script = ExtResource("1_rwucf")
+lifetime = 2.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1ukke")
+autoplay = "default"
+frame_progress = 0.812645
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(3, -4)
+shape = SubResource("CircleShape2D_ek0ep")
+debug_color = Color(0.992243, 0, 0.254731, 0.42)
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(17, -9)
+color = Color(0.952941, 0.290196, 1, 1)
+energy = 0.4
+texture = ExtResource("3_s7k2h")
+texture_scale = 0.1

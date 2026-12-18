@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://jyxl0gy5j0hc"]
+[gd_scene load_steps=10 format=3 uid="uid://jyxl0gy5j0hc"]
 
 [ext_resource type="Script" uid="uid://b163mm67lo5us" path="res://scripts/entities/base/potion_base.gd" id="1_2ntk8"]
 [ext_resource type="Texture2D" uid="uid://du6rw81ulxgcc" path="res://sprites/armament/health_potion.png" id="1_g17fr"]
 [ext_resource type="Resource" uid="uid://d0si7befax1kb" path="res://scripts/resources/potions/health_potion.tres" id="2_a2eff"]
 [ext_resource type="AudioStream" uid="uid://bg67pmbmdbp04" path="res://Sounds/Effects/health_potion.wav" id="4_2iwrb"]
+[ext_resource type="Texture2D" uid="uid://de0tor41sxl1c" path="res://sprites/effects/light.png" id="5_8pbht"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2ntk8"]
 radius = 6.0
@@ -66,3 +67,9 @@ libraries = {
 &"": SubResource("AnimationLibrary_8pbht")
 }
 autoplay = "bounce"
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(1, 0.168627, 0.0784314, 1)
+energy = 0.2
+texture = ExtResource("5_8pbht")
+texture_scale = 0.1

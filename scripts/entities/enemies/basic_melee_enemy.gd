@@ -33,6 +33,7 @@ enum EnemyTactic {
 @export var attack_windup := 0.35
 @export var attack_duration := 0.18
 @export var attack_recovery := 0.45
+@export var knockback_distance := 150
 
 @export var idle_armament_animation := "idle"
 @export var warning_armament_animation := "warning"
@@ -518,6 +519,33 @@ func on_death() -> void:
 func _on_armament_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") and body.has_method("take_damage"):
 		body.take_damage(damage, DamageType.Type.MELEE)
+		apply__knockback()
+		
+func apply__knockback() -> void:
+	if player_ref == null:
+		return
+
+	var distance: float = global_position.distance_to(
+		player_ref.global_position
+	)
+
+	if distance > knockback_distance:
+		return
+
+	var direction: Vector2 = (
+		global_position.direction_to(
+			player_ref.global_position
+		)
+	)
+
+	if player_ref.has_method(
+		"apply_external_knockback"
+	):
+		player_ref.apply_external_knockback(
+			direction,
+			knockback_distance
+		)
+		
 
 func enable_attack_hitbox() -> void:
 	attack_collision.set_deferred("disabled", false)

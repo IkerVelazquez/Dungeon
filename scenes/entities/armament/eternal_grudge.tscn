@@ -1,12 +1,13 @@
-[gd_scene load_steps=20 format=3 uid="uid://6ajur6dmoa51"]
+[gd_scene load_steps=21 format=3 uid="uid://6ajur6dmoa51"]
 
 [ext_resource type="Script" uid="uid://ddxane68esak4" path="res://scripts/entities/armament/basic_melee_player_armament.gd" id="1_btkd3"]
 [ext_resource type="AudioStream" uid="uid://b0xo5vr7tvw2m" path="res://Sounds/Effects/sword_whoosh3.wav" id="2_btkd3"]
+[ext_resource type="PackedScene" uid="uid://bq2pj6t1p4x0r" path="res://scenes/entities/armament/piercing_projectile.tscn" id="2_mvan4"]
 [ext_resource type="Texture2D" uid="uid://bc5a7n1vovv3t" path="res://sprites/armament/Eternal_grudge.png" id="3_btkd3"]
 [ext_resource type="Texture2D" uid="uid://co24udi0qc4o2" path="res://sprites/effects/purple_swing.png" id="4_mvan4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_10yg0"]
-size = Vector2(51.6667, 10)
+size = Vector2(38.3334, 10)
 
 [sub_resource type="Animation" id="Animation_jk6hh"]
 length = 0.001
@@ -37,7 +38,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_ik8qt"]
 resource_name = "swing"
-length = 3.0
+length = 4.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -45,10 +46,10 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 2, 3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 4.5, 5, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(0, -30), Vector2(0, 30), Vector2(0, 0)]
+"values": [Vector2(0, 0), Vector2(0, -30), Vector2(0, 30), Vector2(0, -30), Vector2(0, 0), Vector2(-5, 0), Vector2(8, 0), Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -57,10 +58,36 @@ tracks/1/path = NodePath(".:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 1, 2, 3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0, -0.785398, 0.785398, 0.0]
+"values": [0.0, -0.785398, 0.785398, -0.785398, 0.0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 1.6, 4, 4.7, 5.56667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"enable_hitbox"
+}, {
+"args": [],
+"method": &"shoot_projectile"
+}, {
+"args": [],
+"method": &"disable_hitbox"
+}, {
+"args": [],
+"method": &"enable_hitbox"
+}, {
+"args": [],
+"method": &"disable_hitbox"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jk6hh"]
@@ -147,14 +174,15 @@ animations = [{
 "speed": 32.0
 }]
 
-[node name="EternalGrudge" type="Node2D"]
+[node name="EternalGrudge" type="Node2D" node_paths=PackedStringArray("spawn_point")]
 scale = Vector2(0.6, 0.6)
 script = ExtResource("1_btkd3")
-damage = 12
-attack_cooldown = 0.75
-sound_effect = ExtResource("2_btkd3")
-time_to_activate_collision = 1.0
 camera_shake = 2.0
+sound_effect = ExtResource("2_btkd3")
+shoots_projectile = true
+projectile_scene = ExtResource("2_mvan4")
+projectile_damage = 2
+spawn_point = NodePath("Marker2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(-8.33333, 0)
@@ -167,7 +195,7 @@ collision_layer = 32
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-position = Vector2(2.5, 0)
+position = Vector2(-4.16667, 0)
 shape = SubResource("RectangleShape2D_10yg0")
 debug_color = Color(0.98964, 0, 0.288042, 0.42)
 
@@ -175,13 +203,14 @@ debug_color = Color(0.98964, 0, 0.288042, 0.42)
 libraries = {
 &"": SubResource("AnimationLibrary_jk6hh")
 }
-speed_scale = 9.0
+speed_scale = 7.0
 
 [node name="Swing" type="AnimatedSprite2D" parent="."]
 position = Vector2(-18.3333, 1.66667)
 rotation = 0.680678
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_x7gfw")
-frame = 5
-frame_progress = 0.581009
 flip_h = true
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(6.66666, 0)
