@@ -15,6 +15,8 @@ extends Button
 
 @export var select_sound : AudioStream
 
+@export var border_offset := Vector2(0, -8)
+
 @onready var visual_root: Control = $VisualRoot
 @onready var frame: TextureRect = $VisualRoot/Frame
 @onready var character_icon: TextureRect = $VisualRoot/Icon
@@ -62,10 +64,10 @@ func apply_selected_border() -> void:
 	style.border_color = Color("#E8B84D")
 	style.set_border_width_all(3)
 
-	style.corner_radius_top_left = 4
-	style.corner_radius_top_right = 4
-	style.corner_radius_bottom_left = 4
-	style.corner_radius_bottom_right = 4
+	style.corner_radius_top_left = 5
+	style.corner_radius_top_right = 5
+	style.corner_radius_bottom_left = 3
+	style.corner_radius_bottom_right = 3
 
 	focus_border.add_theme_stylebox_override("panel", style)
 	
@@ -115,7 +117,7 @@ func setup(data: CharacterData) -> void:
 	cost_label.visible = not unlocked
 
 	if not unlocked:
-		cost_label.text = str(character_data.unlock_cost)
+		cost_label.text = str("?")
 	else:
 		cost_label.text = ""
 
@@ -135,7 +137,7 @@ func apply_layout() -> void:
 	frame.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
-	focus_border.position = Vector2.ZERO
+	focus_border.position = border_offset
 	focus_border.size = source_size
 	focus_border.mouse_filter = Control.MOUSE_FILTER_IGNORE
 

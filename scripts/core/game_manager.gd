@@ -6,7 +6,9 @@ enum InputMode {
 	TOUCH,
 	XBOX
 }
-
+var using_gamepad: bool:
+	get:
+		return current_mode == InputMode.XBOX
 var current_mode: InputMode = InputMode.TOUCH
 var active_joypad_id: int = -1
 var current_player: PlayerBase = null
@@ -243,3 +245,6 @@ func notify_loot_collected(item_name: String, rarity: ItemRarity.Rarity) -> void
 
 func select_passive(passive: PassiveData) -> void:
 	selected_passive = passive
+
+func set_input_mode(new_mode: InputMode) -> void:
+	_set_mode(new_mode)

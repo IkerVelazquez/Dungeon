@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://bed6bay3ba3hv"]
 
 [ext_resource type="Script" uid="uid://cs7nu15qorlft" path="res://scripts/ui/character_slot.gd" id="1_ygse4"]
-[ext_resource type="Texture2D" uid="uid://cdyram0bvqlxs" path="res://sprites/UI/common_frame.png" id="2_aosma"]
+[ext_resource type="Texture2D" uid="uid://c43tjxs38pxh0" path="res://sprites/UI/common_frame.png" id="2_ai45t"]
 [ext_resource type="FontFile" uid="uid://db35ttterqnpj" path="res://resources/pixel_art_font.ttf" id="2_ll4xo"]
 [ext_resource type="Texture2D" uid="uid://cf8k1qd1df4rj" path="res://sprites/UI/rare_frame.png" id="3_ai45t"]
 [ext_resource type="Texture2D" uid="uid://cgorrptitmksk" path="res://sprites/UI/epic_frame.png" id="4_al1cp"]
@@ -22,13 +22,14 @@ offset_bottom = 8.0
 theme_override_styles/focus = SubResource("StyleBoxFlat_aosma")
 flat = true
 script = ExtResource("1_ygse4")
-common_frame = ExtResource("2_aosma")
+common_frame = ExtResource("2_ai45t")
 rare_frame = ExtResource("3_ai45t")
 epic_frame = ExtResource("4_al1cp")
 legendary_frame = ExtResource("5_pypp7")
 unique_frame = ExtResource("6_aek0f")
 slot_size = Vector2(30, 30)
 select_sound = ExtResource("7_ai45t")
+border_offset = Vector2(0, -2)
 
 [node name="VisualRoot" type="Control" parent="."]
 anchors_preset = 0

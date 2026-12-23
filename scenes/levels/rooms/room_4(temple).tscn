@@ -1,8 +1,12 @@
-[gd_scene load_steps=30 format=4 uid="uid://dy7fapg6waplx"]
+[gd_scene load_steps=34 format=4 uid="uid://dy7fapg6waplx"]
 
 [ext_resource type="Script" uid="uid://bhwv4uvlnr6hd" path="res://scripts/resources/potions/room.gd" id="1_h51bl"]
 [ext_resource type="PackedScene" uid="uid://b4wbghcjuo8xj" path="res://scenes/levels/chest.tscn" id="2_ypkdv"]
 [ext_resource type="PackedScene" uid="uid://bw60gs427rgxh" path="res://scenes/entities/door.tscn" id="3_hej8l"]
+[ext_resource type="Script" uid="uid://wc64q0180so1" path="res://scripts/resources/enemy_spawn_data.gd" id="4_uc5o7"]
+[ext_resource type="Resource" uid="uid://cfsw6dd7aus7i" path="res://resources/enemies/war_skeleton.tres" id="5_ixn2f"]
+[ext_resource type="Resource" uid="uid://dtoxcytdhul7x" path="res://resources/enemies/wizard_skeleton_resource.tres" id="6_0km8r"]
+[ext_resource type="Resource" uid="uid://bld80ivqntd56" path="res://resources/enemies/slime_resource.tres" id="7_qq20f"]
 [ext_resource type="Script" uid="uid://dsm2jrygy0jx" path="res://scripts/systems/spawner.gd" id="8_iy1gx"]
 [ext_resource type="Texture2D" uid="uid://bjp75cvdggjcf" path="res://sprites/casttle_tiles.png" id="9_nhh4f"]
 [ext_resource type="Texture2D" uid="uid://cbk4htome0i83" path="res://sprites/effects/moving_fire.png" id="10_8hppq"]
@@ -787,49 +791,31 @@ z_index = 2
 script = ExtResource("1_h51bl")
 chest_scene = ExtResource("2_ypkdv")
 
-[node name="Doors" type="Node2D" parent="."]
-z_index = 1
-
-[node name="Up" parent="Doors" instance=ExtResource("3_hej8l")]
-position = Vector2(223, -17)
-scale = Vector2(0.8, 1)
-
-[node name="Down" parent="Doors" instance=ExtResource("3_hej8l")]
-position = Vector2(224, 350)
-scale = Vector2(0.8, 1)
-
-[node name="Left" parent="Doors" instance=ExtResource("3_hej8l")]
-position = Vector2(-12, 147)
-scale = Vector2(1, 1.15)
-orientation = 1
-
-[node name="Right" parent="Doors" instance=ExtResource("3_hej8l")]
-position = Vector2(443, 163)
-scale = Vector2(1, 1.15)
-orientation = 1
-
 [node name="spawn" type="Node2D" parent="." node_paths=PackedStringArray("spawn_points")]
-visible = false
 position = Vector2(204, 170)
 script = ExtResource("8_iy1gx")
 spawn_radius = 1.0
 spawn_points = [NodePath("Marker2D"), NodePath("Marker2D2"), NodePath("Marker2D3"), NodePath("Marker2D4"), NodePath("Marker2D5")]
 min_one_enemy_per_spawn_point = true
+enemies = Array[ExtResource("4_uc5o7")]([ExtResource("5_ixn2f"), ExtResource("6_0km8r"), ExtResource("7_qq20f")])
 
 [node name="Marker2D" type="Marker2D" parent="spawn"]
-position = Vector2(-41, -18)
+position = Vector2(-121, -50)
 
 [node name="Marker2D2" type="Marker2D" parent="spawn"]
-position = Vector2(84, -19)
+position = Vector2(134, -119)
 
 [node name="Marker2D3" type="Marker2D" parent="spawn"]
-position = Vector2(-32, 38)
+position = Vector2(-84, 120)
 
 [node name="Marker2D4" type="Marker2D" parent="spawn"]
-position = Vector2(82, 35)
+position = Vector2(132, 101)
 
 [node name="Marker2D5" type="Marker2D" parent="spawn"]
-position = Vector2(29, -149)
+position = Vector2(21, -118)
+
+[node name="Marker2D6" type="Marker2D" parent="spawn"]
+position = Vector2(19, -21)
 
 [node name="Active_spawner" type="Area2D" parent="spawn"]
 position = Vector2(0, -6)
@@ -964,5 +950,30 @@ texture = ExtResource("11_re5tk")
 z_index = 7
 tile_map_data = PackedByteArray("AAAJAAUAAAAIAA0AAAAJAAYAAAAIAA4AAAAJAAcAAAAIAA8AAAAKAAUAAAAJAA0AAAAKAAYAAAAJAA4AAAAKAAcAAAAJAA8AAAARAAUAAAAIAA0AAAARAAYAAAAIAA4AAAARAAcAAAAIAA8AAAASAAUAAAAJAA0AAAASAAYAAAAJAA4AAAASAAcAAAAJAA8AAAARAA0AAAAIAA0AAAARAA4AAAAIAA4AAAARAA8AAAAIAA8AAAASAA0AAAAJAA0AAAASAA4AAAAJAA4AAAASAA8AAAAJAA8AAAAJAA0AAAAIAA0AAAAJAA4AAAAIAA4AAAAJAA8AAAAIAA8AAAAKAA0AAAAJAA0AAAAKAA4AAAAJAA4AAAAKAA8AAAAJAA8AAAAHAAsAAAAIAA0AAAAHAAwAAAAIAA4AAAAHAA0AAAAIAA8AAAAIAAsAAAAJAA0AAAAIAAwAAAAJAA4AAAAIAA0AAAAJAA8AAAAHAAYAAAAIAA0AAAAHAAcAAAAIAA4AAAAHAAgAAAAIAA8AAAAIAAYAAAAJAA0AAAAIAAcAAAAJAA4AAAAIAAgAAAAJAA8AAAATAAYAAAAIAA0AAAATAAcAAAAIAA4AAAATAAgAAAAIAA8AAAAUAAYAAAAJAA0AAAAUAAcAAAAJAA4AAAAUAAgAAAAJAA8AAAATAAsAAAAIAA0AAAATAAwAAAAIAA4AAAATAA0AAAAIAA8AAAAUAAsAAAAJAA0AAAAUAAwAAAAJAA4AAAAUAA0AAAAJAA8AAAA=")
 tile_set = SubResource("TileSet_05gms")
+
+[node name="Doors" type="Node2D" parent="."]
+z_index = 1
+position = Vector2(3.01, 7)
+
+[node name="Up" parent="Doors" instance=ExtResource("3_hej8l")]
+position = Vector2(223, -21)
+scale = Vector2(0.8, 1)
+horizontal_collision_size = Vector2(116, 28)
+
+[node name="Down" parent="Doors" instance=ExtResource("3_hej8l")]
+position = Vector2(224, 338)
+scale = Vector2(0.8, 1)
+horizontal_blocker_offset = Vector2(0, 15)
+is_lower_side_door = true
+
+[node name="Left" parent="Doors" instance=ExtResource("3_hej8l")]
+position = Vector2(-15, 164)
+scale = Vector2(1, 1.2)
+orientation = 1
+
+[node name="Right" parent="Doors" instance=ExtResource("3_hej8l")]
+position = Vector2(441, 164)
+scale = Vector2(1, 1.2)
+orientation = 1
 
 [connection signal="body_entered" from="spawn/Active_spawner" to="spawn" method="_on_active_spawner_body_entered"]

@@ -1,9 +1,13 @@
-[gd_scene load_steps=30 format=4 uid="uid://cip2o80hnoh3p"]
+[gd_scene load_steps=34 format=4 uid="uid://cip2o80hnoh3p"]
 
 [ext_resource type="Script" uid="uid://bhwv4uvlnr6hd" path="res://scripts/resources/potions/room.gd" id="1_nhq2a"]
 [ext_resource type="PackedScene" uid="uid://b4wbghcjuo8xj" path="res://scenes/levels/chest.tscn" id="2_hwbdp"]
 [ext_resource type="PackedScene" uid="uid://bw60gs427rgxh" path="res://scenes/entities/door.tscn" id="3_w54a3"]
 [ext_resource type="Script" uid="uid://dsm2jrygy0jx" path="res://scripts/systems/spawner.gd" id="4_wgbdj"]
+[ext_resource type="Script" uid="uid://wc64q0180so1" path="res://scripts/resources/enemy_spawn_data.gd" id="5_qttth"]
+[ext_resource type="Resource" uid="uid://bjy8n3eu3irdc" path="res://resources/enemies/illusionist.tres" id="6_putew"]
+[ext_resource type="Resource" uid="uid://cfsw6dd7aus7i" path="res://resources/enemies/war_skeleton.tres" id="7_utrdo"]
+[ext_resource type="Resource" uid="uid://bftnnj6w03fok" path="res://resources/enemies/skeleton_resource.tres" id="8_5ew5v"]
 [ext_resource type="Texture2D" uid="uid://cbk4htome0i83" path="res://sprites/effects/moving_fire.png" id="11_05gms"]
 [ext_resource type="Texture2D" uid="uid://de0tor41sxl1c" path="res://sprites/effects/light.png" id="12_adtfq"]
 [ext_resource type="Texture2D" uid="uid://bjp75cvdggjcf" path="res://sprites/casttle_tiles.png" id="16_2fxxu"]
@@ -804,11 +808,12 @@ is_lower_side_door = true
 
 [node name="Left" parent="Doors" instance=ExtResource("3_w54a3")]
 position = Vector2(-15, 164)
-scale = Vector2(1, 1.15)
+scale = Vector2(1, 1.2)
 orientation = 1
 
 [node name="Right" parent="Doors" instance=ExtResource("3_w54a3")]
 position = Vector2(441, 164)
+scale = Vector2(1, 1.2)
 orientation = 1
 
 [node name="spawn" type="Node2D" parent="." node_paths=PackedStringArray("spawn_points")]
@@ -817,6 +822,7 @@ script = ExtResource("4_wgbdj")
 spawn_radius = 1.0
 spawn_points = [NodePath("Marker2D"), NodePath("Marker2D2"), NodePath("Marker2D3"), NodePath("Marker2D4"), NodePath("Marker2D5")]
 min_one_enemy_per_spawn_point = true
+enemies = Array[ExtResource("5_qttth")]([ExtResource("6_putew"), ExtResource("7_utrdo"), ExtResource("8_5ew5v")])
 
 [node name="Marker2D" type="Marker2D" parent="spawn"]
 position = Vector2(-129, -113)
@@ -832,6 +838,9 @@ position = Vector2(144, 124)
 
 [node name="Marker2D5" type="Marker2D" parent="spawn"]
 position = Vector2(28, 21)
+
+[node name="Marker2D6" type="Marker2D" parent="spawn"]
+position = Vector2(45, -96)
 
 [node name="Active_spawner" type="Area2D" parent="spawn"]
 position = Vector2(0, -6)

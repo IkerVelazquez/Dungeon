@@ -5,6 +5,21 @@ extends Control
 
 @export var character_unlock_popup_scene: PackedScene
 
+# ========================================
+# CURSOR VIRTUAL
+# ========================================
+
+@export_group("Virtual Cursor")
+@export var cursor_speed: float = 900.0
+@export var cursor_deadzone: float = 0.2
+
+var virtual_cursor_position: Vector2 = Vector2.ZERO
+var virtual_cursor_enabled: bool = false
+var cursor_initialized: bool = false
+
+@export var normal_cursor: Texture2D
+@export var pressed_cursor: Texture2D
+
 @onready var character_grid: GridContainer = $CharacterGrid
 @onready var name_label: Label = $DetailsPanel/NameLabel
 @onready var type_label: Label = $DetailsPanel/TypeLabel
@@ -15,9 +30,20 @@ extends Control
 @onready var shield_label: Label = $DetailsPanel/ShieldLabel
 @onready var passive_description_label: Label = $DetailsPanel/PassiveDescriptionLabel
 @onready var unlock_button: Button = $DetailsPanel/UnlockButton
-@onready var start_button: Button = $StartButton
+@onready var start_button: Button = $DetailsPanel/StartButton
+
+@onready var all_button: Button = $Background2/Sprite2D/AllButton
+@onready var common_button: Button = $Background2/Sprite2D3/CommonButton
+@onready var rare_button: Button = $Background2/Sprite2D2/RareButton
+@onready var epic_button: Button = $Background2/Sprite2D4/EpicButton
+@onready var legendary_button: Button = $Background2/Sprite2D5/LegendaryButton
+@onready var unique_button: Button = $Background2/Sprite2D6/UniqueButton
 
 @onready var passive_container: HBoxContainer = $DetailsPanel/PassiveContainer
+
+@onready var buy_label: Label = $DetailsPanel/UnlockButton/HBoxContainer/BuyLabel
+@onready var price_label: Label = $DetailsPanel/UnlockButton/HBoxContainer/PriceLabel
+@onready var coin_icon: TextureRect = $DetailsPanel/UnlockButton/HBoxContainer/CoinIcon
 
 
 var selected_character: CharacterData = null
@@ -31,24 +57,304 @@ var hovered_passive: PassiveData = null
 
 var focused_passive: PassiveData = null
 
+var device: int = GameManager.active_joypad_id
+
+var virtual_cursor: TextureRect
+var cursor_layer: CanvasLayer
+
+var normal_cursor_texture: Texture2D
+var pressed_cursor_texture: Texture2D
+
+var cursor_is_pressed: bool = false
+
 func _ready() -> void:
+	
+	
+	start_game()
+	GameManager.input_mode_changed.connect(_on_input_mode_changed)
+
 	bonuses_label.bbcode_enabled = true
 
-	build_grid()
-	configure_focus_navigation()
-	set_initial_focus()
+	# Preparar cursor virtual
+	setup_virtual_cursor()
 
+	# Configurar botones
 	unlock_button.pressed.connect(_on_unlock_pressed)
 	start_button.pressed.connect(_on_start_pressed)
+
+	all_button.pressed.connect(_on_all_filter_pressed)
+	common_button.pressed.connect(_on_common_filter_pressed)
+	rare_button.pressed.connect(_on_rare_filter_pressed)
+	epic_button.pressed.connect(_on_epic_filter_pressed)
+	legendary_button.pressed.connect(_on_legendary_filter_pressed)
+	unique_button.pressed.connect(_on_unique_filter_pressed)
+
+	build_grid()
+	disable_focus_navigation()
+
+	# Ahora sí, establecer el modo de entrada
+	_on_input_mode_changed(GameManager.current_mode)
 
 	if not characters.is_empty():
 		preview_character(characters[0])
 		confirm_character(characters[0])
+		
+func _process(delta: float) -> void:
 
-	if not character_slots.is_empty():
-		call_deferred("focus_first_character")
+	if not virtual_cursor_enabled:
+		return
+
+	if GameManager.active_joypad_id == -1:
+		return
+
+	var joypad_id := GameManager.active_joypad_id
+
+	var stick := Vector2(
+		Input.get_joy_axis(joypad_id, JOY_AXIS_LEFT_X),
+		Input.get_joy_axis(joypad_id, JOY_AXIS_LEFT_Y)
+	)
+
+	var strength := stick.length()
+
+	if strength < cursor_deadzone:
+		stick = Vector2.ZERO
+	else:
+		stick = stick.normalized() * minf(
+			(strength - cursor_deadzone) / (1.0 - cursor_deadzone),
+			1.0
+		)
+
+	if stick != Vector2.ZERO:
+
+		virtual_cursor_position += stick * cursor_speed * delta
+
+		var screen_size := get_viewport().get_visible_rect().size
+
+		virtual_cursor_position.x = clampf(
+			virtual_cursor_position.x,
+			0.0,
+			screen_size.x
+		)
+
+		virtual_cursor_position.y = clampf(
+			virtual_cursor_position.y,
+			0.0,
+			screen_size.y
+		)
+
+		# Actualizar posición del cursor visual.
+		update_virtual_cursor_position()
 
 
+	# Cambiar textura solamente cuando cambia el estado.
+	var is_pressed := Input.is_joy_button_pressed(
+		GameManager.active_joypad_id,
+		JOY_BUTTON_A
+	)
+
+	if cursor_is_pressed != is_pressed:
+
+		cursor_is_pressed = is_pressed
+
+		if cursor_is_pressed:
+			virtual_cursor.texture = pressed_cursor_texture
+		else:
+			virtual_cursor.texture = normal_cursor_texture
+
+	# Simular clic con A.
+	if Input.is_action_just_pressed("ui_accept"):
+		virtual_mouse_click()
+
+func start_game() -> void:
+	
+	$Background2.visible = false
+	$CharacterGrid.visible = false
+	$DetailsPanel.visible = false
+	$Background1.visible = false
+		
+func setup_virtual_cursor() -> void:
+	normal_cursor_texture = resize_cursor(normal_cursor, Vector2i(64, 64))
+	pressed_cursor_texture = resize_cursor(pressed_cursor, Vector2i(64, 64))
+
+	cursor_layer = CanvasLayer.new()
+	cursor_layer.layer = 100
+	add_child(cursor_layer)
+
+	virtual_cursor = TextureRect.new()
+	virtual_cursor.texture = normal_cursor_texture
+	virtual_cursor.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	virtual_cursor.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	virtual_cursor.size = Vector2(64, 64)
+	virtual_cursor.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	virtual_cursor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	cursor_layer.add_child(virtual_cursor)
+	virtual_cursor.visible = false
+	
+func disable_focus_navigation() -> void:
+
+	# Personajes
+	for slot in character_slots:
+		slot.focus_mode = Control.FOCUS_NONE
+
+	# Botones principales
+	unlock_button.focus_mode = Control.FOCUS_NONE
+	start_button.focus_mode = Control.FOCUS_NONE
+
+	# Filtros
+	all_button.focus_mode = Control.FOCUS_NONE
+	common_button.focus_mode = Control.FOCUS_NONE
+	rare_button.focus_mode = Control.FOCUS_NONE
+	epic_button.focus_mode = Control.FOCUS_NONE
+	legendary_button.focus_mode = Control.FOCUS_NONE
+	unique_button.focus_mode = Control.FOCUS_NONE
+
+	# Pasivas
+	for data in passive_buttons.values():
+
+		var button: TextureButton = data["button"]
+
+		button.focus_mode = Control.FOCUS_NONE
+		
+func _on_input_mode_changed(new_mode: GameManager.InputMode) -> void:
+	match new_mode:
+		GameManager.InputMode.XBOX:
+			virtual_cursor_enabled = true
+
+			# Recuperar la posición actual del mouse.
+			sync_cursor_position()
+
+			Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+
+			virtual_cursor.visible = true
+			virtual_cursor.texture = normal_cursor_texture
+
+		GameManager.InputMode.TOUCH:
+			# Colocar el mouse donde estaba el cursor virtual.
+			Input.warp_mouse(virtual_cursor_position)
+
+			virtual_cursor_enabled = false
+			virtual_cursor.visible = false
+
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+			Input.set_custom_mouse_cursor(
+				normal_cursor_texture,
+				Input.CURSOR_ARROW,
+				Vector2(24, 12)
+			)
+			
+func update_virtual_cursor_position() -> void:
+
+	if virtual_cursor == null:
+		return
+
+	virtual_cursor.position = virtual_cursor_position - Vector2(24, 12)
+	
+func set_cursor_texture(texture: Texture2D) -> void:
+
+	if texture == null:
+		return
+
+	var small_cursor := resize_cursor(
+		texture,
+		Vector2i(64, 64)
+	)
+
+
+func virtual_mouse_click() -> void:
+
+	var click := InputEventMouseButton.new()
+
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.position = virtual_cursor_position
+	click.global_position = virtual_cursor_position
+	click.pressed = true
+
+	Input.parse_input_event(click)
+
+	# Liberar botón
+	var release := click.duplicate() as InputEventMouseButton
+	release.pressed = false
+
+	Input.parse_input_event(release)
+			
+func resize_cursor(texture: Texture2D, new_size: Vector2i) -> ImageTexture:
+	if texture == null:
+		return null
+
+	var original_image := texture.get_image()
+	var original_size := original_image.get_size()
+
+	var scale_factor := minf(
+		float(new_size.x) / original_size.x,
+		float(new_size.y) / original_size.y
+	)
+
+	var scaled_size := Vector2i(
+		roundi(original_size.x * scale_factor),
+		roundi(original_size.y * scale_factor)
+	)
+
+	original_image.resize(
+		scaled_size.x,
+		scaled_size.y,
+		Image.INTERPOLATE_NEAREST
+	)
+
+	var final_image := Image.create(
+		new_size.x,
+		new_size.y,
+		false,
+		Image.FORMAT_RGBA8
+	)
+
+	final_image.fill(Color.TRANSPARENT)
+
+	var offset := (new_size - scaled_size) / 2
+	final_image.blit_rect(
+		original_image,
+		Rect2i(Vector2i.ZERO, scaled_size),
+		offset
+	)
+
+	return ImageTexture.create_from_image(final_image)
+
+	
+func _on_all_filter_pressed() -> void:
+	apply_rarity_filter(-1)
+
+
+func _on_common_filter_pressed() -> void:
+	apply_rarity_filter(ItemRarity.Rarity.COMMON)
+
+
+func _on_rare_filter_pressed() -> void:
+	apply_rarity_filter(ItemRarity.Rarity.RARE)
+
+
+func _on_epic_filter_pressed() -> void:
+	apply_rarity_filter(ItemRarity.Rarity.EPIC)
+
+
+func _on_legendary_filter_pressed() -> void:
+	apply_rarity_filter(ItemRarity.Rarity.LEGENDARY)
+
+
+func _on_unique_filter_pressed() -> void:
+	apply_rarity_filter(ItemRarity.Rarity.UNIQUE)
+	
+func apply_rarity_filter(rarity: int) -> void:
+	for slot in character_slots:
+		var character: CharacterData = slot.character_data
+
+		if rarity == -1:
+			slot.visible = true
+		else:
+			slot.visible = character.rarity == rarity
+
+
+	
 func build_grid() -> void:
 	character_slots.clear()
 
@@ -60,13 +366,14 @@ func build_grid() -> void:
 		character_grid.add_child(slot)
 
 		slot.setup(character_data)
+		slot.focus_mode = Control.FOCUS_NONE
 
 		slot.character_focused.connect(preview_character)
 		slot.character_pressed.connect(confirm_character)
 
 		character_slots.append(slot)
 		
-	call_deferred("configure_focus_navigation")
+	
 	
 func set_initial_focus() -> void:
 	if character_slots.is_empty():
@@ -94,6 +401,9 @@ func configure_focus_navigation() -> void:
 
 	# Todos los personajes reciben foco
 	for slot in character_slots:
+		if not slot.visible:
+			continue
+
 		slot.focus_mode = Control.FOCUS_ALL
 
 	# Todas las pasivas reciben foco
@@ -145,13 +455,15 @@ func configure_focus_navigation() -> void:
 				button.focus_neighbor_right = passive_list[i + 1].get_path()
 				
 func get_rightmost_character() -> Control:
-	if character_slots.is_empty():
-		return null
-
-	var rightmost: Control = character_slots[0]
+	var rightmost: Control = null
 
 	for slot in character_slots:
-		if slot.global_position.x > rightmost.global_position.x:
+		if not slot.visible:
+			continue
+
+		if rightmost == null:
+			rightmost = slot
+		elif slot.global_position.x > rightmost.global_position.x:
 			rightmost = slot
 
 	return rightmost
@@ -170,7 +482,11 @@ func confirm_character(character_data: CharacterData) -> void:
 	start_button.disabled = not unlocked
 
 	if not unlocked:
-		unlock_button.text = "Unlock " + str(character_data.unlock_cost)
+		buy_label.text = "COMPRAR"
+		price_label.text = " " + str(character_data.unlock_cost)
+		coin_icon.visible = true
+		coin_icon.visible = not unlocked
+	
 
 	show_passives(character_data)
 	
@@ -420,6 +736,7 @@ func show_passives(character_data: CharacterData) -> void:
 
 		# Botón
 		var button := TextureButton.new()
+		button.focus_mode = Control.FOCUS_NONE
 		button.custom_minimum_size = Vector2(40, 40)
 		button.texture_normal = passive.icon
 		button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
@@ -486,7 +803,7 @@ func show_passives(character_data: CharacterData) -> void:
 	if not character_data.possible_passives.is_empty():
 		select_passive(character_data.possible_passives[0])
 		
-	call_deferred("configure_focus_navigation")
+	
 
 func _on_passive_hover(passive: PassiveData, hovering: bool) -> void:
 	if hovering:
@@ -635,5 +952,50 @@ func apply_normal_passive_style(
 
 	button.modulate = Color.WHITE
 	label.modulate = Color("#D8C8B7")
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		print("CLIC DETECTADO EN PANTALLA")
+	# Mouse físico: cambiar a TOUCH solamente si estamos usando el mando.
+	if event is InputEventMouseMotion:
+		if virtual_cursor_enabled:
+			GameManager.set_input_mode(GameManager.InputMode.TOUCH)
+		return
+
+	if event is InputEventMouseButton:
+		if virtual_cursor_enabled:
+			GameManager.set_input_mode(GameManager.InputMode.TOUCH)
+		return
+
+	# Mando Xbox.
+	if event is InputEventJoypadMotion:
+		if event.device == GameManager.active_joypad_id:
+			if absf(event.axis_value) > cursor_deadzone:
+				GameManager.set_input_mode(GameManager.InputMode.XBOX)
+
+	elif event is InputEventJoypadButton:
+		if event.device == GameManager.active_joypad_id:
+			GameManager.set_input_mode(GameManager.InputMode.XBOX)
+
+func sync_cursor_position() -> void:
+	var mouse_position := get_viewport().get_mouse_position()
+	var screen_size := get_viewport().get_visible_rect().size
+
+	virtual_cursor_position = mouse_position
+	virtual_cursor_position.x = clampf(virtual_cursor_position.x, 0.0, screen_size.x)
+	virtual_cursor_position.y = clampf(virtual_cursor_position.y, 0.0, screen_size.y)
+
+	cursor_initialized = true
+	update_virtual_cursor_position()
+
+
+func _on_new_run_button_pressed() -> void:
+	$NewRunButton.visible = false
+	$Background2.visible = true
+	$CharacterGrid.visible = true
+	$DetailsPanel.visible = true
+	$Background1.visible = true
+	$CharacterSelectAnimation.play("FadeIn")
+
 
 	

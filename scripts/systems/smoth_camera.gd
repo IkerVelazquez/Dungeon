@@ -4,6 +4,11 @@ extends Camera2D
 @export var follow_speed := 5.0
 @export var offset_custom := Vector2.ZERO
 
+@export_group("Damage Flash")
+
+@export var damage_flash_alpha: float = 0.45
+@export var damage_flash_duration: float = 0.12
+
 @export_group("Illusionist Effects")
 
 @export var normal_zoom: float = 4.0
@@ -70,6 +75,24 @@ func _process(delta):
 		
 func shake(amount: float):
 	shake_intensity = max(shake_intensity, amount)
+	
+func play_damage_flash() -> void:
+	if ice_flash == null:
+		return
+
+	if ice_flash_tween != null:
+		ice_flash_tween.kill()
+
+	ice_flash.modulate.a = damage_flash_alpha
+
+	ice_flash_tween = create_tween()
+
+	ice_flash_tween.tween_property(
+		ice_flash,
+		"modulate:a",
+		0.0,
+		damage_flash_duration
+	)
 	
 func start_ice_effect() -> void:
 	ice_effect_active = true

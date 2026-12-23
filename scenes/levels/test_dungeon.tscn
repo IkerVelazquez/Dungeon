@@ -1,11 +1,20 @@
-[gd_scene load_steps=10 format=3 uid="uid://u155jiscnl00"]
+[gd_scene load_steps=19 format=3 uid="uid://u155jiscnl00"]
 
+[ext_resource type="PackedScene" uid="uid://dkbggps8orr3k" path="res://scenes/levels/rooms/room_2(enclosure).tscn" id="3_4dbnw"]
 [ext_resource type="Script" uid="uid://d0qd514sttxhi" path="res://scripts/core/dungeon_generator.gd" id="4_8dbsj"]
+[ext_resource type="PackedScene" uid="uid://bara55i6o70av" path="res://scenes/levels/rooms/room_3(library).tscn" id="4_b3bk6"]
+[ext_resource type="PackedScene" uid="uid://dy7fapg6waplx" path="res://scenes/levels/rooms/room_4(temple).tscn" id="5_5ucme"]
 [ext_resource type="PackedScene" uid="uid://cip2o80hnoh3p" path="res://scenes/levels/rooms/room_1(chamber).tscn" id="6_4whrg"]
 [ext_resource type="Texture2D" uid="uid://qt6muki0cagv" path="res://sprites/floor_tile.png" id="6_cfj3r"]
+[ext_resource type="Texture2D" uid="uid://d0yxcix5m1dfg" path="res://sprites/lateral_floor_tile.png" id="7_b3bk6"]
 [ext_resource type="PackedScene" uid="uid://xhm7ev83suow" path="res://scenes/levels/corridor_wall_tile.tscn" id="7_mgo4g"]
 [ext_resource type="Script" uid="uid://8h7mcyk5d1gg" path="res://scripts/systems/smoth_camera.gd" id="8_8dbsj"]
+[ext_resource type="Script" uid="uid://c6lnqgef178pe" path="res://scripts/core/portal.gd" id="10_0csal"]
+[ext_resource type="AudioStream" uid="uid://b0pqoosmijhpc" path="res://Sounds/Music/music1.mp3" id="10_5ucme"]
 [ext_resource type="PackedScene" uid="uid://bixcr7il10cjs" path="res://scenes/levels/rooms/start_room.tscn" id="10_pvgqd"]
+[ext_resource type="Resource" uid="uid://dlyr21rt0c502" path="res://resources/portals/green_portal.tres" id="11_dj5tm"]
+[ext_resource type="Resource" uid="uid://bn8h73glo6ipy" path="res://resources/portals/purple_portal.tres" id="12_331g5"]
+[ext_resource type="Resource" uid="uid://cdxnphwwhfp7" path="res://resources/portals/red_portal.tres" id="13_7ad6n"]
 [ext_resource type="PackedScene" uid="uid://4spnta7s3pm3" path="res://scenes/ui/minimap.tscn" id="15_7my18"]
 [ext_resource type="Texture2D" uid="uid://dvw8pll0tfbhj" path="res://sprites/UI/ice_frame.png" id="15_35lpc"]
 [ext_resource type="PackedScene" uid="uid://bi746o86i3wsl" path="res://scenes/entities/props/darkness_effect.tscn" id="16_5p1vy"]
@@ -15,11 +24,16 @@
 [node name="dungeon_generator" type="Node2D" parent="."]
 script = ExtResource("4_8dbsj")
 room_spacing = 448
-room_scenes = Array[PackedScene]([ExtResource("6_4whrg")])
+min_rooms = 5
+max_rooms = 6
+room_scenes = Array[PackedScene]([ExtResource("6_4whrg"), ExtResource("3_4dbnw"), ExtResource("4_b3bk6"), ExtResource("5_5ucme")])
 corridor_tile_texture = ExtResource("6_cfj3r")
+corridor_edge_tile_texture = ExtResource("7_b3bk6")
 corridor_tile_size = 16
 corridor_wall_scene = ExtResource("7_mgo4g")
 start_room_scene = ExtResource("10_pvgqd")
+possible_portals = Array[ExtResource("10_0csal")]([ExtResource("11_dj5tm"), ExtResource("12_331g5"), ExtResource("13_7ad6n")])
+dungeon_music = ExtResource("10_5ucme")
 vertical_corridor_offset = 8.0
 
 [node name="Camera2D" type="Camera2D" parent="." groups=["camera"]]
@@ -30,10 +44,10 @@ script = ExtResource("8_8dbsj")
 [node name="IceEffectLayer" type="CanvasLayer" parent="Camera2D"]
 
 [node name="IceFlash" type="ColorRect" parent="Camera2D/IceEffectLayer"]
-offset_left = 74.0
-offset_top = 76.0
-offset_right = 1834.0
-offset_bottom = 922.0
+offset_left = -321.0
+offset_top = -264.0
+offset_right = 2307.0
+offset_bottom = 1225.0
 mouse_filter = 2
 
 [node name="IceBorder" type="TextureRect" parent="Camera2D/IceEffectLayer"]

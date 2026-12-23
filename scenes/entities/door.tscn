@@ -321,5 +321,7 @@ sprite_frames = SubResource("SpriteFrames_a4o16")
 animation = &"close"
 
 [node name="VerticalSprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -2.5)
+scale = Vector2(1, 1.05435)
 sprite_frames = SubResource("SpriteFrames_0w4cb")
 animation = &"open"

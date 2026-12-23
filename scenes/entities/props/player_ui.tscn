@@ -23,6 +23,10 @@ bg_color = Color(0, 0.336257, 0.752852, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_jxkgi"]
 font = ExtResource("5_ebtiw")
+font_size = 35
+font_color = Color(1, 0.898039, 0, 1)
+outline_size = 4
+outline_color = Color(0.980392, 0.792157, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_e2v14"]
 font = ExtResource("5_ebtiw")
@@ -123,14 +127,16 @@ scale = Vector2(0.7, 0.7)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("2_mubco")
 
 [node name="CoinLabel" type="Label" parent="PlayerUI/CoinCounter"]
 layout_mode = 0
-offset_left = 45.5
-offset_top = 23.0
-offset_right = 85.5
-offset_bottom = 46.0
+offset_left = 40.0
+offset_top = 14.2857
+offset_right = 80.0
+offset_bottom = 37.2857
+scale = Vector2(0.5, 0.5)
 label_settings = SubResource("LabelSettings_jxkgi")
 
 [node name="LootToastContainer" type="VBoxContainer" parent="PlayerUI"]

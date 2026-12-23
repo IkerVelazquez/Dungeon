@@ -10,10 +10,10 @@ bg_color = Color(0, 0, 0, 0)
 [node name="MinimapPanel" type="Panel" parent="."]
 z_index = 100
 custom_minimum_size = Vector2(250, 200)
-offset_left = 388.0
-offset_top = 4.0
-offset_right = 688.0
-offset_bottom = 204.0
+offset_left = -36.0
+offset_top = 229.0
+offset_right = 264.0
+offset_bottom = 429.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_4bivy")
 
 [node name="Minimap" type="Control" parent="MinimapPanel"]

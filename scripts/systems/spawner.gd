@@ -15,6 +15,8 @@ extends Node2D
 @export var disable_trigger_after_enter := true
 @export var use_room_events := true
 
+@export var enemies_remaining_to_next_round: int = 2
+
 var current_enemies: int = 0
 var current_round := 0
 
@@ -24,6 +26,8 @@ var available_spawn_points: Array[Marker2D] = []
 var is_spawning := false
 var has_spawned := false
 var room_is_cleared := false
+
+var is_transitioning_round := false
 
 var current_wave_id: String = ""
 
@@ -172,7 +176,6 @@ func get_random_enemy_scene_for_round(round_number: int) -> PackedScene:
 	var selected: EnemySpawnData = valid_options.pick_random()
 	return selected.enemy_scene
 
-
 func spawn_round_enemies() -> void:
 	if is_spawning:
 		return
@@ -186,11 +189,37 @@ func spawn_round_enemies() -> void:
 
 	is_spawning = false
 
-	if current_enemies <= 0:
-		notify_round_completed()
+	check_round_transition()
+	
+func check_round_transition() -> void:
+	if is_spawning or room_is_cleared or is_transitioning_round:
+		return
 
-		await get_tree().create_timer(time_between_rounds).timeout
-		start_next_round()
+	# Si es la última oleada, NO se permite avanzar
+	# ni limpiar la habitación mientras haya enemigos.
+	if current_round >= total_rounds:
+		if current_enemies <= 0:
+			print("🏆 ¡SALA LIMPIADA!")
+			on_room_cleared()
+
+		return
+
+	# Para las oleadas normales, comprobamos el umbral.
+	if current_enemies > enemies_remaining_to_next_round:
+		return
+
+	is_transitioning_round = true
+
+	notify_round_completed()
+
+	await get_tree().create_timer(time_between_rounds).timeout
+
+	if room_is_cleared:
+		is_transitioning_round = false
+		return
+
+	is_transitioning_round = false
+	start_next_round()
 
 
 func spawn_enemy(enemy_scene: PackedScene) -> void:
@@ -278,19 +307,11 @@ func get_spawn_point_position() -> Vector2:
 
 
 func _on_enemy_died():
-	current_enemies -= 1
+	current_enemies = maxi(0, current_enemies - 1)
+
 	print("💀 Enemigos restantes: ", current_enemies)
 
-	if current_enemies <= 0 and not is_spawning:
-
-		notify_round_completed()
-
-		if current_round >= total_rounds:
-			print("🏆 ¡SALA LIMPIADA!")
-			on_room_cleared()
-		else:
-			await get_tree().create_timer(time_between_rounds).timeout
-			start_next_round()
+	check_round_transition()
 			
 func notify_round_completed() -> void:
 	if GameManager.current_player == null:

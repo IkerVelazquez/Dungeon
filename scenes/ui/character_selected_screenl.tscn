@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://4xpyvgutmdt3"]
+[gd_scene load_steps=37 format=3 uid="uid://4xpyvgutmdt3"]
 
 [ext_resource type="Script" uid="uid://bkuvgl854lmab" path="res://scripts/ui/character_select_screen.gd" id="1_3tfko"]
 [ext_resource type="Script" uid="uid://blqqk4gbm5y0c" path="res://scripts/entities/base/character_data.gd" id="2_1mob5"]
@@ -16,16 +16,21 @@
 [ext_resource type="PackedScene" uid="uid://bed6bay3ba3hv" path="res://scenes/ui/character_slot.tscn" id="13_dkydb"]
 [ext_resource type="FontFile" uid="uid://db35ttterqnpj" path="res://resources/pixel_art_font.ttf" id="14_36isr"]
 [ext_resource type="Resource" uid="uid://de3d5ydn13de6" path="res://resources/player/necromancer_resource.tres" id="14_avkpe"]
-[ext_resource type="Texture2D" uid="uid://bduv0evw5ah3y" path="res://sprites/UI/dragon_margin.png" id="14_hwxaa"]
 [ext_resource type="Resource" uid="uid://3krgyrqj54x6" path="res://resources/player/berserker.tres" id="15_1rln5"]
-[ext_resource type="Texture2D" uid="uid://bm8u0de165mdk" path="res://sprites/UI/transparent_dragon_panel.png" id="16_v4nnl"]
 [ext_resource type="Resource" uid="uid://d1kdgfbw48or2" path="res://resources/player/gambler.tres" id="16_wp2tt"]
 [ext_resource type="PackedScene" uid="uid://b4qulpc8vr4wl" path="res://scenes/ui/character_unlock_popup_2d.tscn" id="17_3wq2v"]
+[ext_resource type="Texture2D" uid="uid://dkswj13uo3low" path="res://sprites/UI/cursor.png" id="19_djq23"]
 [ext_resource type="AudioStream" uid="uid://cf444qk8qpudt" path="res://Sounds/Effects/unlock.mp3" id="21_0y8v4"]
+[ext_resource type="Texture2D" uid="uid://csojp5ltjvwbq" path="res://sprites/coin_icon_mini.png" id="21_16ker"]
+[ext_resource type="Texture2D" uid="uid://rlgq24mnjmgu" path="res://sprites/medieval_background.jpeg" id="23_aa7pc"]
+[ext_resource type="Texture2D" uid="uid://c5tld582x736e" path="res://sprites/background1.png" id="24_dkydb"]
+[ext_resource type="Texture2D" uid="uid://nkd083p6vrcg" path="res://sprites/label_background.png" id="24_w86xo"]
+[ext_resource type="Texture2D" uid="uid://b14ide5mwtoty" path="res://sprites/light_above.png" id="25_djq23"]
+[ext_resource type="Texture2D" uid="uid://5gytr4r07p0u" path="res://sprites/background2.png" id="25_w86xo"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_v4nnl"]
 font = ExtResource("14_36isr")
-font_size = 60
+font_size = 50
 font_color = Color(0.937255, 0.756863, 0.298039, 1)
 outline_size = 20
 outline_color = Color(0.752941, 0.482353, 0.188235, 1)
@@ -41,6 +46,20 @@ outline_color = Color(0.964706, 0.898039, 0.705882, 1)
 font = ExtResource("14_36isr")
 font_size = 200
 
+[sub_resource type="LabelSettings" id="LabelSettings_16ker"]
+font = ExtResource("14_36isr")
+font_size = 31
+font_color = Color(1, 0.898039, 0, 1)
+outline_size = 7
+outline_color = Color(0.760784, 0.615686, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_r0ob4"]
+font = ExtResource("14_36isr")
+font_size = 25
+font_color = Color(0.0901961, 0.101961, 0.258824, 1)
+outline_size = 10
+outline_color = Color(0.980392, 0.792157, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_1rln5"]
 font = ExtResource("14_36isr")
 font_size = 150
@@ -48,7 +67,234 @@ font_color = Color(0.937255, 0.756863, 0.298039, 1)
 outline_size = 25
 outline_color = Color(0.752941, 0.482353, 0.188235, 1)
 
-[sub_resource type="Theme" id="Theme_3wq2v"]
+[sub_resource type="Animation" id="Animation_16ker"]
+resource_name = "FadeIn"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterGrid:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(195, 234)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DetailsPanel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Background1:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2500, 507.75), Vector2(1100, 507.75), Vector2(1478.75, 507.75)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Background2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(525, -400), Vector2(525, 453)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("DetailsPanel:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("DetailsPanel/UnlockButton:disabled")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("DetailsPanel/StartButton:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("DetailsPanel:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CharacterGrid:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(1, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_r0ob4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterGrid:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(195, 234)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DetailsPanel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Background1:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1478.75, 507.75)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Background2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(525, 453)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("DetailsPanel:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("DetailsPanel/UnlockButton:disabled")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("DetailsPanel/StartButton:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("DetailsPanel:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CharacterGrid:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aeywr"]
+_data = {
+&"FadeIn": SubResource("Animation_16ker"),
+&"RESET": SubResource("Animation_r0ob4")
+}
 
 [node name="Control" type="Control"]
 layout_mode = 3
@@ -61,26 +307,182 @@ script = ExtResource("1_3tfko")
 characters = Array[ExtResource("2_1mob5")]([ExtResource("3_hwxaa"), ExtResource("4_36isr"), ExtResource("5_v4nnl"), ExtResource("6_7tsxr"), ExtResource("7_avkpe"), ExtResource("8_1rln5"), ExtResource("9_3wq2v"), ExtResource("10_0y8v4"), ExtResource("11_wp2tt"), ExtResource("12_7tsxr"), ExtResource("12_aa7pc"), ExtResource("14_avkpe"), ExtResource("15_1rln5"), ExtResource("16_wp2tt")])
 character_slot_scene = ExtResource("13_dkydb")
 character_unlock_popup_scene = ExtResource("17_3wq2v")
+normal_cursor = ExtResource("19_djq23")
+pressed_cursor = ExtResource("19_djq23")
+
+[node name="Background2" type="Sprite2D" parent="."]
+modulate = Color(0.489622, 0.489622, 0.489622, 1)
+z_index = -1
+position = Vector2(525, 453)
+scale = Vector2(8.38542, 5.85417)
+texture = ExtResource("25_w86xo")
+
+[node name="Sprite2D" type="Sprite2D" parent="Background2"]
+position = Vector2(-34.5643, -49.9786)
+scale = Vector2(0.25795, 0.239324)
+texture = ExtResource("24_w86xo")
+
+[node name="AllButton" type="Button" parent="Background2/Sprite2D"]
+z_index = 1
+offset_left = -33.8249
+offset_top = -8.86252
+offset_right = 267.175
+offset_bottom = 87.1375
+scale = Vector2(0.2, 0.2)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 35
+theme_override_fonts/font = ExtResource("14_36isr")
+theme_override_font_sizes/font_size = 100
+text = "Todos
+"
+flat = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="Background2"]
+position = Vector2(59.5676, -41.1673)
+scale = Vector2(0.25795, 0.239324)
+texture = ExtResource("24_w86xo")
+
+[node name="CommonButton" type="Button" parent="Background2/Sprite2D3"]
+z_index = 1
+offset_left = -28.4322
+offset_top = -11.4201
+offset_right = 272.568
+offset_bottom = 84.5799
+scale = Vector2(0.2, 0.2)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 35
+theme_override_fonts/font = ExtResource("14_36isr")
+theme_override_font_sizes/font_size = 100
+text = "Común"
+flat = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="Background2"]
+light_mask = 2
+position = Vector2(59.5677, -29.21)
+scale = Vector2(0.25795, 0.239324)
+texture = ExtResource("24_w86xo")
+
+[node name="RareButton" type="Button" parent="Background2/Sprite2D2"]
+z_index = 1
+offset_left = -28.4324
+offset_top = -11.42
+offset_right = 272.568
+offset_bottom = 84.58
+scale = Vector2(0.2, 0.2)
+theme_override_colors/font_hover_pressed_color = Color(3.27289e-06, 0.719809, 0.723234, 1)
+theme_override_colors/font_hover_color = Color(3.27289e-06, 0.719809, 0.723234, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(3.27289e-06, 0.719809, 0.723234, 1)
+theme_override_colors/font_focus_color = Color(3.27289e-06, 0.719809, 0.723234, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 35
+theme_override_fonts/font = ExtResource("14_36isr")
+theme_override_font_sizes/font_size = 100
+text = "Raro"
+flat = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="Background2"]
+light_mask = 2
+position = Vector2(59.5677, -17.0818)
+scale = Vector2(0.25795, 0.239324)
+texture = ExtResource("24_w86xo")
+
+[node name="EpicButton" type="Button" parent="Background2/Sprite2D4"]
+z_index = 1
+offset_left = -28.4324
+offset_top = -10.7062
+offset_right = 272.568
+offset_bottom = 85.2938
+scale = Vector2(0.2, 0.2)
+theme_override_colors/font_hover_pressed_color = Color(0.618524, 0.553223, 1, 1)
+theme_override_colors/font_hover_color = Color(0.618524, 0.553223, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.618524, 0.553223, 1, 1)
+theme_override_colors/font_focus_color = Color(0.618524, 0.553223, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 35
+theme_override_fonts/font = ExtResource("14_36isr")
+theme_override_font_sizes/font_size = 100
+text = "Épico"
+flat = true
+
+[node name="Sprite2D5" type="Sprite2D" parent="Background2"]
+light_mask = 2
+position = Vector2(59.5677, -4.44127)
+scale = Vector2(0.25795, 0.239324)
+texture = ExtResource("24_w86xo")
+
+[node name="LegendaryButton" type="Button" parent="Background2/Sprite2D5"]
+z_index = 1
+offset_left = -33.5177
+offset_top = -10.7063
+offset_right = 326.482
+offset_bottom = 85.2937
+scale = Vector2(0.2, 0.2)
+theme_override_colors/font_hover_pressed_color = Color(0.924227, 0.824319, 0, 1)
+theme_override_colors/font_hover_color = Color(0.924227, 0.824319, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.924227, 0.824319, 0, 1)
+theme_override_colors/font_focus_color = Color(0.924227, 0.824319, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 35
+theme_override_fonts/font = ExtResource("14_36isr")
+theme_override_font_sizes/font_size = 60
+text = "Legendario"
+flat = true
+
+[node name="Sprite2D6" type="Sprite2D" parent="Background2"]
+position = Vector2(59.5677, 8.54094)
+scale = Vector2(0.25795, 0.239324)
+texture = ExtResource("24_w86xo")
+
+[node name="UniqueButton" type="Button" parent="Background2/Sprite2D6"]
+z_index = 1
+offset_left = -28.8947
+offset_top = -11.42
+offset_right = 272.105
+offset_bottom = 84.58
+scale = Vector2(0.2, 0.2)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.42718, 0.232467, 1)
+theme_override_colors/font_hover_color = Color(1, 0.42718, 0.232467, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 0.42718, 0.232467, 1)
+theme_override_colors/font_focus_color = Color(1, 0.42718, 0.232467, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 35
+theme_override_fonts/font = ExtResource("14_36isr")
+theme_override_font_sizes/font_size = 100
+text = "Único"
+flat = true
 
 [node name="CharacterGrid" type="GridContainer" parent="."]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 195.0
+offset_top = 234.0
+offset_right = 235.0
+offset_bottom = 274.0
 scale = Vector2(4, 4)
 focus_mode = 2
-columns = 6
+theme_override_constants/h_separation = 4
+columns = 5
 
 [node name="DetailsPanel" type="Control" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="NameLabel" type="Label" parent="DetailsPanel"]
+light_mask = 2
 layout_mode = 0
-offset_left = 1212.0
-offset_top = 126.0
-offset_right = 1785.0
-offset_bottom = 179.0
+offset_left = 1194.0
+offset_top = 207.0
+offset_right = 1767.0
+offset_bottom = 260.0
 label_settings = SubResource("LabelSettings_v4nnl")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -88,10 +490,10 @@ autowrap_mode = 3
 
 [node name="TypeLabel" type="Label" parent="DetailsPanel"]
 layout_mode = 0
-offset_left = 1252.0
-offset_top = 250.0
-offset_right = 1292.0
-offset_bottom = 273.0
+offset_left = 2143.0
+offset_top = 381.0
+offset_right = 2183.0
+offset_bottom = 404.0
 label_settings = SubResource("LabelSettings_36isr")
 
 [node name="DescriptionLabel" type="Label" parent="DetailsPanel"]
@@ -103,72 +505,104 @@ offset_right = 1310.0
 offset_bottom = 638.0
 
 [node name="HealthLabel" type="Label" parent="DetailsPanel"]
+light_mask = 2
 layout_mode = 0
-offset_left = 1465.0
-offset_top = 248.0
-offset_right = 1505.0
-offset_bottom = 271.0
+offset_left = 1398.0
+offset_top = 293.0
+offset_right = 1438.0
+offset_bottom = 316.0
 
 [node name="ShieldLabel" type="Label" parent="DetailsPanel"]
+light_mask = 2
 layout_mode = 0
-offset_left = 1564.0
-offset_top = 244.0
-offset_right = 1604.0
-offset_bottom = 267.0
+offset_left = 1540.0
+offset_top = 293.0
+offset_right = 1580.0
+offset_bottom = 316.0
 
 [node name="PassiveDescriptionLabel" type="Label" parent="DetailsPanel"]
 layout_mode = 0
-offset_left = 1290.0
-offset_top = 825.0
-offset_right = 6070.0
-offset_bottom = 1325.0
+offset_left = 1281.0
+offset_top = 730.0
+offset_right = 6061.0
+offset_bottom = 1230.0
 scale = Vector2(0.1, 0.1)
 label_settings = SubResource("LabelSettings_3wq2v")
 vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="Preview" type="AnimatedSprite2D" parent="DetailsPanel"]
-position = Vector2(1629, 408)
+light_mask = 2
+position = Vector2(1495, 445)
 scale = Vector2(5, 5)
 
 [node name="BonusesLabel" type="RichTextLabel" parent="DetailsPanel"]
+light_mask = 2
 layout_mode = 0
-offset_left = 1239.0
-offset_top = 365.0
-offset_right = 1490.0
-offset_bottom = 609.0
+offset_left = 1215.0
+offset_top = 403.0
+offset_right = 1466.0
+offset_bottom = 647.0
 
 [node name="UnlockButton" type="Button" parent="DetailsPanel"]
 layout_mode = 0
-offset_left = 1034.0
-offset_top = 679.0
-offset_right = 1107.0
-offset_bottom = 710.0
+offset_left = 205.0
+offset_top = 740.0
+offset_right = 278.0
+offset_bottom = 771.0
 scale = Vector2(2, 2)
+disabled = true
 text = "
 "
+flat = true
 
-[node name="Sprite2D2" type="Sprite2D" parent="DetailsPanel"]
-position = Vector2(1521, 756.25)
-scale = Vector2(5.1375, 2.03385)
-texture = ExtResource("16_v4nnl")
+[node name="HBoxContainer" type="HBoxContainer" parent="DetailsPanel/UnlockButton"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.5, 0.5)
+alignment = 1
+
+[node name="BuyLabel" type="Label" parent="DetailsPanel/UnlockButton/HBoxContainer"]
+layout_mode = 2
+text = "COMPRAR"
+label_settings = SubResource("LabelSettings_16ker")
+
+[node name="PriceLabel" type="Label" parent="DetailsPanel/UnlockButton/HBoxContainer"]
+layout_mode = 2
+text = "     "
+label_settings = SubResource("LabelSettings_r0ob4")
+
+[node name="CoinIcon" type="TextureRect" parent="DetailsPanel/UnlockButton/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("21_16ker")
+expand_mode = 2
+
+[node name="Sprite2D7" type="Sprite2D" parent="DetailsPanel"]
+modulate = Color(0.61339, 0.61339, 0.61339, 1)
+z_index = -1
+position = Vector2(318.832, 761.792)
+scale = Vector2(3.31484, 1.70052)
+texture = ExtResource("24_w86xo")
 
 [node name="Label" type="Label" parent="DetailsPanel"]
+light_mask = 2
 layout_mode = 2
 offset_left = 1333.0
-offset_top = 662.0
+offset_top = 578.0
 offset_right = 3003.0
-offset_bottom = 794.0
+offset_bottom = 710.0
 scale = Vector2(0.2, 0.2)
 text = "Habilidades pasivas"
 label_settings = SubResource("LabelSettings_1rln5")
 
 [node name="PassiveContainer" type="HBoxContainer" parent="DetailsPanel"]
+light_mask = 2
 layout_mode = 0
-offset_left = 1351.0
-offset_top = 717.0
-offset_right = 1399.0
-offset_bottom = 757.0
+offset_left = 1349.0
+offset_top = 628.0
+offset_right = 1397.0
+offset_bottom = 668.0
 theme_override_constants/separation = 24
 
 [node name="PassiveSlot1" type="TextureButton" parent="DetailsPanel/PassiveContainer"]
@@ -180,41 +614,56 @@ layout_mode = 2
 [node name="PassiveSlot3" type="TextureButton" parent="DetailsPanel/PassiveContainer"]
 layout_mode = 2
 
-[node name="StartButton" type="Button" parent="."]
+[node name="StartButton" type="Button" parent="DetailsPanel"]
 layout_mode = 0
-offset_left = 1061.0
-offset_top = 760.0
-offset_right = 1109.0
-offset_bottom = 791.0
+offset_left = 760.0
+offset_top = 735.0
+offset_right = 808.0
+offset_bottom = 766.0
 scale = Vector2(2, 2)
+disabled = true
 text = "jugar"
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(1496, 131.75)
-scale = Vector2(4, 4)
-texture = ExtResource("14_hwxaa")
-
-[node name="ColorRect" type="ColorRect" parent="."]
-z_index = -1
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.238
-anchor_bottom = 0.062
-offset_left = 813.0
-offset_right = 1802.82
-offset_bottom = 1018.82
-mouse_filter = 2
-color = Color(0.129412, 0.0941176, 0.0862745, 1)
-
-[node name="ColorRect2" type="ColorRect" parent="."]
-z_index = -1
-layout_mode = 0
-offset_right = 813.0
-offset_bottom = 1050.0
-mouse_filter = 2
-theme = SubResource("Theme_3wq2v")
-color = Color(0.172549, 0.12549, 0.109804, 1)
+flat = true
 
 [node name="UnlockSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("21_0y8v4")
 volume_db = -2.0
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -3
+position = Vector2(957.125, 476.25)
+scale = Vector2(0.707496, 0.627976)
+texture = ExtResource("23_aa7pc")
+
+[node name="Background1" type="Sprite2D" parent="."]
+visible = false
+z_index = -1
+position = Vector2(1478.75, 507.75)
+scale = Vector2(7.16146, 8.56771)
+texture = ExtResource("24_dkydb")
+
+[node name="PointLight2D" type="PointLight2D" parent="Background1"]
+position = Vector2(2.12946, -3.23891)
+scale = Vector2(0.0263977, 0.0235942)
+color = Color(1, 1, 0.278431, 1)
+energy = 4.0
+texture = ExtResource("25_djq23")
+texture_scale = 3.0
+
+[node name="NewRunButton" type="Button" parent="."]
+z_index = 1
+layout_mode = 0
+offset_left = 922.0
+offset_top = 517.0
+offset_right = 1055.0
+offset_bottom = 548.0
+theme_override_constants/align_to_largest_stylebox = 0
+text = "NUEVA PARTIDA"
+
+[node name="CharacterSelectAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_aeywr")
+}
+speed_scale = 2.0
+
+[connection signal="pressed" from="NewRunButton" to="." method="_on_new_run_button_pressed"]

@@ -156,6 +156,11 @@ func take_damage(amount: int, damage_type: DamageType.Type = DamageType.Type.MEL
 		return
 
 	can_take_damage = false
+	# Flash blanco al recibir daño
+	var camera: Camera2D = GameManager.current_camera as Camera2D
+
+	if camera != null and camera.has_method("play_damage_flash"):
+		camera.play_damage_flash()
 
 	var old_shield := current_shield_points
 	var final_amount := get_modified_incoming_damage(amount, damage_type)

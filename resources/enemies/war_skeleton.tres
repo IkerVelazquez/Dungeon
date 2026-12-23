@@ -7,9 +7,9 @@
 script = ExtResource("1_emaif")
 enemy_name = "Esqueleto de Guerra"
 enemy_scene = ExtResource("1_qe08h")
-min_count = 2
-max_count = 3
-spawn_chance = 20.0
-chance_increase_per_round = 10.0
-max_spawn_chance = 60.0
+min_count = 1
+max_count = 1
+spawn_chance = 15.0
+chance_increase_per_round = 3.0
+max_spawn_chance = 25.0
 metadata/_custom_type_script = "uid://wc64q0180so1"

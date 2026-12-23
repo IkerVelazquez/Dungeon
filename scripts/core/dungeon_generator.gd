@@ -41,6 +41,7 @@ const START_ROOM_DIR := W
 
 @export var room_scenes: Array[PackedScene] = []
 @export var corridor_tile_texture: Texture2D
+@export var corridor_edge_tile_texture: Texture2D
 @export var corridor_tile_size := 64
 @export var corridor_width := 5
 
@@ -576,16 +577,38 @@ func spawn_corridor_stamp(center: Vector2, direction: Vector2) -> void:
 	# =================================
 
 	for offset_index in range(-radius, radius + 1):
-
 		var tile_pos := center + perp * corridor_tile_size * offset_index
 
-		spawn_corridor_tile(tile_pos)
+		var is_edge: bool = abs(offset_index) == radius
+
+		var selected_texture: Texture2D = corridor_tile_texture
+		var flip_h := false
+		var rotation := 0.0
+
+		if is_edge and corridor_edge_tile_texture != null:
+			selected_texture = corridor_edge_tile_texture
+
+			if not is_horizontal:
+				# Girar la textura de borde en pasillos verticales.
+				rotation = 180.0
+
+				# Reflejar horizontalmente solamente el borde izquierdo.
+				if offset_index == -radius:
+					flip_h = true
+					
+			else:
+				rotation = 90-0
+				
+				if offset_index == -radius:
+					flip_h = true
+
+		spawn_corridor_tile(tile_pos, selected_texture, flip_h, rotation)
 
 	# =================================
 	# GENERAR MUROS
 	# =================================
 
-	var wall_rotation := 0.0
+	var wall_rotation: float = 0.0
 
 	if not is_horizontal:
 		wall_rotation = corridor_wall_rotation_vertical
@@ -593,13 +616,25 @@ func spawn_corridor_stamp(center: Vector2, direction: Vector2) -> void:
 	var wall_pos_a := center + perp * corridor_tile_size * float(radius + 1)
 	var wall_pos_b := center - perp * corridor_tile_size * float(radius + 1)
 
+	# Pared derecha
 	spawn_corridor_wall_tile(wall_pos_a, wall_rotation)
-	spawn_corridor_wall_tile(wall_pos_b, wall_rotation)
+
+	# Pared izquierda: girar 180 grados en pasillos verticales
+	var left_wall_rotation: float = wall_rotation
+
+	if not is_horizontal:
+		left_wall_rotation += PI
+
+	spawn_corridor_wall_tile(wall_pos_b, left_wall_rotation)
 
 
-func spawn_corridor_tile(pos: Vector2) -> void:
+func spawn_corridor_tile(
+	pos: Vector2,
+	texture: Texture2D = null,
+	flip_h: bool = false,
+	rotation_degrees: float = 0.0
+) -> void:
 
-	# Identificador basado en una cuadrícula de 16 píxeles
 	var tile_key := Vector2i(
 		int(round(pos.x / 16.0)),
 		int(round(pos.y / 16.0))
@@ -610,21 +645,13 @@ func spawn_corridor_tile(pos: Vector2) -> void:
 
 	used_corridor_tiles[tile_key] = true
 
-	# =================================
-	# CREAR RECTÁNGULO DEL PISO
-	# =================================
-
 	var floor_rect := Rect2(
 		pos - Vector2.ONE * corridor_tile_size / 2.0,
 		Vector2.ONE * corridor_tile_size
 	)
 
-	# =================================
-	# ELIMINAR MUROS QUE INTERFIERAN
-	# =================================
-
+	# Eliminar paredes que se superponen con el piso.
 	for wall_key in corridor_wall_nodes.keys().duplicate():
-
 		var wall: Node2D = corridor_wall_nodes[wall_key]
 
 		if not is_instance_valid(wall):
@@ -637,28 +664,20 @@ func spawn_corridor_tile(pos: Vector2) -> void:
 		)
 
 		if floor_rect.intersects(wall_rect):
-
 			used_corridor_walls.erase(wall_key)
-
 			wall.queue_free()
-
 			corridor_wall_nodes.erase(wall_key)
-
-	# =================================
-	# REGISTRAR POSICIÓN DEL PISO
-	# =================================
 
 	corridor_floor_positions.append(pos)
 
-	# =================================
-	# CREAR SPRITE
-	# =================================
-
 	var sprite := Sprite2D.new()
-
-	sprite.texture = corridor_tile_texture
+	sprite.texture = texture if texture != null else corridor_tile_texture
 	sprite.centered = true
 	sprite.position = pos
+
+	# Orientación de la textura.
+	sprite.flip_h = flip_h
+	sprite.rotation_degrees = rotation_degrees
 
 	corridor_container.add_child(sprite)
 

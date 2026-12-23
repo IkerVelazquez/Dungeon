@@ -123,6 +123,7 @@ func set_door_wall_gap(
 		else:
 			cell.y += start_offset + i
 
+		# Primera hilera: posición original.
 		wall_layer.set_cell(
 			cell,
 			wall_source_id,
@@ -130,6 +131,23 @@ func set_door_wall_gap(
 			wall_alternative_tile
 		)
 
+		# Segunda hilera: solamente para paredes superiores e inferiores.
+		if horizontal:
+			var extra_cell := cell
+
+			if center_cell.y < 0:
+				# Pared superior: agregar una hilera arriba.
+				extra_cell.y -= 1
+			else:
+				# Pared inferior: agregar una hilera abajo.
+				extra_cell.y += 1
+
+			wall_layer.set_cell(
+				extra_cell,
+				wall_source_id,
+				atlas_coords,
+				wall_alternative_tile
+			)
 
 func spawn_chest() -> void:
 	if chest_spawned:

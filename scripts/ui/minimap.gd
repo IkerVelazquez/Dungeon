@@ -12,6 +12,14 @@ extends Control
 @export var corridor_color: Color = Color(0.45, 0.45, 0.45)
 @export var border_color: Color = Color(0.08, 0.08, 0.08)
 
+@export_group("Player Marker")
+@export var player_marker_radius: float = 3.0
+@export var player_marker_color: Color = Color(0.1, 0.45, 1.0)
+
+# Dimensiones reales de las salas en el mundo.
+@export var world_room_size: Vector2 = Vector2(448.0, 368.0)
+@export var world_start_room_size: Vector2 = Vector2(192.0, 112.0)
+
 var rooms: Dictionary = {}
 var connections: Array = []
 
@@ -23,6 +31,9 @@ func _ready() -> void:
 	GameManager.current_minimap = self
 	queue_redraw()
 
+func _process(_delta: float) -> void:
+	if GameManager.current_player != null:
+		queue_redraw()
 
 func _exit_tree() -> void:
 	if GameManager.current_minimap == self:
@@ -151,7 +162,152 @@ func _draw() -> void:
 
 	_draw_connections(offset)
 	_draw_rooms(offset)
+	_draw_player_marker(offset)
+	
 
+func _draw_player_marker(offset: Vector2) -> void:
+	if GameManager.current_player == null:
+		return
+
+	var player := GameManager.current_player as Node2D
+
+	if player == null:
+		return
+
+	var player_world_position: Vector2 = player.global_position
+	var player_map_position: Vector2
+
+	# =========================================
+	# 1. COMPROBAR SI ESTÁ DENTRO DE UNA SALA
+	# =========================================
+
+	for key in rooms.keys():
+		var grid_position: Vector2i = key
+		var data: Dictionary = rooms[grid_position]
+
+		var room_ref: WeakRef = data["node"]
+		var room_node := room_ref.get_ref() as Node2D
+
+		if not is_instance_valid(room_node):
+			continue
+
+		var actual_world_size: Vector2 = get_room_world_size(grid_position)
+
+		var local_position: Vector2 = room_node.to_local(
+			player_world_position
+		)
+
+		# Comprobar si el jugador está dentro de los límites.
+		if (
+			local_position.x >= 0.0
+			and local_position.x <= actual_world_size.x
+			and local_position.y >= 0.0
+			and local_position.y <= actual_world_size.y
+		):
+			var marker_offset := Vector2(
+				(local_position.x / actual_world_size.x - 0.5) * room_size.x,
+				(local_position.y / actual_world_size.y - 0.5) * room_size.y
+			)
+
+			player_map_position = (
+				grid_to_minimap(grid_position)
+				+ offset
+				+ marker_offset
+			)
+
+			draw_circle(
+				player_map_position,
+				player_marker_radius,
+				player_marker_color
+			)
+
+			return
+
+	# =========================================
+	# 2. SI NO ESTÁ EN UNA SALA, BUSCAR PASILLO
+	# =========================================
+
+	var closest_distance := INF
+	var found_corridor := false
+
+	for connection in connections:
+		var from: Vector2i = connection["from"]
+		var to: Vector2i = connection["to"]
+
+		if not rooms.has(from) or not rooms.has(to):
+			continue
+
+		var from_data: Dictionary = rooms[from]
+		var to_data: Dictionary = rooms[to]
+
+		var from_ref: WeakRef = from_data["node"]
+		var to_ref: WeakRef = to_data["node"]
+
+		var room_a := from_ref.get_ref() as Node2D
+		var room_b := to_ref.get_ref() as Node2D
+
+		if not is_instance_valid(room_a) or not is_instance_valid(room_b):
+			continue
+
+		# Obtener el centro real de ambas habitaciones.
+		var center_a: Vector2 = (
+			room_a.global_position
+			+ get_room_world_size(from) * 0.5
+		)
+
+		var center_b: Vector2 = (
+			room_b.global_position
+			+ get_room_world_size(to) * 0.5
+		)
+
+		var segment: Vector2 = center_b - center_a
+
+		if segment.length_squared() == 0.0:
+			continue
+
+		# Proyectar la posición del jugador sobre la conexión.
+		var t: float = clampf(
+			(player_world_position - center_a).dot(segment)
+			/ segment.length_squared(),
+			0.0,
+			1.0
+		)
+
+		var closest_point: Vector2 = center_a + segment * t
+
+		var distance: float = player_world_position.distance_to(
+			closest_point
+		)
+
+		if distance < closest_distance:
+			closest_distance = distance
+
+			var map_a: Vector2 = grid_to_minimap(from) + offset
+			var map_b: Vector2 = grid_to_minimap(to) + offset
+
+			player_map_position = map_a.lerp(map_b, t)
+
+			found_corridor = true
+
+	# =========================================
+	# 3. DIBUJAR MARCADOR
+	# =========================================
+
+	if found_corridor:
+		draw_circle(
+			player_map_position,
+			player_marker_radius,
+			player_marker_color
+		)
+
+
+func get_room_world_size(grid_position: Vector2i) -> Vector2:
+	if grid_position == Vector2i(-1, 0):
+		return world_start_room_size
+
+	return world_room_size
+
+	
 
 func _draw_connections(offset: Vector2) -> void:
 	for connection in connections:
@@ -184,8 +340,7 @@ func _draw_rooms(offset: Vector2) -> void:
 
 		if bool(data["cleared"]):
 			color = cleared_color
-
-		if (
+		elif (
 			has_current_room
 			and grid_position == current_room
 		):
